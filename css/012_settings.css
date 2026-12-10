@@ -1,0 +1,160 @@
+/* 012 組織管理の設定だけのスタイル。パネル・タブ・ボタン・入力欄は components.css の共通部品 */
+
+/* Component: SettingsTabBody（表示中のタブのみ .is-active で表示。パネルの中身） */
+.stg-tab-body {
+  display: none;
+  padding: 14px 14px 20px;
+  background: #F5F5F5;
+}
+.stg-tab-body.is-active {
+  display: block;
+}
+
+/* Component: SettingsToolbar */
+.stg-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+/* Component: SettingsRow（≡・コード・名称・操作アイコン。一覧とツリーで共通） */
+.stg-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 10px;
+  background: #ffffff;
+  border: 1px solid #E5E5E5;
+  position: relative;
+  font-size: 12px;
+}
+.stg-row.is-dragging {
+  opacity: 0.4;
+}
+.stg-drag-handle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  color: #A3A3A3;
+  cursor: grab;
+}
+.stg-drag-handle:active {
+  cursor: grabbing;
+}
+.stg-inp-code {
+  width: 120px;
+}
+.stg-inp-name {
+  flex: 1;
+  min-width: 200px;
+}
+.stg-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border: none;
+  background: none;
+  color: #737373;
+  cursor: pointer;
+  transition: color 0.15s;
+}
+.stg-icon-btn:hover {
+  color: #F59E0B;
+}
+.stg-empty {
+  padding: 20px;
+  text-align: center;
+  font-size: 12px;
+  color: #737373;
+  background: #ffffff;
+  border: 1px solid #E5E5E5;
+}
+
+/* ドロップ位置の表示（前／後：境界線、配下：枠） */
+.stg-row.is-drop-before {
+  box-shadow: inset 0 3px 0 #F59E0B;
+}
+.stg-row.is-drop-after {
+  box-shadow: inset 0 -3px 0 #F59E0B;
+}
+.stg-row.is-drop-into {
+  outline: 2px dashed #FBBF24;
+  outline-offset: -2px;
+  background: #FEF3C7;
+}
+
+/* Component: SettingsList（雇用形態／職種／役職。見出しは明細の見出し行と同じ色） */
+.stg-list {
+  max-width: 640px;
+}
+.stg-list-header {
+  padding: 6px 14px;
+  background: #A3A3A3;
+  font-size: 12px;
+  font-weight: 500;
+  color: #ffffff;
+}
+.stg-list .stg-row + .stg-row {
+  border-top: none;
+}
+
+/* Component: SettingsGroupTree（階層ごとに左へ罫線付きでインデント） */
+.stg-tree-note {
+  margin: -6px 0 10px;
+}
+.stg-tree-root {
+  max-width: 720px;
+}
+.stg-tree {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.stg-tree .stg-tree {
+  margin-left: 13px;
+  padding-left: 32px;
+  border-left: 1px solid #D4D4D4;
+}
+.stg-tree-item {
+  padding-top: 6px;
+}
+.stg-tree-line {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.stg-tree-toggle,
+.stg-tree-toggle-spacer {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+}
+.stg-tree-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #D4D4D4;
+  border-radius: 3px;
+  background: #ffffff;
+  color: #737373;
+  font-size: 10px;
+  cursor: pointer;
+}
+.stg-tree-toggle i {
+  transform: rotate(-90deg);
+  transition: transform 0.15s;
+}
+.stg-tree-toggle.is-expanded i {
+  transform: rotate(0deg);
+}
+.stg-tree-row {
+  flex: 1;
+  border-radius: 3px;
+}
+.stg-tree-row .stg-inp-name {
+  min-width: 160px;
+}

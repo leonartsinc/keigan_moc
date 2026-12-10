@@ -1,0 +1,159 @@
+/* 050 プロフィールだけのスタイル。共通部品（c-panel・c-form-table・c-list-table 等）は components.css */
+
+/* Component: ProfileBasicColumns（基本情報：本人情報／緊急連絡先の 2 列） */
+.prf-basic-cols {
+  padding: 0;
+}
+.prf-basic-cols > table {
+  min-width: 0;
+}
+/* 基本情報の枠が狭いとき（ブラウザ拡大時・サブサイドバー表示時など）は
+   本人情報／緊急連絡先を縦に並べ、電話番号などの入力欄が改行されないようにする。
+   画面幅ではなく枠の幅で判定するため、コンテナクエリを使う */
+#prf-sec-basic {
+  container: prf-basic / inline-size;
+}
+@container prf-basic (max-width: 760px) {
+  .prf-basic-cols {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .prf-basic-cols > table {
+    flex: none;
+    width: 100%;
+  }
+}
+table.prf-table-login {
+  margin: 0;
+  width: 100%;
+}
+/* Component: ProfileBirthField（生年月日：年齢・和暦を折り返し表示） */
+.prf-birth-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.prf-birth-sub {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+}
+.prf-birth-sub .c-computed {
+  margin-left: 0;
+}
+
+/* 経歴モーダル：サービス利用はラベル表示（背景はセルのまま、文字色だけ明細と合わせる） */
+.prf-usage-label {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 26px; /* 他の行の入力欄と同じ高さ */
+  color: #404040;
+}
+.prf-usage-label.is-active    { color: #F97316; }
+.prf-usage-label.is-withdrawn { color: #737373; }
+.prf-usage-label.is-pending   { color: #ef4444; }
+
+/* Component: ProfileCompanyEdit（c=3：所属企業情報を入力欄で編集。.is-editing で表示用テキストと入力欄を切り替え） */
+.prf-company-edit {
+  display: none;
+}
+.c-panel.is-editing .prf-company-view {
+  display: none;
+}
+.c-panel.is-editing .prf-company-edit {
+  display: inline-block;
+}
+.c-panel.is-editing textarea.prf-company-edit {
+  display: block;
+}
+.c-panel:not(.is-editing) .prf-company-edit-only {
+  display: none !important;
+}
+.prf-company-mobile-label-inp {
+  margin-left: 8px;
+}
+
+/* Component: ProfileReadonlyMode（c=3：所属企業情報以外は照会のみ。追加ボタンを非表示、明細は照会アイコンのみ） */
+.prf-content.is-readonly .prf-edit-only {
+  display: none !important;
+}
+
+/* Component: ProfileCompanySelectBar（区切り線の下：会社選択。所属企業情報〜アセスメントに適用） */
+.prf-company-select-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.prf-company-select-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #404040;
+}
+
+.prf-mbo-count {
+  color: #FBBF24;
+  font-weight: 500;
+  text-align: center;
+}
+
+/* =========================================================
+   Section: 所属企業情報（#prf-sec-company）専用のスタイル
+   - ここに書いた指定は所属企業情報の中だけに効く（他セクションには影響しない）
+   - 先頭に #prf-sec-company を付けるため、共通クラスの指定より優先される
+   - モード（URL パラメータ c）は data-mode 属性で判定する
+       c=1：本人(企業)　所属企業情報は照会表示
+       c=2：本人(個人)　所属企業情報は照会表示（所属企業の初期選択が「全て」）
+       c=3：企業(企業)　所属企業情報を入力欄で編集（.is-editing が付く）
+     ※ c 未指定・不正値は c=1 扱い
+   ========================================================= */
+
+/* --- 全モード共通 --- */
+#prf-sec-company .c-panel-title {            /* 見出し「所属企業情報」 */
+}
+#prf-sec-company .c-form-table-static .c-label { /* 社員コード・入社日などの項目名 */
+}
+#prf-sec-company .c-form-table-static .c-value { /* 同・値の欄 */
+}
+#prf-sec-company .c-subtitle {               /* 人事履歴・休職履歴の見出し */
+}
+#prf-sec-company .c-list-table th {          /* 人事履歴・休職履歴の列見出し */
+}
+#prf-sec-company .c-list-table td {          /* 人事履歴・休職履歴の明細 */
+}
+
+/* --- c=1：本人(企業) --- */
+#prf-sec-company[data-mode="1"] .c-panel-title {
+}
+#prf-sec-company[data-mode="1"] .c-form-table-static .c-label {
+}
+#prf-sec-company[data-mode="1"] .c-form-table-static .c-value {
+}
+#prf-sec-company[data-mode="1"] .c-list-table td {
+}
+
+/* --- c=2：本人(個人) --- */
+#prf-sec-company[data-mode="2"] .c-panel-title {
+}
+#prf-sec-company[data-mode="2"] .c-form-table-static .c-label {
+}
+#prf-sec-company[data-mode="2"] .c-form-table-static .c-value {
+}
+#prf-sec-company[data-mode="2"] .c-list-table td {
+}
+
+/* --- c=3：企業(企業)　編集中 --- */
+#prf-sec-company[data-mode="3"] .c-panel-title {
+}
+#prf-sec-company[data-mode="3"] .c-form-table-static .c-label {
+}
+#prf-sec-company[data-mode="3"] .c-form-table-static .c-value {
+}
+#prf-sec-company[data-mode="3"] .c-inp {     /* 入力欄 */
+}
+#prf-sec-company[data-mode="3"] .c-list-table td {
+}

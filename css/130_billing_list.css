@@ -1,0 +1,12 @@
+/* 130 請求一覧だけのスタイル。共通部品（c-panel・c-form-table・c-list-table・c-tag・c-row-link 等）は components.css */
+
+/* 領収書番号・ユーザ数・請求金額は右寄せ */
+.c-list-table td.bil-col-num,
+.c-list-table td.bil-col-users,
+.c-list-table td.bil-col-amount {
+  text-align: right;
+}
+
+/* ステータスのタグ（未発行／発行済み） */
+.c-tag.is-unissued { background: #ef4444; color: #ffffff; }
+.c-tag.is-issued   { background: #E5E5E5; color: #F97316; }

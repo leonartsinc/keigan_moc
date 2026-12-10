@@ -1,0 +1,40 @@
+/* 120 年度確定だけのスタイル。共通部品（c-panel・c-form-table・c-list-table・c-list-actions・c-tag 等）は components.css */
+
+/* タイトル横の年度・対象期間 */
+.afl-topbar-sub {
+  margin-left: 12px;
+  font-size: 11px;
+  color: #737373;
+}
+
+/* Component: FinalizeInfoBanner（操作の注意書き） */
+.afl-info-banner {
+  margin-bottom: 20px;
+  padding: 10px 14px;
+  background: #FEF3C7;
+  border: 1px solid #FBBF24;
+  border-radius: 4px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #404040;
+}
+.afl-info-banner strong {
+  font-weight: 700;
+  color: #C2410C;
+}
+
+/* ステータスのタグ（診断済み／一次評価済み／未診断／確定済み） */
+.c-tag.is-diagnosed { background: #E5E5E5; color: #F97316; }
+.c-tag.is-evaluated { background: #F97316; color: #ffffff; }
+.c-tag.is-none      { background: transparent; color: #A3A3A3; }
+.c-tag.is-fixed     { background: #737373; color: #ffffff; }
+
+/* 選択中の件数（下部のボタン行） */
+.afl-selected-count {
+  font-size: 12px;
+  color: #737373;
+}
+.afl-selected-count.is-active {
+  color: #F97316;
+  font-weight: 600;
+}

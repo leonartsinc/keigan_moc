@@ -1,0 +1,415 @@
+/* =========================================================
+   Theme: 新デザイン（ダッシュボード準拠）共通スタイル
+   - 各ページCSSの後に読み込み、Tailwind ユーティリティ等の配色を上書きする
+   - 読み込み順：各ページCSS → 本ファイル（最後）
+   - セレクタ先頭の :root は Tailwind（CDN が後から挿入する <style>）より
+     詳細度を 1 段上げて確実に上書きするためのもの。外さないこと
+
+   配色トークン（index.html のダッシュボードに準拠）
+     --dk-bg       : #262626  ページ背景（neutral-800）
+     --dk-surface  : #171717  カード・メイン（neutral-900）
+     --dk-panel    : #404040  パネル・区切り（neutral-700）
+     --dk-text     : #f5f5f5  本文
+     --dk-muted    : #a1a1aa  補助テキスト（zinc-400）
+     --dk-accent   : #fbbf24  アクセント（amber-400）
+========================================================= */
+:root {
+  --dk-bg: #E5E5E5;
+  --dk-surface: #171717;
+  --dk-panel: #E5E5E5;
+  --dk-line: #404040;
+  --dk-text: #f5f5f5;
+  --dk-muted: #a1a1aa;
+  --dk-accent: #fbbf24;
+  --dk-accent-soft: rgba(251, 191, 36, 0.14);
+}
+
+/* =========================
+   Base
+========================= */
+:root body {
+  background-color: var(--dk-bg);
+  color: var(--dk-text);
+}
+
+:root select option {
+  background-color: var(--dk-surface);
+  color: #ffffff;
+}
+
+:root ::placeholder {
+  color: #71717a;
+}
+
+/* =========================
+   Tailwind utilities（背景）
+========================= */
+:root .bg-white { background-color: var(--dk-surface); }
+:root .bg-white\/80 { background-color: rgba(38, 38, 38, 0.85); }
+:root .bg-gray-50 { background-color: #1f1f1f; }
+:root .bg-gray-100 { background-color: var(--dk-bg); }
+:root .bg-gray-200 { background-color: #333333; }
+:root .bg-gray-200\/95 { background-color: var(--dk-surface); }
+:root .bg-gray-300 { background-color: var(--dk-panel); }
+:root .bg-orange-50 { background-color: var(--dk-accent-soft); }
+:root .bg-orange-100 { background-color: rgba(251, 191, 36, 0.22); }
+
+:root .hover\:bg-gray-50:hover { background-color: var(--dk-bg); }
+:root .hover\:bg-orange-50:hover,
+:root .hover\:bg-orange-50\/60:hover { background-color: var(--dk-accent-soft); }
+:root .hover\:bg-red-50:hover { background-color: rgba(239, 68, 68, 0.15); }
+
+/* =========================
+   Tailwind utilities（文字）
+========================= */
+:root .text-gray-900,
+:root .text-gray-800,
+:root .text-gray-700 { color: var(--dk-text); }
+:root .text-gray-600 { color: #d4d4d4; }
+:root .text-gray-500,
+:root .text-gray-400 { color: var(--dk-muted); }
+:root .text-orange-400,
+:root .text-orange-500 { color: var(--dk-accent); }
+:root .text-blue-500 { color: #38bdf8; }
+
+:root .hover\:text-gray-600:hover { color: var(--dk-text); }
+:root .hover\:text-orange-400:hover,
+:root .hover\:text-orange-500:hover,
+:root .group:hover .group-hover\:text-orange-400 { color: var(--dk-accent); }
+
+/* =========================
+   Tailwind utilities（罫線）
+========================= */
+:root .border:not([class*="border-"]),
+:root .border-gray-100,
+:root .border-gray-200,
+:root .border-gray-300 { border-color: var(--dk-line); }
+:root .ring-orange-300,
+:root .hover\:ring-orange-300:hover { --tw-ring-color: var(--dk-accent); }
+
+/* =========================
+   Component: Header / Sidebar / SubSidebar / Footer（js/common.js）
+========================= */
+:root header {
+  color: #ffffff;
+}
+
+:root #sidebar {
+  background-color: var(--dk-surface);
+  color: #ffffff;
+  border-color: var(--dk-surface);
+  box-shadow: none;
+}
+
+/* 今開いているページが属するメニューのアイコン：ホバー時（hover:bg-neutral-800 / hover:text-amber-400）と同じ見た目で常に表示 */
+:root #sidebar [data-menu].is-current-menu {
+  background-color: #262626;
+  color: var(--dk-accent);
+}
+
+:root #subSidebar {
+  background-color: #262626; /* index.html のサブメニューと同じ（neutral-800） */
+}
+/* 閉じた状態（幅12pxの帯）はページ背景になじませる */
+:root #subSidebar.sub-sidebar-collapsed {
+  background-color: transparent;
+}
+
+:root #subSidebarTitle {
+  color: #ffffff;
+}
+
+:root #subSidebarContent {
+  color: #ffffff;
+}
+
+:root #subSidebarContent a:hover {
+  background-color: var(--dk-accent);
+  color: #ffffff;
+}
+
+/* 今開いているページの項目：ホバー時と同じ見た目で常に表示 */
+:root #subSidebarContent a.is-current {
+  background-color: var(--dk-accent);
+  color: #ffffff;
+}
+
+/* ユーザーメニュー：index.html と同じ白基調（上の Tailwind 上書きを打ち消す） */
+:root #userMenu {
+  background-color: #ffffff;
+  border-color: #f3f4f6;
+  color: #000000;
+}
+:root #userMenu .bg-gray-100 { background-color: #f3f4f6; }
+:root #userMenu .text-gray-500 { color: #6b7280; }
+:root #userMenu .text-blue-500 { color: #3b82f6; }
+:root #userMenu .border-gray-100 { border-color: #f3f4f6; }
+
+:root footer {
+  background-color: #262626; /* index.html のフッターと同じ（neutral-800） */
+}
+
+/* =========================
+   Layout: AppFrame（index.html と同様に、ヘッダー・サイドバー・フッターの内側を角丸の枠にする）
+   - 外枠（body）は #262626、枠の中（#mainContent）は従来のページ背景 #E5E5E5
+   - 各ページはウィンドウスクロールのため（sticky 見出し等が依存）、枠自体はスクロール容器にしない
+   - 上側の角はスクロールしても見えるよう、sticky の疑似要素で角の外側を塗る
+========================= */
+:root body:has(#mainContent) {
+  background-color: #262626;
+}
+:root #mainContent {
+  margin-top: 56px;          /* ヘッダー高さ（pt-14 の代わりに外側の余白で確保） */
+  padding-top: 0;
+  min-height: calc(100vh - 56px);
+  background-color: var(--dk-bg);
+  border-radius: 12px;
+  overflow: clip;            /* 角丸でフッター等を切り抜く（sticky を壊さない clip を使用） */
+}
+:root #mainContent::before {
+  content: "";
+  position: sticky;
+  top: 56px;
+  z-index: 35;               /* ページ内の sticky 見出し（z-index: 20 等）より前面、ヘッダー（z-40）より背面 */
+  display: block;
+  height: 12px;
+  margin-bottom: -12px;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 12px 12px, transparent 11.5px, #262626 12px) left top / 12px 12px no-repeat,
+    radial-gradient(circle at 0 12px, transparent 11.5px, #262626 12px) right top / 12px 12px no-repeat;
+}
+
+/* =========================================================
+   Component: Modal（新デザイン）
+   構造：.fixed.inset-0（ルート）> .absolute.inset-0（暗幕）+ .relative.bg-white（本体）
+   本文エリアと同じグレー基調：本体 #E5E5E5、見出しはパネル見出しと同じ #404040 の帯、ボタン欄 #D4D4D4
+   ページ全体の配色上書き（text-gray-* を明るくする等）はモーダル内では打ち消す
+========================================================= */
+:root {
+  --dk-modal-bg: #E5E5E5;
+  --dk-modal-head: #404040;
+  --dk-modal-foot: #E5E5E5;
+  --dk-modal-text: #404040;
+}
+
+:root .fixed.inset-0 > .absolute.inset-0.bg-black\/40 {
+  background-color: rgba(0, 0, 0, 0.55);
+}
+
+:root .fixed.inset-0 > .relative.bg-white {
+  background-color: var(--dk-modal-bg);
+  color: var(--dk-modal-text);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
+}
+
+/* ヘッダー（タイトル＋閉じる）：パネル見出し（.c-panel-title）と同じ濃いグレーの帯 */
+:root .fixed.inset-0 > .relative.bg-white > .justify-between:first-child {
+  background-color: var(--dk-modal-head);
+  padding-top: 12px;
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+}
+:root .fixed.inset-0 > .relative.bg-white > .justify-between:first-child h2 {
+  color: #ffffff;
+}
+
+/* 閉じる（×）ボタン */
+:root .fixed.inset-0 > .relative.bg-white > .justify-between:first-child button {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  color: #d4d4d4;
+  transition: background-color 0.15s, color 0.15s;
+}
+:root .fixed.inset-0 > .relative.bg-white > .justify-between:first-child button:hover {
+  background-color: #525252;
+  color: #ffffff;
+}
+
+/* フッター（ボタン欄） */
+:root .fixed.inset-0 > .relative.bg-white > .flex.gap-3.px-6,
+:root .fixed.inset-0 > .relative.bg-white > .c-form-actions {
+  border-top: none; /* 区切り線なし（border-t 指定のモーダルも含めて消す） */
+  padding-top: 16px;
+  background-color: var(--dk-modal-foot);
+}
+
+/* モーダル内の補助エリア（bg-gray-50） */
+:root .fixed.inset-0 > .relative.bg-white .bg-gray-50 {
+  background-color: #F5F5F5;
+  border: 1px solid #D4D4D4;
+}
+
+/* モーダル内の文字色・罫線：ページ全体の上書き（暗い背景向けの明るい色）を戻す */
+:root .fixed.inset-0 > .relative.bg-white .text-gray-900,
+:root .fixed.inset-0 > .relative.bg-white .text-gray-800,
+:root .fixed.inset-0 > .relative.bg-white .text-gray-700 { color: #262626; }
+:root .fixed.inset-0 > .relative.bg-white .text-gray-600 { color: #404040; }
+:root .fixed.inset-0 > .relative.bg-white .text-gray-500,
+:root .fixed.inset-0 > .relative.bg-white .text-gray-400 { color: #737373; }
+:root .fixed.inset-0 > .relative.bg-white .border-gray-100,
+:root .fixed.inset-0 > .relative.bg-white .border-gray-200 { border-color: #D4D4D4; }
+
+/* モーダル内のボタン：グレー背景に合わせて白地・濃い文字にする */
+:root .fixed.inset-0 > .relative.bg-white :is(
+  .c-form-btn-cancel,
+ 
+  button.border-gray-300, .dk-dialog-btn-cancel) {
+  background: #E5E5E5;
+  border-color: #262626;
+  color: #262626;
+}
+:root .fixed.inset-0 > .relative.bg-white :is(
+  .c-form-btn-cancel,
+ 
+  button.border-gray-300, .dk-dialog-btn-cancel):hover {
+  background: #262626;
+  border-color: #E5E5E5;
+  color: #ffffff;
+}
+
+:root .fixed.inset-0 > .relative.bg-white :is(
+  .c-form-btn-delete, .c-side-btn-delete, .c-btn-danger, .dk-dialog-btn-danger):not(:hover) {
+  background: #ffffff;
+  color: #dc2626;
+}
+
+/* =========================================================
+   Component: Button（新デザイン）
+   各ページ固有のボタンクラスを役割ごとに 4 種類へ統一する
+     Primary   : 保存・確定・送信・ダウンロード（amber 塗り）
+     Secondary : キャンセル・戻る（グレー枠線）
+     Danger    : 削除・差し戻し（赤枠線 → hover で赤塗り）
+     Neutral   : 追加・ツール系（濃グレー塗り → hover で amber 枠）
+========================================================= */
+
+/* ---------- Primary ---------- */
+:root .c-side-btn-save,
+:root .c-form-btn-save,
+:root .dk-dialog-btn-primary,
+:root .c-btn-primary {
+  background: var(--dk-accent);
+  border: 1px solid var(--dk-accent);
+  color: #171717;
+  font-weight: 700;
+  box-shadow: 0 2px 10px rgba(251, 191, 36, 0.25);
+  transition: background-color 0.15s, border-color 0.15s, box-shadow 0.15s, color 0.15s;
+}
+:root .c-side-btn-save:hover:not(:disabled),
+:root .c-form-btn-save:hover:not(:disabled),
+:root .dk-dialog-btn-primary:hover:not(:disabled),
+:root .c-btn-primary:hover:not(:disabled) {
+  background: #fcd34d;
+  border-color: #fcd34d;
+  color: #171717;
+  box-shadow: 0 4px 16px rgba(251, 191, 36, 0.4);
+}
+:root .c-btn-primary:disabled {
+  background: var(--dk-panel);
+  border-color: var(--dk-panel);
+  color: #8a8a8a;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+/* ---------- Secondary ---------- */
+:root .c-form-btn-cancel,
+:root .fixed.inset-0 button.border-gray-300,
+:root .dk-dialog-btn-cancel,
+:root .c-btn-secondary {
+  background: transparent;
+  border: 1px solid #737373;
+  color: #e5e5e5;
+  font-weight: 600;
+  box-shadow: none;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+}
+:root .c-form-btn-cancel:hover,
+:root .fixed.inset-0 button.border-gray-300:hover,
+:root .dk-dialog-btn-cancel:hover,
+:root .c-btn-secondary:hover {
+  background: var(--dk-panel);
+  border-color: #a3a3a3;
+  color: #ffffff;
+}
+
+/* ---------- Danger ---------- */
+:root .c-form-btn-delete,
+:root .c-side-btn-delete,
+:root .c-btn-danger,
+:root .dk-dialog-btn-danger {
+  background: transparent;
+  border: 1px solid #ef4444;
+  color: #f87171;
+  font-weight: 600;
+  box-shadow: none;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+}
+:root .c-form-btn-delete:hover:not(:disabled),
+:root .c-side-btn-delete:hover:not(:disabled),
+:root .c-btn-danger:hover:not(:disabled),
+:root .dk-dialog-btn-danger:hover:not(:disabled) {
+  background: #dc2626;
+  border-color: #dc2626;
+  color: #ffffff;
+}
+
+/* ---------- Neutral ---------- */
+:root .c-side-btn-neutral,
+:root .c-btn-neutral,
+:root .wkh-add-btn,
+:root .wkh-comment-reply-btn,
+:root .mbo-comment-reply-btn {
+  background: #333333;
+  border: 1px solid #525252;
+  color: #f5f5f5;
+  font-weight: 600;
+  box-shadow: none;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+}
+:root .c-side-btn-neutral:hover,
+:root .c-btn-neutral:hover,
+:root .wkh-add-btn:hover,
+:root .wkh-comment-reply-btn:hover,
+:root .mbo-comment-reply-btn:hover {
+  background: var(--dk-panel);
+  border-color: var(--dk-accent);
+  color: var(--dk-accent);
+}
+:root .c-side-btn-neutral i {
+  color: inherit;
+}
+
+/* 確認ダイアログ（common.js の showConfirmDialog）：本文とボタン。ボタンの配色は上の Secondary（とどまる側）／Primary・Danger（OK 側） */
+.dk-dialog-message {
+  padding: 0 24px 8px;
+  font-size: 13px;
+  line-height: 1.7;
+  white-space: pre-line;
+}
+:root .dk-dialog-btn {
+  height: 34px;
+  padding: 0 22px;
+  font-size: 13px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* モーダル内フォームボタン（050）：押しやすいサイズに */
+:root .c-form-btn {
+  height: 34px;
+  padding: 0 22px;
+  font-size: 13px;
+  border-radius: 6px;
+}
+
+
+/* Neutral ボタンの無効状態（照会・承認・面談結果モードの行追加など） */
+:root .wkh-add-btn:disabled,
+:root .wkh-add-btn:disabled:hover {
+  background: transparent;
+  border-color: var(--dk-line);
+  color: #5c5c5c;
+  cursor: not-allowed;
+}

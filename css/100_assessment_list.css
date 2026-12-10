@@ -1,0 +1,20 @@
+/* 100 アセスメント一覧だけのスタイル。共通部品（c-panel・c-form-table・c-list-table・c-status-tabs・c-list-actions 等）は components.css */
+
+/* Component: AssessmentListSlot（自己評価／360°／上長評価の実施状況：評価者名＋日時） */
+.c-list-table td.asl-col-slot {
+  min-width: 140px;
+}
+.asl-slot-name {
+  font-size: 12px;
+}
+.asl-slot-time {
+  font-size: 10px;
+  color: #737373;
+}
+.asl-slot-empty {
+  color: #A3A3A3;
+}
+/* 行ホバー（黄色）では日時・未実施も白文字にする */
+.c-list-table tbody tr:hover :is(.asl-slot-time, .asl-slot-empty) {
+  color: #ffffff;
+}

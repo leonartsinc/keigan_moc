@@ -1,0 +1,7 @@
+/* 040 ユーザ一覧だけのスタイル。共通部品（c-panel・c-form-table・c-list-table・c-tag・モーダル等）は components.css */
+
+/* 招待状況のタグ（未送信／送信済／有効化／期限切れ） */
+.c-tag.is-unsent  { background: transparent; color: #A3A3A3; }
+.c-tag.is-sent    { background: #E5E5E5; color: #F97316; }
+.c-tag.is-active  { background: #F97316; color: #ffffff; }
+.c-tag.is-expired { background: #E5E5E5; color: #ef4444; }

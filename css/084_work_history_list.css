@@ -1,0 +1,9 @@
+/* 084 職務経歴一覧だけのスタイル。共通部品（c-panel・c-form-table・c-list-table・c-status-tabs・c-tag 等）は components.css */
+
+/* 備考列：長い文章でも広がりすぎないようにする（横スクロールの明細） */
+.c-list-table .whl-col-note {
+  min-width: 280px;
+  max-width: 400px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

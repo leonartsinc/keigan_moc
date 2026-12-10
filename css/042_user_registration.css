@@ -1,0 +1,9 @@
+/* 042 ユーザ登録だけのスタイル。共通部品（c-panel・c-form-table・c-side-nav 等）は components.css */
+
+/* ユーザ情報とログイン情報（ログインメール・パスワード）の区切り線 */
+.c-form-table tr.usr-divider-row td {
+  padding: 0;
+  border: none;
+  border-top: 2px solid #A3A3A3;
+  height: 0;
+}

@@ -1,0 +1,89 @@
+/* ══════════════════════════════════════════════════════════════
+   上長評価（104・106） 専用の差分スタイル
+   共通部分は assessment.css にあるため、必ず assessment.css の後に読み込むこと。
+   ══════════════════════════════════════════════════════════════ */
+
+/* ── 人物のメイン年度評価列（assessment_approval 専用） ── */
+div.c-tier__header {
+    grid-template-columns: 1fr 70px 70px 70px 70px 70px;
+}
+div.c-subsection dl {
+    grid-template-columns: minmax(120px, 5fr) minmax(280px, 12fr) 70px 70px 70px 70px 70px;
+}
+div.c-tier__header h3.main-eval-hd {
+    background-color: #3a6ea5;
+    color: #fff;
+    font-size: 1em;
+    font-weight: normal;
+    text-align: center;
+    margin: 0;
+    padding: 3px 5px;
+    border-left: 1px solid #2d5a87;
+}
+dd.main-eval-val {
+    border-left: 1px solid #aac4e0;
+    padding: 5px 0;
+    background-color: rgba(58, 110, 165, 0.04);
+}
+dd.main-eval-val ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+div.c-subsection dd.main-eval-val li {
+    font-size: 11px;
+    color: #3a6ea5;
+    font-style: italic;
+    text-align: center;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+/* ── 上長評価列（manager2-page専用：本人評価の左に上長評価の％表示列を追加） ── */
+/* 編集エリア（dt / dd 先頭2列）の幅定義には手を加えず、70px列を1つ追加するだけに留める */
+body.manager2-page div.c-tier__header {
+    grid-template-columns: 1fr 70px 70px 70px 70px 70px 70px;
+}
+body.manager2-page div.c-subsection dl {
+    grid-template-columns: minmax(120px, 5fr) minmax(280px, 12fr) 70px 70px 70px 70px 70px 70px;
+}
+div.c-tier__header h3.manager-eval-hd {
+    background-color: #b5651d;
+    color: #fff;
+    font-size: 1em;
+    font-weight: normal;
+    text-align: center;
+    margin: 0;
+    padding: 3px 5px;
+    border-left: 1px solid #8a4b15;
+}
+dd.manager-eval-val {
+    border-left: 1px solid #ddb28f;
+    padding: 5px 0;
+    background-color: rgba(181, 101, 29, 0.05);
+}
+dd.manager-eval-val ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+div.c-subsection dd.manager-eval-val li {
+    font-size: 11px;
+    color: #b5651d;
+    font-style: italic;
+    text-align: center;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    overflow: hidden;
+}

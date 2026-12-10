@@ -1,0 +1,15 @@
+/* 010 システム管理者登録だけのスタイル。共通部品（c-panel・c-form-table・c-side-nav 等）は components.css */
+
+/* Component: RegistrationSectionMode（照会モード：入力欄の枠・背景を消して表示用にする。鉛筆ボタンで編集に切り替え） */
+.c-panel[data-mode="view"] .c-inp,
+.c-panel[data-mode="view"] .c-sel {
+  border-color: transparent;
+  background: transparent;
+  color: #404040;
+  padding-left: 0;
+  opacity: 1;
+}
+.c-panel[data-mode="view"] .c-inp:focus,
+.c-panel[data-mode="view"] .c-sel:focus {
+  box-shadow: none;
+}

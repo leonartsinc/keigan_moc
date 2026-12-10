@@ -1,0 +1,13 @@
+/* 110 360°一覧だけのスタイル。共通部品（c-panel・c-form-table・c-list-table・c-list-actions 等）は components.css */
+
+/* 評価日時の列 */
+.c-list-table td.tsl-col-time {
+  font-size: 11px;
+  color: #737373;
+}
+.tsl-slot-empty {
+  color: #A3A3A3;
+}
+.c-list-table tbody tr:hover :is(td.tsl-col-time, .tsl-slot-empty) {
+  color: #ffffff;
+}

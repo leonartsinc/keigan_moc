@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>慧眼（egen）｜経歴書・職務経歴書（個人）</title>
+  <link rel="icon" href="img/siteicon.png" sizes="192x192" />
+  <link rel="stylesheet" href="css/topstyle.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/theme-dark.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/080_career_document_individual.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100">
+  <div id="app-header"></div>
+
+  <div id="mainContent" class="pt-14 min-h-screen flex flex-col transition-all duration-300" style="margin-left:78px; width:calc(100% - 80px);">
+
+    <main class="max-w-6xl mx-auto px-4 pb-5 flex-1 w-full">
+
+      <!-- Layout: CareerDocIndividualPageHead（ぱんくず＋タイトル：ヘッダー直下に固定） -->
+      <div class="c-page-head">
+
+      <!-- Component: CareerDocIndividualBreadcrumb -->
+      <div class="site-breadcrumb">
+        <a href="050_profile.html" id="cdi-breadcrumb-profile" class="hover:text-orange-400 transition">プロフィール</a>
+        <i class="fa-solid fa-chevron-right"></i>
+        <span class="is-current">経歴書・職務経歴書</span>
+      </div>
+      <!-- /Component: CareerDocIndividualBreadcrumb -->
+
+      <!-- Component: CareerDocIndividualTopBar -->
+      <div class="c-topbar">
+        <span class="c-page-title">経歴書・職務経歴書</span>
+      </div>
+      <!-- /Component: CareerDocIndividualTopBar -->
+
+      </div>
+      <!-- /Layout: CareerDocIndividualPageHead -->
+
+      <!-- Component: CareerDocIndividualTargetPanel（対象者） -->
+      <section class="c-panel">
+        <div class="c-panel-title">
+          <span>対象者</span>
+        </div>
+        <table class="c-form-table">
+          <tbody>
+            <tr>
+              <td class="c-label">氏名</td>
+              <td class="c-value">
+                <span class="c-static" id="cdi-target-name">獅子　太郎</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+      <!-- /Component: CareerDocIndividualTargetPanel -->
+
+      <!-- Component: CareerDocIndividualOutputContentPanel（出力内容：経歴書／職務経歴書を左右に並べる） -->
+      <div class="c-panel-cols">
+        <section class="c-panel">
+          <div class="c-panel-title">
+            <span>出力内容（経歴書）</span>
+          </div>
+          <table class="c-form-table">
+            <tbody>
+            <tr>
+              <td class="c-label">学歴</td>
+              <td class="c-value">
+                <label class="c-radio-label">
+                  <input type="radio" name="cdi-out-education" value="する" checked> する
+                </label>
+                <label class="c-radio-label">
+                  <input type="radio" name="cdi-out-education" value="しない"> しない
+                </label>
+              </td>
+            </tr>
+            <tr>
+              <td class="c-label">免許・資格</td>
+              <td class="c-value">
+                <label class="c-radio-label">
+                  <input type="radio" name="cdi-out-license" value="する" checked> する
+                </label>
+                <label class="c-radio-label">
+                  <input type="radio" name="cdi-out-license" value="しない"> しない
+                </label>
+              </td>
+            </tr>
+            <tr>
+              <td class="c-label">研修・訓練</td>
+              <td class="c-value">
+                <label class="c-radio-label">
+                  <input type="radio" name="cdi-out-training" value="する" checked> する
+                </label>
+                <label class="c-radio-label">
+                  <input type="radio" name="cdi-out-training" value="しない"> しない
+                </label>
+              </td>
+            </tr>
+            </tbody>
+          </table>
+        </section>
+        <section class="c-panel">
+          <div class="c-panel-title">
+            <span>出力内容（職務経歴書）</span>
+          </div>
+          <table class="c-form-table">
+            <tbody>
+            <tr>
+              <td class="c-label">職歴</td>
+              <td class="c-value">
+                <label class="c-radio-label">
+                  <input type="radio" name="cdi-out-work-history" value="する" checked onchange="applyWorkHistoryOutputMode()"> する
+                </label>
+                <label class="c-radio-label">
+                  <input type="radio" name="cdi-out-work-history" value="しない" onchange="applyWorkHistoryOutputMode()"> しない
+                </label>
+              </td>
+            </tr>
+            <tr>
+              <td class="c-label">出力方法</td>
+              <td class="c-value">
+                <label class="c-check-label">
+                  <input type="checkbox" id="cdi-out-work-history-sheet"> 別シートで出力
+                </label>
+              </td>
+            </tr>
+            </tbody>
+          </table>
+        </section>
+      </div>
+      <!-- /Component: CareerDocIndividualOutputContentPanel -->
+
+      <!-- Component: CareerDocIndividualOutputFormatPanel（出力形式） -->
+      <section class="c-panel">
+        <div class="c-panel-title">
+          <span>出力形式</span>
+        </div>
+        <table class="c-form-table">
+          <tbody>
+            <tr>
+              <td class="c-label">文字コード</td>
+              <td class="c-value">
+                <label class="c-radio-label">
+                  <input type="radio" name="cdi-out-charset" value="UTF-8" checked> UTF-8（推奨）
+                </label>
+                <label class="c-radio-label">
+                  <input type="radio" name="cdi-out-charset" value="Shift-JIS"> Shift-JIS
+                </label>
+                <span class="c-note c-note-inline">Excel2016より前のバージョンのExcelをお使いの方はShift-JISをご利用ください。</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+      <!-- /Component: CareerDocIndividualOutputFormatPanel -->
+
+      <!-- Component: CareerDocIndividualActionBar（ダウンロード／キャンセル） -->
+      <div class="c-list-actions">
+        <span class="c-note">※EXCEL形式のファイルで出力します</span>
+        <button type="button" class="c-btn c-btn-primary" onclick="downloadCareerDocument()">
+          <i class="fa-solid fa-download"></i>ダウンロード
+        </button>
+        <button type="button" class="c-btn c-btn-secondary" onclick="cancelCareerDocument()">キャンセル</button>
+      </div>
+      <!-- /Component: CareerDocIndividualActionBar -->
+
+    </main>
+
+    <div id="app-footer"></div>
+  </div>
+
+  <script src="js/common.js"></script>
+  <script>
+    // ぱんくず「プロフィール」：050 から受け取った表示モード（c）のプロフィールに戻る
+    (() => {
+      const c = new URLSearchParams(window.location.search).get("c");
+      if (["1", "2", "3"].includes(c)) {
+        document.getElementById("cdi-breadcrumb-profile").href = `050_profile.html?c=${c}`;
+      }
+    })();
+
+    mountHeader('経歴書・職務経歴書（個人）画面');
+    mountFooter();
+
+    // ========== 職歴を出力：別シートで出力チェックボックスの活性制御 ==========
+    function applyWorkHistoryOutputMode() {
+      const doOutput = document.querySelector('input[name="cdi-out-work-history"]:checked').value === "する";
+      const sheetCheck = document.getElementById("cdi-out-work-history-sheet");
+      sheetCheck.disabled = !doOutput;
+      if (!doOutput) sheetCheck.checked = false;
+    }
+
+    // ========== ダウンロード・キャンセル ==========
+    function downloadCareerDocument() {
+      const name = document.getElementById("cdi-target-name").textContent.trim();
+      alert(`${name}さんの経歴書・職務経歴書をダウンロードしました（モック）`);
+    }
+
+    function cancelCareerDocument() {
+      leavePageOnCancel(); // ぱんくずの前の画面（同じ表示モードのプロフィール）へ
+    }
+
+    // ========== 初期化 ==========
+    applyWorkHistoryOutputMode();
+  </script>
+
+</body>
+</html>

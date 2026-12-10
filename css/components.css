@@ -1,0 +1,972 @@
+/* =========================================================
+   共通部品（components.css）
+   - 050 プロフィールのデザインを全ページで使うための共通クラス（c- 接頭辞）
+   - 色・罫線・余白などの見た目はここにだけ書く。各ページの CSS にはそのページだけの差分を書く
+   - 新しい部品が必要になったら、まずここに足す（1 ページだけに書かない）
+   - 読み込み順：topstyle.css → theme-dark.css → components.css → ページの CSS
+   - ボタンの配色（保存＝Primary／キャンセル＝Secondary 等）は theme-dark.css の Component: Button
+   ========================================================= */
+
+/* Component: TopBar */
+/* Layout: PageHead（ぱんくず＋タイトルをヘッダー直下に固定。上下の余白も含めて背景で覆い、スクロールする内容を隠す） */
+.c-page-head {
+  position: sticky;
+  top: 56px;
+  z-index: 20;
+  padding: 20px 0 14px;
+  background: #E5E5E5; /* ページ背景と同色。下を通る目次・明細を隠す */
+}
+
+.c-topbar {
+  margin-bottom: 0;
+}
+.c-topbar-tab {
+  margin-left: 18px;
+  font-size: 12px;
+  color: #737373;
+  padding-bottom: 4px;
+  border-bottom: 2px solid transparent;
+  text-decoration: none;
+}
+.c-topbar-tab:hover {
+  color: #262626;
+}
+.c-topbar-tab.is-active {
+  color: #262626;
+  font-weight: 600;
+  border-bottom-color: #FBBF24;
+}
+.c-page-title {  
+  color: #262626;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* Component: Sidebar */
+.c-side-nav {
+  border: 1px solid #E5E5E5;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.c-nav-link {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 10px 14px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #ffffff;
+  background: #737373;
+  border: none;
+  border-top: 1px solid #E5E5E5;
+  border-left: 3px solid transparent;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.15s ease;
+}
+.c-nav-link:first-child {
+  border-top: none;
+}
+.c-nav-link:hover {
+  background: #FBBF24;
+  color: #ffffff;
+}
+.c-nav-link.is-active {
+  background: #FBBF24;
+  color: #ffffff;
+  font-weight: 500;
+  border-left-color: #FBBF24;
+}
+
+/* Component: ActionButtons */
+.c-side-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 14px;
+}
+.c-side-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  height: 36px;
+  border-radius: 5px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+/* .c-side-btn-neutral / .c-side-btn-save の配色は theme-dark.css（Button：Neutral／Primary）で指定 */
+.c-side-btn-cancel {
+  background: #E5E5E5;
+  color: #262626;
+  border: 1px solid #262626;
+}
+.c-side-btn-cancel:hover {
+  background: #262626;
+  color: #ffffff;
+  border: 1px solid #E5E5E5;
+}
+
+/* Component: Sidebar（目次：初期表示の縦位置のままスクロールに追従） */
+.c-side-sticky {
+  position: sticky;
+  top: 142px;
+}
+/* 単独タブ（single=1）：ぱんくず（28px）を出さない分、目次の固定位置・見出しの表示位置を上げる */
+.is-single-tab .c-side-sticky {
+  top: 114px;
+}
+.is-single-tab .c-panel {
+  scroll-margin-top: 114px;
+}
+
+/* Component: Panel */
+.c-panel {
+  scroll-margin-top: 142px; /* 目次クリック時、固定ヘッダー（ぱんくず＋タイトル）の下に見出しを表示 */
+  background: #E5E5E5;
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+
+/* body hyo title */
+.c-panel-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #404040;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 8px 14px;
+  border-left: 1px solid #E5E5E5;
+  border-right: 1px solid #E5E5E5;
+  border-bottom: 0.25px solid #E5E5E5;
+  border-top-left-radius: 5px;
+  border-top-right-radius: 5px;
+}
+table.c-form-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+.c-form-table td {
+  border: 1px solid #E5E5E5;
+  vertical-align: middle;
+}
+.c-form-table td.c-label {
+  background: #A3A3A3;
+  width: 120px;
+  padding: 6px 10px;
+  text-align: right;
+  color: #ffffff;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/*ここを変えると上までかわる26/12/1maruo*/
+.c-form-table td.c-value {
+  padding: 5px 10px;
+  background: #F5F5F5;
+}
+.req-mark {
+  color: #ef4444;
+  margin-right: 4px;
+  font-weight: 700;
+}
+
+.c-inp, .c-sel {
+  height: 26px;
+  padding: 0 8px;
+  border: 1px solid #E5E5E5;
+  border-radius: 3px;
+  font-size: 12px;
+  color: #404040;
+  background: #ffffff;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+/* リストボックスを開いたときの選択肢：白背景＋入力欄と同じ文字色
+   （theme-dark.css の :root select option を上書きするため :root を付けて詳細度を上げる） */
+:root .c-sel option {
+  background-color: #ffffff;
+  color: #404040;
+}
+.c-inp:focus, .c-sel:focus {
+  outline: none;
+  border-color: #FBBF24;
+  box-shadow: 0 0 0 2px rgba(251,146,60,0.15);
+}
+.c-textarea {
+  padding: 6px 8px;
+  border: 1px solid #E5E5E5;
+  border-radius: 3px;
+  font-size: 12px;
+  color: #404040;
+  background: #ffffff;
+  resize: vertical;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.c-textarea:focus {
+  outline: none;
+  border-color: #FBBF24;
+  box-shadow: 0 0 0 2px rgba(251,146,60,0.15);
+}
+.c-radio-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: #404040;
+  margin-right: 20px;
+  cursor: pointer;
+}
+.c-check-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: #404040;
+  margin-right: 20px;
+  cursor: pointer;
+}
+.c-check-label input,
+.c-radio-label input {
+  accent-color: #FBBF24;
+}
+.c-sep {
+  margin: 0 4px;
+  color: #737373;
+}
+.c-computed {
+  display: inline-flex;
+  align-items: center;
+  font-size: 12px;
+  color: #737373;
+  margin-left: 6px;
+}
+.c-computed-label {
+  display: inline-flex;
+  align-items: center;
+  font-size: 11px;
+  color: #737373;
+}
+.c-warn-note {
+  display: inline-block;
+  margin-left: 10px;
+  font-size: 11px;
+  color: #ef4444;
+}
+
+.c-inline-label {
+  margin: 0 8px 0 14px;
+  font-size: 12px;
+  color: #909090;
+}
+
+/* Component: PanelSummary（経歴／免許・資格の見出し横サマリー） */
+.c-panel-summary {
+  flex: 1;
+  margin-left: 14px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #A3A3A3;
+}
+
+/* Component: AddButton（一覧見出しの＋追加ボタン） */
+.c-add-btn,
+.c-panel-title-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 4px;
+  border: none;
+  background: transparent;
+  color: #ffffff;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.c-add-btn:hover,
+.c-panel-title-btn:hover {
+  color: #FBBF24;
+}
+.c-add-btn:disabled,
+.c-panel-title-btn:disabled {
+  color: #737373;
+  cursor: not-allowed;
+}
+
+/* Component: UsageTag（経歴一覧：利用／退会／申請中、承認：自／済／未） */
+.c-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.c-tag.is-active {
+  background: transparent;
+  color: #F97316;
+}
+.c-tag.is-withdrawn {
+  background: transparent;
+  color: #737373;
+}
+.c-tag.is-pending {
+  background: transparent;
+  color: #ef4444;
+}
+.c-tag.is-self {
+  background: #737373;
+  color: #ffffff;
+}
+.c-tag.is-done {
+  background: #E5E5E5;
+  color: #F97316;
+}
+.c-tag.is-review {
+  background: #ef4444;
+  color: #ffffff;
+}
+
+/* Component: AttachmentIcon（免許・資格／研修・訓練：添付ファイル） */
+.c-attach-link {
+  display: inline-flex;
+  color: #F97316;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+.c-attach-link:hover {
+  color: #ffffff;
+}
+.c-attach-icon-disabled {
+  color: #D4D4D4;
+  cursor: not-allowed;
+}
+
+/* Component: StaticInfo（所属企業情報） */
+table.c-form-table-static {
+  margin: 0;
+  width: 100%;
+}
+/* 所属企業情報の値セルだけ背景を変える（他の .c-form-table には影響しない） */
+table.c-form-table-static td.c-value {
+  background: #D4D4D4;
+}
+.c-static {
+  font-size: 12px;
+  color: #404040;
+}
+.c-link {
+  font-size: 12px;
+  color: #404040;
+  text-decoration: none;
+}
+
+.c-status-badge {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 10px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+}
+/* 在籍バッチ */
+.c-status-badge.is-active {
+  background: #F97316;
+  color: #ffffff;
+}
+
+/* Component: ListSection（人事履歴／休職履歴／職歴） */
+.c-subtitle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #404040;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 500;
+  min-height: 40px; /* ＋ボタンが非表示の照会時も他の明細の見出しと同じ高さにする */
+  padding: 8px 14px;
+  margin-top: 16px;
+  border: 0.25px solid #E5E5E5;
+  border-top-left-radius: 5px;
+  border-top-right-radius: 5px;
+}
+.c-list-wrap {
+  position: relative;
+  margin: 0;
+  overflow-x: hidden;
+}
+.c-list-wrap-last {
+  margin-bottom: 0;
+}
+
+/* Component: ListCollapse（明細：表示件数固定＋もっと見る展開） */
+.c-list-fade {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 26px;
+  background: linear-gradient(to top, rgb(212, 212, 212), rgb(250, 250, 250,0));
+  pointer-events: none;
+}
+
+/* もっと見る背景 */
+.c-list-more {
+  margin: 0;
+  padding: 6px 0;
+  text-align: center;
+  background: #D4D4D4;
+  border-top: none;
+}
+
+/* もっと見るボタン */
+.c-list-more-btn {
+  background: transparent;
+  border: none;
+  border-radius: 4px;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 2px 8px;
+  transition: all 0.15s ease;
+}
+.c-list-more-btn:hover {
+  color: #404040;
+}
+table.c-list-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+/* 明細 */
+.c-list-table th {
+  background: #A3A3A3;
+  color: #ffffff;
+  font-weight: 500;
+  text-align: left;
+  padding: 6px 10px;
+  border: 1px solid #E5E5E5;
+  white-space: nowrap;
+}
+.c-list-table td {
+  background: #ffffff;
+  padding: 6px 10px;
+  border: 1px solid #E5E5E5;
+  color: #404040;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* 行ホバー：セル側に背景を持つため td に当てる（アイコン列は ProfileRowActionCell の色を維持） */
+.c-list-table tbody tr:hover td:not(.c-row-action-cell) {
+  background: #FBBF24;
+  color: #ffffff;
+}
+.c-empty-row {
+  text-align: center;
+  color: #a6a6a6;
+  padding: 20px 10px !important;
+}
+.c-col-center {
+  text-align: center;
+}
+
+/* Component: ListWrapScroll（職歴／MBO／アセスメント：列幅を保ったまま横スクロール） */
+.c-list-wrap-scroll {
+  overflow-x: auto;
+}
+table.c-list-table-wide {
+  table-layout: auto;
+  width: max-content;
+  min-width: 100%;
+  /* 右端のアイコン列を固定（sticky）すると、罫線を共有する collapse では固定列の縦線が消えるため、
+     罫線を各セルに持たせる（右・下＋先頭列の左・見出しの上）。見た目は他の明細と同じ 1px #E5E5E5 */
+  border-collapse: separate;
+  border-spacing: 0;
+}
+table.c-list-table-wide th,
+table.c-list-table-wide td {
+  border-width: 0 1px 1px 0;
+}
+table.c-list-table-wide th:first-child,
+table.c-list-table-wide td:first-child {
+  border-left-width: 1px;
+}
+table.c-list-table-wide thead th {
+  border-top-width: 1px;
+}
+table.c-list-table-wide th,
+table.c-list-table-wide td {
+  white-space: nowrap;
+  overflow: visible;
+  text-overflow: clip;
+}
+
+/* Component: SortableHeader（経歴：列ソート） */
+.c-sortable {
+  cursor: pointer;
+  user-select: none;
+  transition: color 0.15s ease;
+}
+.c-sortable:hover {
+  color: #FBBF24;
+}
+.c-sort-icon {
+  margin-left: 5px;
+  font-size: 10px;
+  color: #616161;
+}
+.c-sortable.is-sorted-asc,
+.c-sortable.is-sorted-desc {
+  color: #FBBF24;
+}
+.c-sortable.is-sorted-asc .c-sort-icon,
+.c-sortable.is-sorted-desc .c-sort-icon {
+  color: #FBBF24;
+}
+.c-sortable.is-sorted-desc .c-sort-icon {
+  transform: scaleY(-1);
+  display: inline-block;
+}
+
+/* Component: SectionDivider（研修・訓練／所属企業情報の区切り） */
+.c-section-divider {
+  border: none;
+  border-top: 0.5px solid #404040;
+  margin: 0 0 16px;
+}
+
+/* Component: LockedList（人事履歴・休職履歴：照会時は灰色の編集不可表示。所属企業情報の編集中は通常表示） */
+.c-panel:not(.is-editing) .c-list-table-locked td {
+  background: #D4D4D4;
+  color: #404040;
+}
+.c-panel:not(.is-editing) .c-list-table-locked tbody tr:hover td {
+  background: #D4D4D4;
+}
+
+/* Component: RowActionCell（明細：編集・照会アイコンの列。全明細で幅・背景を共通化） */
+.c-list-table .c-col-action {
+  width: 35px;
+}
+table.c-list-table td.c-row-action-cell {
+  width: 35px;
+  min-width: 35px;
+  max-width: 35px;
+  padding: 6px 0;
+  background: #A3A3A3;
+  transition: background-color 0.15s ease;
+}
+table.c-list-table td.c-row-action-cell:hover {
+  color: #FBBF24;  
+}
+
+.c-row-edit-icon {
+  color: #ffffff;
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+.c-row-action-cell:hover .c-row-edit-icon {
+  color: #FBBF24;  
+}
+
+/* 横スクロールする明細（職歴／MBO／アセスメント）：アイコン列を右端に固定 */
+table.c-list-table-wide:has(td.c-row-action-cell) th:last-child,
+table.c-list-table-wide td.c-row-action-cell {
+  position: sticky;
+  right: 0;
+  box-shadow: -1px 0 0 #E5E5E5; /* 下を通る列の上に左の縦線を描く（他の明細の罫線と同じ色） */
+}
+
+/* =========================================================
+   一覧画面（検索＋一覧）の部品：#4-G2 で追加（見本は 090 従業員一覧）
+   ========================================================= */
+
+/* Component: Button（汎用ボタンの大きさ。配色は theme-dark.css の Button：c-btn-primary／c-btn-secondary／c-btn-neutral） */
+.c-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 22px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+/* 明るい背景用：キャンセル系（Secondary）は 050 のキャンセルと同じ配色、押せない Primary はグレー */
+:root .c-btn.c-btn-secondary {
+  background: #E5E5E5;
+  border: 1px solid #262626;
+  color: #262626;
+}
+:root .c-btn.c-btn-secondary:hover {
+  background: #262626;
+  border-color: #E5E5E5;
+  color: #ffffff;
+}
+/* 削除・差し戻し（Danger）：明るい背景では白地に赤文字（hover で赤塗り） */
+:root .c-btn.c-btn-danger:not(:hover),
+:root .c-side-btn-delete:not(:hover) {
+  background: #ffffff;
+  color: #dc2626;
+}
+:root .c-btn.c-btn-primary:disabled {
+  background: #D4D4D4;
+  border-color: #D4D4D4;
+  color: #737373;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+/* 入力表の中に置く小さいボタン（入力欄と同じ高さ） */
+.c-btn.c-btn-sm {
+  height: 26px;
+  padding: 0 12px;
+}
+
+/* Component: PanelColumns（パネルを左右 2 列に並べる。狭い画面では縦に並べる） */
+.c-panel-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 20px;
+}
+@media (max-width: 960px) {
+  .c-panel-cols {
+    grid-template-columns: 1fr;
+  }
+}
+/* 押せないチェックボックス・ラジオの文字は薄くする */
+.c-check-label:has(input:disabled),
+.c-radio-label:has(input:disabled) {
+  color: #A3A3A3;
+  cursor: not-allowed;
+}
+
+/* Component: SearchPanel（検索条件のパネル。直下に SearchActions を置く） */
+.c-panel.c-search-panel {
+  margin-bottom: 0;
+}
+/* 長い選択肢（グループ名など）を持つリストボックス */
+.c-sel-wide {
+  width: 560px;
+}
+
+/* Component: SearchActions（検索ボタン行。c-search-actions-end を付けたボタンは右端に寄せる） */
+.c-search-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 0 20px;
+}
+.c-search-actions-end {
+  margin-left: auto;
+}
+
+/* 検索ボタンがない画面（選択するとすぐ絞り込む画面）で、検索条件パネルの下に余白を取る */
+.c-search-actions-spacer {
+  height: 20px;
+}
+
+/* Component: StatusTabs（一覧の絞り込みタブ：在籍状況・ステータスなど。配色は目次 c-nav-link と同じ） */
+.c-status-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.c-status-tab {
+  height: 28px;
+  padding: 0 16px;
+  border: none;
+  border-radius: 4px;
+  background: #737373;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+.c-status-tab:hover,
+.c-status-tab.is-active {
+  background: #FBBF24;
+}
+
+/* Component: Tag（追加の状態：差し戻し） */
+.c-tag.is-rejected {
+  background: #E5E5E5;
+  color: #ef4444;
+}
+
+/* Component: RowLink（明細内の文字リンク：承認・面談結果など。行ホバー時は白文字） */
+.c-row-link {
+  font-size: 12px;
+  font-weight: 600;
+  color: #F97316;
+  text-decoration: none;
+  cursor: pointer;
+}
+.c-row-link:hover {
+  text-decoration: underline;
+}
+.c-list-table tbody tr:hover .c-row-link {
+  color: #ffffff;
+}
+
+/* Component: CheckColumn（明細の選択チェック列。選択中の行は薄い黄色） */
+.c-list-table .c-col-check {
+  width: 36px;
+  min-width: 36px;
+  text-align: center;
+}
+.c-list-table input[type="checkbox"],
+.c-checkall-label input[type="checkbox"] {
+  accent-color: #FBBF24;
+}
+.c-list-table tbody tr.is-checked td:not(.c-row-action-cell) {
+  background: #FEF3C7;
+}
+.c-checkall-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+/* Component: ListActions（検索結果パネルの下のボタン行：評価開始・年度確定など。右寄せ） */
+.c-list-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  margin: -10px 0 20px;
+}
+
+/* =========================================================
+   Component: Modal（モーダルの共通指定。幅・余白・ボタン欄・中の部品はここにまとめる）
+   - 枠：<div class="relative bg-white rounded-xl shadow-2xl w-full c-modal-form mx-4 overflow-hidden">
+       入力・選択・確認のモーダルは c-modal-form（050 プロフィールと同じ幅）。
+       完了のお知らせなど 1 行で終わる小さいダイアログだけ c-modal-dialog
+   - 見出し帯（タイトル＋×）・背景の暗さは theme-dark.css（.fixed.inset-0 > .relative.bg-white）
+   - 中身：入力・選択は c-form-table c-form-table-modal（項目名＋値の表）、文章やリストは c-modal-body
+   - ボタン欄：c-form-actions に c-form-btn（保存＝c-form-btn-save／キャンセル＝c-form-btn-cancel／削除＝c-form-btn-delete）の順
+   ========================================================= */
+:root {
+  --c-modal-form-width: 960px;   /* 入力・選択・確認のモーダルの最大幅（全ページ共通） */
+  --c-modal-dialog-width: 384px; /* 小さいダイアログの最大幅 */
+}
+.c-modal-form {
+  max-width: var(--c-modal-form-width);
+}
+.c-modal-dialog {
+  max-width: var(--c-modal-dialog-width);
+}
+/* 表を使わない中身（確認の文章・対象の一覧など）：左右の余白を表（c-form-table-modal）とそろえる */
+.c-modal-body {
+  padding: 4px 24px 0;
+}
+.c-modal-message {
+  margin-top: 8px;
+  font-size: 13px;
+  color: #404040;
+}
+.c-modal-list {
+  margin-top: 10px;
+  max-height: 176px;
+  overflow-y: auto;
+  padding: 10px 12px;
+  background: #F5F5F5;
+  border: 1px solid #D4D4D4;
+  border-radius: 4px;
+  font-size: 12px;
+}
+
+table.c-form-table-modal {
+  margin: 4px 24px 0;
+  width: calc(100% - 48px);
+  table-layout: auto;
+}
+.c-file-inp {
+  font-size: 12px;
+  color: #d3d3d3;
+}
+.c-file-current {
+  margin-top: 6px;
+  font-size: 12px;
+  color: #909090;
+}
+.c-file-clear {
+  margin-left: 8px;
+  color: #ef4444;
+  text-decoration: none;
+  font-weight: 700;
+}
+.c-file-clear:hover {
+  text-decoration: underline;
+}
+.c-form-actions {
+  display: flex;
+  gap: 10px;
+  padding: 16px 24px 20px;
+}
+/* 高さ・余白・角丸・文字サイズと、保存／キャンセル／削除の配色は theme-dark.css（Button）で指定 */
+.c-form-btn {
+  border: 1px solid #424242;
+  background: rgb(245 245 245);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.c-radio-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 0;
+}
+/* 補足の注記（入力欄の下・ボタンの横など。モーダル以外でも使う） */
+.c-note {
+  font-size: 11px;
+  line-height: 1.6;
+  color: #737373;
+  margin-top: 10px;
+}
+.c-list-actions .c-note,
+.c-note.c-note-inline {
+  margin-top: 0;
+}
+.c-note.c-note-inline {
+  margin-left: 8px;
+}
+.c-field-err {
+  font-size: 11px;
+  color: #ef4444;
+  margin-top: 4px;
+}
+
+/* =========================================================
+   Component: AuthCard（ログイン前画面：020 ログイン・000 新規申込）
+   ヘッダー・フッターなしで画面中央にカードを置く。配色はパネルと同じグレー系
+   （上の帯＝パネル見出しの #404040 にロゴ、本体＝入力表の値の #F5F5F5）。ボタンは c-btn c-btn-primary c-auth-submit
+========================================================= */
+.c-auth-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 40px 16px;
+  background: #E5E5E5;
+}
+.c-auth-card {
+  width: 100%;
+  max-width: 360px;
+  background: #F5F5F5;
+  border: 1px solid #D4D4D4;
+  border-radius: 6px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+  overflow: hidden;
+  padding: 0 28px 28px;
+}
+.c-auth-brand {
+  display: flex;
+  justify-content: center;
+  margin: 0 -28px 22px;
+  padding: 14px 0;
+  background: #404040;
+}
+.c-auth-logo {
+  height: 34px;
+  width: auto;
+}
+.c-auth-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #262626;
+  text-align: center;
+  margin-bottom: 4px;
+}
+.c-auth-sub {
+  font-size: 12px;
+  color: #737373;
+  text-align: center;
+  margin-bottom: 22px;
+}
+.c-auth-field {
+  margin-bottom: 16px;
+}
+.c-auth-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: #404040;
+  margin-bottom: 6px;
+}
+.c-auth-label .req-mark {
+  margin: 0 0 0 2px;
+}
+.c-auth-inp {
+  width: 100%;
+  height: 38px;
+  padding: 0 12px;
+  border: 1px solid #D4D4D4;
+  border-radius: 4px;
+  font-size: 13px;
+  color: #404040;
+  background: #ffffff;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.c-auth-inp::placeholder {
+  color: #A3A3A3;
+}
+.c-auth-inp:focus {
+  outline: none;
+  border-color: #FBBF24;
+  box-shadow: 0 0 0 3px rgba(251,146,60,0.15);
+}
+.c-btn.c-auth-submit {
+  width: 100%;
+  height: 40px;
+  margin-top: 4px;
+  font-size: 14px;
+  border-radius: 5px;
+}
+.c-auth-footer {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid #D4D4D4;
+  text-align: center;
+  font-size: 12px;
+  color: #737373;
+}
+.c-auth-link,
+.c-auth-footer a {
+  color: #404040;
+  font-weight: 600;
+  text-decoration: underline;
+}
+.c-auth-link:hover,
+.c-auth-footer a:hover {
+  color: #F59E0B;
+}
