@@ -1,0 +1,132 @@
+/* 120 年度確定だけのスタイル。共通部品（c-panel・c-form-table・c-list-table・c-list-actions・c-tag 等）は components.css */
+
+/* タイトル横の年度・対象期間 */
+.afl-topbar-sub {
+  margin-left: 12px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #737373;
+}
+
+/* Component: FinalizeInfoBanner（操作の注意書き） */
+.afl-info-banner {
+  margin-bottom: 20px;
+  padding: 10px 14px;
+  background: #FEF3C7;
+  border: 1px solid #FBBF24;
+  border-radius: 4px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #404040;
+}
+.afl-info-banner strong {
+  font-weight: 700;
+  color: #C2410C;
+}
+
+/* 選択中の件数（下部のボタン行） */
+.afl-selected-count {
+  font-size: 12px;
+  color: #737373;
+}
+.afl-selected-count.is-active {
+  color: #F97316;
+  font-weight: 600;
+}
+
+/* 検索条件の入力欄の幅 */
+.afl-f-group {
+  width: 100%;
+}
+.afl-f-name {
+  width: 14rem;
+}
+.afl-f-year,
+.afl-f-status {
+  width: 12rem;
+}
+
+/* 明細の列幅 */
+.afl-col-w-check {
+  width: 4%;
+}
+.afl-col-w-year {
+  width: 11%;
+}
+.afl-col-w-group {
+  width: 26%;
+}
+.afl-col-w-title {
+  width: 8%;
+}
+.afl-col-w-career,
+.afl-col-w-mbo {
+  width: 7%;
+}
+.afl-col-w-name,
+.afl-col-w-assessment,
+.afl-col-w-fixed-at {
+  width: 9%;
+}
+.afl-col-w-fixed-by {
+  width: 10%;
+}
+
+/* Component: ConfirmModal（最終確認。対象のユーザの一覧） */
+.afl-confirm-note {
+  margin-top: 0;
+}
+.afl-confirm-users > * + * {
+  margin-top: 0.25rem;
+}
+.afl-confirm-user {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: #262626;
+}
+.afl-confirm-user__name {
+  font-weight: 600;
+}
+.afl-confirm-user__group {
+  margin-left: 0.25rem;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  color: #737373;
+}
+
+/* Component: CompleteModal（完了のお知らせ） */
+.afl-complete {
+  padding: 2rem;
+  text-align: center;
+}
+.afl-complete__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  margin: 0 auto 1rem;
+  border-radius: 9999px;
+  background-color: rgba(251, 191, 36, 0.22);
+}
+.afl-complete__icon i {
+  color: #FBBF24;
+  font-size: 1.5rem;
+  line-height: 2rem;
+}
+.afl-complete__title {
+  margin-bottom: 0.25rem;
+  font-size: 1rem;
+  line-height: 1.5rem;
+  font-weight: 700;
+  color: #262626;
+}
+.afl-complete__message {
+  margin-bottom: 1.5rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: #737373;
+}
+.afl-complete__close {
+  width: 100%;
+}

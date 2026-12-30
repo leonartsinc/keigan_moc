@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>慧眼（egen）｜辞書の設定</title>
+  <link rel="icon" href="img/siteicon.png" sizes="192x192" />
+  <link rel="stylesheet" href="css/topstyle.css">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/theme-dark.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/012_settings.css">
+</head>
+<body>
+  <div id="app-header"></div>
+
+  <div id="mainContent" class="app-main">
+
+    <main class="app-main__inner">
+
+      <!-- Layout: SettingsPageHead（ぱんくず＋タイトル：ヘッダー直下に固定。ぱんくずは表示中の画面に合わせて JS で書き換える） -->
+      <div class="c-page-head">
+        <div class="site-breadcrumb" id="dic-crumb"></div>
+        <div class="c-topbar">
+          <span class="c-page-title">辞書の設定</span>
+          <span class="c-note c-note-inline">役職・組織・職種などの選択肢と、その適用期間を設定できます（システム辞書は画面で変更しません）</span>
+        </div>
+      </div>
+
+
+      <!-- Component: DictListPanel（① 辞書の一覧） -->
+      <section class="c-panel" id="dic-sec-list">
+        <div class="c-panel-title"><span>辞書の一覧</span></div>
+        <div class="dic-body" id="dic-list-body"></div>
+      </section>
+
+      <!-- Component: DictDetailPanel（② 辞書の明細） -->
+      <section class="c-panel is-hidden" id="dic-sec-detail">
+        <div class="c-panel-title"><span id="dic-detail-title">辞書</span></div>
+        <div class="dic-body">
+          <div class="dic-head">
+            <h2 id="dic-title"></h2><span class="dic-badge" id="dic-badge"></span><span class="c-note" id="dic-desc"></span>
+          </div>
+
+          <div class="dic-base" id="dic-basebar">
+            <i class="fa-regular fa-calendar"></i><b>基準日</b>
+            <input type="date" id="dic-base" class="c-inp" value="2026-12-14" onchange="renderMain()">
+            <span class="dic-base-hint">この日に有効な姿を表示</span>
+            <span class="dic-chips" id="dic-chips"></span>
+            <span class="dic-spacer"></span>
+            <label class="c-check-label"><input type="checkbox" id="dic-out" onchange="renderMain()">期間外（廃止済み・開始前）も表示</label>
+          </div>
+
+          <div class="stg-toolbar">
+            <button type="button" class="c-btn c-btn-sm c-btn-secondary" onclick="backToDicts()"><i class="fa-solid fa-arrow-left"></i>辞書の一覧へ</button>
+            <button type="button" class="c-btn c-btn-sm c-btn-primary" id="dic-btn-add" onclick="openForm('new', '')"><i class="fa-solid fa-plus"></i>明細を追加</button>
+            <button type="button" class="c-btn c-btn-sm c-btn-neutral" id="dic-btn-expand" onclick="setAll(true)"><i class="fa-solid fa-angles-down"></i>全て展開</button>
+            <button type="button" class="c-btn c-btn-sm c-btn-neutral" id="dic-btn-collapse" onclick="setAll(false)"><i class="fa-solid fa-angles-up"></i>全て閉じる</button>
+            <span class="dic-spacer"></span>
+            <span class="dic-legend"><i class="fa-regular fa-clock"></i>履歴　<i class="fa-solid fa-pen"></i>変更＝この版を直す　<i class="fa-solid fa-layer-group dic-acc"></i>改定＝新しい版を足す（最新の版のみ）　<i class="fa-solid fa-plus"></i>配下に追加　<i class="fa-regular fa-trash-can"></i>廃止</span>
+          </div>
+          <p class="c-note stg-tree-note">各行の操作アイコンで、変更（この版を直す）か改定（新しい版を足す）を選びます。≡ のドラッグ（並べ替え・階層移動）はモックでは未実装です。基準日に有効な版がないコードは、直近の未来の版を代わりに表示します（青）。</p>
+          <div id="dic-tree"></div>
+        </div>
+      </section>
+
+    </main>
+
+    <div id="app-footer"></div>
+  </div>
+
+  <!-- Component: DictModal（共通モーダル：040 の新規ユーザ招待と同じ枠・見出し・項目表・ボタン欄） -->
+  <div id="dic-modal" class="c-modal">
+    <div class="c-modal__backdrop" data-modal-close></div>
+    <div class="c-modal__panel c-modal-form">
+      <div class="c-modal__head">
+        <h2 class="c-modal__title" id="dic-modal-title"></h2>
+        <button type="button" data-modal-close class="c-modal__close"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="dic-modal-scroll" id="dic-modal-body"></div>
+      <div class="c-form-actions" id="dic-modal-foot"></div>
+    </div>
+  </div>
+
+  <script src="js/menu-data.js"></script>
+  <script src="js/common.js"></script>
+  <script>
+    mountHeader('辞書の設定画面');
+    mountFooter();
+
+    // ========== モックデータ（テーブルレイアウト.xlsx 実データの抜粋＋改編の例） ==========
+    // 1 行＝明細マスタの 1 行（PK＝辞書コード＋開始日＋終了日＋明細コード）。同じコードで期間違いの行が「履歴（版）」
+    const F = "1900-01-01", T = "2099-12-31"; // 期間の下限・上限（＝無期限）
+    let uid = 1;
+    const v = (code, name, o = {}) => ({ id: "r" + uid++, code, name, parent: "", kana: "", en: "", short: "", cat: "", memo: "", from: F, to: T, hidden: 0, ...o });
+    const DICTS = [
+      { kind: "user", name: "経営役職", hier: false, desc: "取締役・監査役など", rows: [v("S", "一般"), v("D", "取締役"), v("RD", "代表取締役"), v("OD", "社外取締役"), v("A", "監査役"), v("EA", "相談役・顧問")] },
+      { kind: "user", name: "執行役職", hier: false, desc: "主任〜社長", rows: [v("IP", "一般"), v("CF", "主任"), v("AMG", "係長"), v("MG", "課長"), v("SMG", "部長"), v("PD", "代表執行役員社長")] },
+      { kind: "user", name: "組織", hier: true, desc: "",
+        rows: [v("100", "インダストリーズ本部", { short: "ID", cat: "本部" }),
+               v("10010", "Ｘ－ＴＥＣＨ事業部", { parent: "100" }),
+               v("10020", "ＤＳ事業部（旧称）", { parent: "100", to: "2025-03-31" }),
+               v("10020", "デジタルソリューション事業部", { parent: "100", from: "2025-04-01", to: "2026-03-31" }),
+               v("10020", "デジタルソリューション事業部2", { parent: "100", from: "2026-04-01", to: "2027-03-31" }),
+               v("10020", "デジタルソリューション事業部3", { parent: "100", from: "2027-04-01" }),
+               v("1002010", "アプリケーションスペシャリストＧ", { parent: "10020" }),
+               v("10020101", "パッケージソリューションＧ", { parent: "1002010" }),
+               v("10020102", "ＡＩ推進Ｇ（仮の旧名称）", { parent: "1002010", from: "2024-10-01", to: "2026-03-31" }),
+               v("10020102", "ＡＩ駆動開発Ｇ", { parent: "1002010", from: "2026-04-01", short: "AI", cat: "グループ", kana: "えーあいくどうかいはつぐるーぷ", memo: "2026/4 新設" }),
+               v("1002020", "カスタマサービスＧ", { parent: "10020" }),
+               v("1002030", "ＩＴサービスマネジメントＧ", { parent: "10020", to: "2026-03-31" }),
+               v("500", "営業本部"), v("800", "管理本部")] },
+      { kind: "user", name: "職種", hier: true, desc: "",
+        rows: [v("10", "マーケティング"), v("11", "マーケティングマネジメント", { parent: "10" }), v("12", "販売チャネル戦略", { parent: "10" }), v("80", "ソフトウェアデベロップメント"), v("81", "アプリケーション共通基盤", { parent: "80" }), v("83", "セキュリティ", { parent: "80" })] },
+      { kind: "user", name: "産業", hier: true, desc: "日本標準産業分類（全649件のうち抜粋）", rows: [v("A", "農業，林業"), v("01", "農業", { parent: "A" }), v("B", "漁業")] },
+      { kind: "user", name: "作業種別", hier: false, desc: "", rows: [v("1", "企画"), v("2", "システム構築"), v("3", "運用・保守"), v("4", "インフラ"), v("99", "その他")] },
+    ];
+    let cur = DICTS[2], collapsed = {}, dirty = {}, newRows = [];
+    const $ = id => document.getElementById(id);
+    const esc = s => String(s ?? "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+    const TODAY = "2026-12-14"; // モックの「今日」
+    const base = () => $("dic-base").value;
+    const fd = x => x.replace(/-/g, "/"); // "2026-04-01" → "2026/04/01"
+    function toast(msg) { const t = document.createElement("div"); t.className = "dic-toast"; t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 2600); }
+    const dayBefore = d => { const x = new Date(d + "T00:00:00Z"); x.setUTCDate(x.getUTCDate() - 1); return x.toISOString().slice(0, 10); };
+    const nextDay = d => { const x = new Date(d + "T00:00:00Z"); x.setUTCDate(x.getUTCDate() + 1); return x.toISOString().slice(0, 10); };
+    const valid = (r, d) => r.from <= d && d <= r.to;
+    const allRows = () => cur.rows.concat(newRows);
+
+    // ========== ① 辞書の一覧（大分類）。選ぶと ② 明細の一覧 ==========
+    DICTS.filter(d => d.kind === "user").forEach((d, i) => d.dcode = i + 1);
+    const userDicts = () => DICTS.filter(d => d.kind === "user");
+    function showDicts() {
+      $("dic-sec-detail").classList.add("is-hidden"); $("dic-sec-list").classList.remove("is-hidden");
+      $("dic-crumb").innerHTML = '<span>設定</span><i class="fa-solid fa-chevron-right"></i><span class="is-current">辞書の設定</span>';
+      $("dic-list-body").innerHTML = `
+        <div class="dic-body-actions"><button type="button" class="c-btn c-btn-sm c-btn-primary" onclick="openNewDict()"><i class="fa-solid fa-plus"></i>辞書（大分類）を追加</button></div>
+        <table class="c-list-table-lined">
+          <thead><tr><th class="dic-col-code">コード</th><th>辞書</th><th>説明</th><th>階層</th><th>明細</th><th class="dic-col-arrow"></th></tr></thead>
+          <tbody>${userDicts().map((d, i) => `
+            <tr class="dic-list-row" onclick="openDict(${i})">
+              <td>${d.dcode}</td>
+              <td><i class="fa-solid fa-lock dic-lock" title="辞書の名前は削除できません"></i> <b>${esc(d.name)}</b></td>
+              <td>${esc(d.desc)}</td>
+              <td>${d.hier ? '<i class="fa-solid fa-sitemap"></i> あり' : "―"}</td>
+              <td>${d.rows.length} 行</td>
+              <td class="c-col-center"><i class="fa-solid fa-chevron-right dic-list-arrow"></i></td>
+            </tr>`).join("")}</tbody>
+        </table>
+        <p class="c-note">辞書の名前は、追加はできますが後から削除できません（🔒）。配下の明細は自由に変更できます。</p>`;
+    }
+    function openDict(i) { pick(userDicts()[i]); }
+    function backToDicts() { if ((Object.keys(dirty).length || newRows.length) && !confirm("保存していない変更があります。破棄して戻りますか？")) return; dirty = {}; newRows = []; showDicts(); }
+    function pick(d) {
+      cur = d; dirty = {}; newRows = [];
+      $("dic-sec-list").classList.add("is-hidden"); $("dic-sec-detail").classList.remove("is-hidden");
+      $("dic-crumb").innerHTML = '<span>設定</span><i class="fa-solid fa-chevron-right"></i><a href="#" onclick="backToDicts(); return false;">辞書の設定</a><i class="fa-solid fa-chevron-right"></i><span class="is-current">' + esc(d.name) + "</span>";
+      $("dic-detail-title").textContent = d.name;
+      renderMain();
+    }
+    function openNewDict() {
+      const next = Math.max(0, ...DICTS.map(d => d.dcode || 0)) + 1;
+      openModal("辞書（大分類）の追加",
+        `<table class="c-form-table c-form-table-modal"><tbody>
+           ${formRow("辞書コード", `<input type="text" class="c-inp" value="${next}" readonly title="自動採番"> <span class="c-note c-note-inline">自動採番</span>`)}
+           ${formRow("辞書名", '<input type="text" id="nd-name" class="c-inp dic-f-input" maxlength="100" placeholder="例：資格区分">', true)}
+           ${formRow("説明", '<input type="text" id="nd-desc" class="c-inp dic-f-input" maxlength="1000" placeholder="例：保有資格の分類">')}
+           ${formRow("階層", `<label class="c-radio-label"><input type="radio" name="nd-h" value="0" checked>フラット（階層なし：役職・種別などの単純な一覧）</label><br>
+                              <label class="c-radio-label"><input type="radio" name="nd-h" value="1">階層あり（大・中・小、最大5階層：組織・職種・産業など。明細ごとに「上位」を選べます）</label>`)}
+         </tbody></table>
+         <div class="c-modal-body"><p class="c-note">登録後、辞書の名前は削除できません。明細はこのあと追加します。</p></div>`,
+        [["登録", "save", () => {
+          const name = $("nd-name").value.trim(); if (!name) { alert("辞書名を入力して下さい"); return false; }
+          if (userDicts().some(d => d.name === name)) { alert("「" + name + "」は既にあります"); return false; }
+          const d = { kind: "user", name, hier: document.querySelector("input[name=nd-h]:checked").value === "1", desc: $("nd-desc").value.trim(), rows: [], dcode: next };
+          DICTS.push(d); setTimeout(() => pick(d), 0); }], ["キャンセル", "cancel", () => true]]);
+    }
+    function setAll(open) { allRows().forEach(r => collapsed[cur.name + ":" + r.code] = !open); renderMain(); }
+    function toggleNode(code) { const k = cur.name + ":" + code; collapsed[k] = !collapsed[k]; renderMain(); }
+
+    // 改編日（期間の切れ目）のボタン：押すとその日を基準日にする
+    function renderChips() {
+      const dates = [...new Set(allRows().flatMap(r => [r.from !== F ? r.from : null, r.to !== T ? nextDay(r.to) : null]).filter(Boolean))].sort();
+      $("dic-chips").innerHTML = dates.length
+        ? '<span class="dic-base-hint">改編日:</span>' + dates.map(d => `<button type="button" class="dic-chip ${d === base() ? "is-on" : ""}" onclick="setBaseDate('${d}')">${d}</button>`).join("") + `<button type="button" class="dic-chip" onclick="setBaseDate(TODAY)">今日</button>`
+        : "";
+    }
+    function setBaseDate(d) { $("dic-base").value = d; renderMain(); }
+
+    // ========== ② 明細の描画 ==========
+    function renderMain() {
+      const isUser = cur.kind === "user";
+      $("dic-title").textContent = cur.name; $("dic-desc").textContent = cur.desc;
+      $("dic-badge").textContent = "ユーザ辞書（自由に変更可）"; $("dic-badge").classList.toggle("is-hidden", !isUser);
+      $("dic-basebar").classList.toggle("is-hidden", !isUser);
+      $("dic-btn-add").classList.toggle("is-hidden", !isUser);
+      ["dic-btn-expand", "dic-btn-collapse"].forEach(id => $(id).classList.toggle("is-hidden", !cur.hier));
+      renderChips();
+      if (!isUser) {
+        // システム辞書：表示・非表示だけ（コード・名称は変更しない）
+        $("dic-tree").innerHTML = '<ul class="stg-tree">' + cur.rows.map(r => `<li class="stg-tree-item"><div class="stg-tree-line"><span class="stg-tree-toggle-spacer"></span><div class="stg-row stg-tree-row"><span class="stg-drag-handle"><i class="fa-solid fa-bars"></i></span><span class="dic-sys-code"><i class="fa-solid fa-lock dic-lock"></i> ${esc(r.code)}</span><span class="dic-sys-name">${esc(r.name)}</span><label class="c-check-label"><input type="checkbox" ${r.hidden ? "" : "checked"}> 表示</label></div></div></li>`).join("") + "</ul>";
+        return;
+      }
+      const d = base(), showOut = $("dic-out").checked, rows = allRows();
+      const fb = new Set(); // 基準日に有効な版がないコード → 直近の未来の版を代わりに表示（Hello2020 の一覧と同じ規則）
+      [...new Set(rows.map(r => r.code))].forEach(c => {
+        const vs = rows.filter(r => r.code === c);
+        if (!vs.some(r => valid(r, d))) { const fut = vs.filter(r => r.from > d).sort((a, b) => a.from.localeCompare(b.from))[0]; if (fut) fb.add(fut); }
+      });
+      const vis = rows.filter(r => showOut || valid(r, d) || fb.has(r));
+      // 同じコードの版は 1 つのグループにまとめ、縦に続けて表示する。配下はグループに対して 1 回だけ表示
+      const groups = [], gmap = {};
+      vis.forEach(r => { const k = r.code || ("#" + r.id); if (!gmap[k]) { gmap[k] = { key: k, code: r.code, vs: [] }; groups.push(gmap[k]); } gmap[k].vs.push(r); });
+      groups.forEach(g => { g.vs.sort((x, y) => x.from.localeCompare(y.from)); g.rep = g.vs.find(r => valid(r, d)) || g.vs[0]; g.parent = g.rep.parent || ""; });
+      const byParent = {}; groups.forEach(g => (byParent[g.parent] = byParent[g.parent] || []).push(g));
+      // 親が見えていないグループ（親が基準日に無効など）は最上位にして警告
+      const gcodes = new Set(groups.map(g => g.code));
+      const orphans = groups.filter(g => g.parent && !gcodes.has(g.parent));
+      const roots = (byParent[""] || []).concat(orphans);
+      const rowHtml = (r, first, kids, closed, orph) => {
+        const tg = first && kids.length
+          ? `<button type="button" class="stg-tree-toggle ${closed ? "" : "is-expanded"}" onclick="toggleNode('${esc(r.code)}')"><i class="fa-solid fa-chevron-down"></i></button>`
+          : '<span class="stg-tree-toggle-spacer"></span>';
+        const out = !valid(r, d), isFb = fb.has(r), latest = isLatest(r);
+        const vcount = cur.rows.filter(x => x.code === r.code).length;
+        const per = r.from === F && r.to === T ? "常時" : (r.from === F ? "" : fd(r.from)) + "〜" + (r.to === T ? "" : fd(r.to));
+        const histTip = vers(r.code).map(x => (x.from === F ? "" : fd(x.from)) + "〜" + (x.to === T ? "" : fd(x.to)) + "　" + x.name).join("&#10;");
+        const pcls = r.from > d ? "is-future" : (r.to < d ? "is-past" : "");
+        const tag = (isFb ? '<span class="dic-warn is-future">直近の未来</span>' : "")
+          + (latest && r.to !== T ? '<span class="dic-warn is-muted">廃止済み</span>' : "")
+          + (r.hidden ? '<span class="dic-warn is-muted">非表示</span>' : "");
+        const ow = orph && first ? `<span class="dic-warn" title="この日に上位（${esc(r.parent)}）が無効です"><i class="fa-solid fa-triangle-exclamation"></i> 上位が無効</span>` : "";
+        return `<div class="stg-tree-line">${tg}
+          <div class="stg-row stg-tree-row ${out ? "is-out" : ""}">
+            <span class="stg-drag-handle"><i class="fa-solid fa-bars"></i></span>
+            <input type="text" class="c-inp stg-inp-code dic-ro" value="${esc(r.code)}" readonly tabindex="-1">
+            <input type="text" class="c-inp stg-inp-name dic-ro" value="${esc(r.name)}" readonly tabindex="-1">
+            ${ow}${tag}
+            <span class="dic-period ${pcls}" title="履歴を開く" onclick="openHist('${esc(r.code)}')">${per}</span>
+            <span class="dic-acts">
+              <button type="button" class="dic-icon-btn" data-tip="${esc(histTip).replace(/&amp;#10;/g, "&#10;")}" onclick="openHist('${esc(r.code)}')"><i class="fa-regular fa-clock"></i>${vcount > 1 ? `<span class="dic-count">${vcount}</span>` : ""}</button>
+              <button type="button" class="dic-icon-btn" data-tip="変更（この版を直す）" onclick="openForm('edit', '${r.id}')"><i class="fa-solid fa-pen"></i></button>
+              ${latest
+                ? `<button type="button" class="dic-icon-btn is-accent" data-tip="改定（新しい版を足す）" onclick="openForm('rev', '${r.id}')"><i class="fa-solid fa-layer-group"></i></button>`
+                : '<span class="dic-icon-btn is-off" data-tip="過去の版は改定できません"><i class="fa-solid fa-layer-group"></i></span>'}
+              ${cur.hier ? (first ? `<button type="button" class="dic-icon-btn" data-tip="配下に追加" onclick="openForm('new', '${esc(r.code)}')"><i class="fa-solid fa-plus"></i></button>` : '<span class="dic-icon-btn is-placeholder"></span>') : ""}
+              <button type="button" class="dic-icon-btn" data-tip="${latest ? "廃止" : "廃止（最新の版のみ）"}" onclick="removeRow('${r.id}')"><i class="fa-regular fa-trash-can"></i></button>
+            </span>
+          </div></div>`;
+      };
+      const rec = list => !list.length ? "" : '<ul class="stg-tree">' + list.map(g => {
+        const kids = g.code ? (byParent[g.code] || []).filter(k => k !== g && !orphans.includes(k)) : []; // コード未入力の新規行は配下なし
+        const closed = collapsed[cur.name + ":" + g.code];
+        return `<li class="stg-tree-item">${g.vs.map(r => rowHtml(r, r === g.rep, kids, closed, orphans.includes(g))).join("")}${closed ? "" : rec(kids)}</li>`;
+      }).join("") + "</ul>";
+      $("dic-tree").innerHTML = rec(roots) || '<div class="stg-empty">この基準日に有効な明細はありません</div>';
+    }
+
+    // ========== モーダル（共通） ==========
+    // buttons：[[ラベル, "save"|"cancel", 押したときの処理（false を返すと閉じない）], ...]
+    const MODAL_BTN_CLASS = { save: "c-form-btn c-form-btn-save", cancel: "c-form-btn c-form-btn-cancel" };
+    function openModal(titleHtml, bodyHtml, buttons) {
+      $("dic-modal-title").innerHTML = titleHtml;
+      $("dic-modal-body").innerHTML = bodyHtml;
+      $("dic-modal-foot").innerHTML = "";
+      buttons.forEach(([label, type, fn]) => {
+        const b = document.createElement("button");
+        b.type = "button"; b.className = MODAL_BTN_CLASS[type]; b.textContent = label;
+        b.onclick = () => { if (fn() !== false) hideModal("dic-modal"); };
+        $("dic-modal-foot").appendChild(b);
+      });
+      showModal("dic-modal");
+    }
+    // 項目表（c-form-table-modal）の 1 行
+    const formRow = (label, inner, req) => `<tr><td class="c-label">${req ? '<span class="req-mark">*</span>' : ""}${label}</td><td class="c-value">${inner}</td></tr>`;
+
+    // ========== 期間の連鎖（Hello2020 と同じ考え方：終了日は自動、最新の版だけ終了日を持てる） ==========
+    const vers = code => cur.rows.filter(x => x.code === code).sort((a, b) => a.from.localeCompare(b.from));
+    const isLatest = r => { const vs = vers(r.code); return vs[vs.length - 1] === r; };
+    const prevOf = r => { const vs = vers(r.code), i = vs.indexOf(r); return i > 0 ? vs[i - 1] : null; };
+    const AUTO = "前後の期間を自動で調整します。よろしいですか？";
+
+    // 廃止＝最新の版に終了日を入れる（最新の版だけ可）。過去の版は履歴から操作する
+    function removeRow(id) {
+      const r = allRows().find(x => x.id === id), d = base();
+      if (newRows.includes(r)) { newRows = newRows.filter(x => x !== r); renderMain(); return; }
+      if (!isLatest(r)) { alert("この行は過去の版です。終了日は次の版の開始日で決まるため、ここでは廃止できません。🕒 履歴から操作して下さい。"); return; }
+      const kids = cur.rows.filter(x => x.parent === r.code && isLatest(x) && x.to === T).length;
+      openModal("「" + esc(r.name) + "」を廃止しますか？",
+        `<div class="c-modal-body">
+           <p>最新の版の終了日を <b>${d}</b> にして廃止します。過去の評価・経歴データはそのまま残ります。</p>
+           ${kids ? `<p class="dic-warn"><i class="fa-solid fa-triangle-exclamation"></i> 配下に有効な明細が ${kids} 件あります。先に配下を廃止して下さい。</p>` : ""}
+         </div>
+         <table class="c-form-table c-form-table-modal"><tbody>
+           ${formRow("終了日", `<input type="date" id="md-end" class="c-inp dic-inp-date" min="${r.from}" value="${d >= r.from ? d : r.from}">`, true)}
+         </tbody></table>
+         <div class="c-modal-body"><p class="c-note">※ 誤って作った版は 🕒 履歴の「削除」で消します。</p></div>`,
+        [["廃止する", "save", () => {
+          if (kids) { alert("配下を先に処理して下さい"); return false; }
+          const e = $("md-end").value; if (!e || e < r.from) { alert("終了日は開始日以降にして下さい"); return false; }
+          r.to = e; renderMain(); }], ["キャンセル", "cancel", () => true]]);
+    }
+
+    // ========== 履歴（版の一覧）：終了日は最新の版だけ入力可。それ以外は次の版の開始日で決まる ==========
+    function openHist(code) {
+      const vs = vers(code), d = base();
+      const rowsHtml = vs.map((x, i) => {
+        const last = i === vs.length - 1, first = i === 0;
+        const flags = [first ? "最古" : "", last ? "最新" : "", valid(x, d) ? "基準日の版" : ""].filter(Boolean).join("・");
+        const endCell = last
+          ? `<input type="date" class="c-inp" value="${x.to === T ? "" : x.to}" onchange="histEnd('${x.id}', this.value, '${esc(code)}')" title="空欄＝無期限（最新の版だけ入力可）">${x.to === T ? ' <span class="c-note c-note-inline">無期限</span>' : ""}`
+          : `${x.to} <i class="fa-solid fa-lock dic-lock" title="次の版の開始日の前日（自動）"></i>`;
+        return `<tr class="${valid(x, d) ? "is-cur" : ""}">
+          <td><input type="date" class="c-inp" value="${x.from}" ${first && vs.length === 1 && x.from === F ? "disabled" : ""} onchange="histStart('${x.id}', this.value, '${esc(code)}')"></td>
+          <td>${endCell}</td>
+          <td class="dic-hist-name">${esc(x.name)}</td>
+          <td>${esc(x.parent) || "―"}</td>
+          <td class="dic-hist-flags">${flags}</td>
+          <td class="c-col-center"><button type="button" class="stg-icon-btn" title="この版を削除" onclick="histDelete('${x.id}', '${esc(code)}')"><i class="fa-regular fa-trash-can"></i></button></td>
+        </tr>`;
+      }).join("");
+      openModal("履歴：" + esc(code) + "　" + esc((vs[vs.length - 1] || {}).name),
+        `<div class="c-modal-body"><p class="c-note">同じコードの版です。<b>開始日だけ</b>入力すると、前の版の終了日が自動で「開始日の前日」になります。最新の版だけ終了日（廃止日）を入力できます。</p></div>
+         <div class="c-modal-body">
+           <table class="c-list-table-lined dic-hist-table">
+             <thead><tr><th>開始日</th><th>終了日</th><th>名称</th><th>上位</th><th>区分</th><th class="c-col-center"></th></tr></thead>
+             <tbody>${rowsHtml}</tbody>
+           </table>
+         </div>
+         <div class="c-modal-body"><p class="c-note">新しい版を足すときは、各行の改定ボタン（レイヤーのアイコン）を押し、新しい適用期間と名称を入力します。既存の行の名称は変わりません。</p></div>`,
+        [["閉じる", "cancel", () => { renderMain(); return true; }]]);
+    }
+    function histStart(id, val, code) {
+      const r = cur.rows.find(x => x.id === id), pv = prevOf(r);
+      if (!val) { openHist(code); return; }
+      if (val > r.to) { alert("開始日は終了日（" + r.to + "）以前にして下さい"); openHist(code); return; }
+      if (pv && val <= pv.from) { alert("前の版（開始 " + pv.from + "）の開始日以前には動かせません。前の版を飲み込む変更はできません。"); openHist(code); return; }
+      if (pv && !confirm(AUTO + "\n前の版の終了日が " + dayBefore(val) + " になります。")) { openHist(code); return; }
+      r.from = val; if (pv) pv.to = dayBefore(val); openHist(code);
+    }
+    function histEnd(id, val, code) {
+      const r = cur.rows.find(x => x.id === id);
+      if (val && val < r.from) { alert("終了日は開始日以降にして下さい"); openHist(code); return; }
+      r.to = val || T; openHist(code);
+    }
+    function histDelete(id, code) {
+      const r = cur.rows.find(x => x.id === id), pv = prevOf(r), vs = vers(code), hasNext = vs.indexOf(r) < vs.length - 1;
+      if (vs.length === 1) {
+        if (!confirm("「" + r.name + "」を削除しますか？\n（使われている明細は削除できません。実際は使用状況をチェックします）")) return;
+        cur.rows.splice(cur.rows.indexOf(r), 1); hideModal("dic-modal"); renderMain(); return;
+      }
+      if (pv && !confirm(AUTO + "\n" + (hasNext ? "前の版の終了日は、削除する版の終了日（" + r.to + "）を引き継ぎます。" : "前の版が最新になり、無期限に戻ります。"))) return;
+      if (pv) pv.to = hasNext ? r.to : T;
+      cur.rows.splice(cur.rows.indexOf(r), 1); openHist(code);
+    }
+
+    // ========== 変更／改定／追加のフォーム。保存の前に「どれをやるか」が決まっている ==========
+    // 上位（所属先）の選択肢：自分と自分の配下は選べない
+    function descendants(code) { const out = new Set([code]); let ch = true; while (ch) { ch = false; cur.rows.forEach(r => { if (r.parent && out.has(r.parent) && !out.has(r.code)) { out.add(r.code); ch = true; } }); } return out; }
+    function parentOptions(selfCode, sel) {
+      const ex = descendants(selfCode || "\u0000"), seen = new Set(); let html = '<option value="">（最上位）</option>';
+      (function walk(p, lv) {
+        cur.rows.filter(r => (r.parent || "") === p).sort((a, b) => a.code.localeCompare(b.code)).forEach(r => {
+          if (seen.has(r.code) || ex.has(r.code)) return;
+          seen.add(r.code);
+          const nm = vers(r.code).slice(-1)[0].name;
+          html += `<option value="${esc(r.code)}" ${sel === r.code ? "selected" : ""}>${"　".repeat(lv)}${esc(r.code)}　${esc(nm)}</option>`;
+          walk(r.code, lv + 1);
+        });
+      })("", 0);
+      return html;
+    }
+    const FORM_MODE = {
+      edit: { label: "変更", desc: "この版の内容を直接書き換えます（履歴は増えません）", icon: "fa-pen", cls: "is-edit" },
+      rev:  { label: "改定", desc: "新しい版を足します。前の版の終了日は自動で「開始日の前日」になります", icon: "fa-layer-group", cls: "is-rev" },
+      new:  { label: "追加", desc: "新しいコードを登録します", icon: "fa-plus", cls: "is-new" },
+    };
+    function openForm(mode, arg) {
+      const r = mode === "new" ? null : cur.rows.find(x => x.id === arg);
+      const d = base();
+      const o = r || { code: "", name: "", parent: mode === "new" ? arg : "", kana: "", en: "", short: "", cat: "", memo: "", hidden: 0, from: d, to: T };
+      const latest = !r || isLatest(r), pv = r ? prevOf(r) : null;
+      const minRev = r ? nextDay(r.from) : "";
+      const meta = FORM_MODE[mode];
+      const inp = (id, val, extra = "") => `<input type="text" id="${id}" class="c-inp dic-f-input" value="${esc(val)}" ${extra}>`;
+      const dateIn = (id, val, extra = "") => `<input type="date" id="${id}" class="c-inp dic-inp-date" value="${val}" ${extra}>`;
+      let startRows;
+      if (mode === "edit") {
+        startRows = formRow("適用開始日", dateIn("f-from", o.from, r.from === F && !pv ? "disabled" : ""), true)
+          + formRow("適用終了日", latest
+            ? dateIn("f-to", o.to === T ? "" : o.to) + '<p class="c-note">空欄＝無期限。入れると廃止になります（最新の版のみ）</p>'
+            : `${fd(o.to)} <span class="c-note c-note-inline">次の版の開始日の前日（自動）</span>`);
+      } else if (mode === "rev") {
+        startRows = formRow("適用開始日", dateIn("f-from", TODAY >= minRev ? TODAY : minRev, `min="${minRev}" oninput="revNote()"`) + `<p class="c-note">${fd(minRev)} 以降（最新の版の後ろにだけ足せます。初期値は今日）</p>`, true)
+          + formRow("前の版の終了日", '<span id="rev-note"></span>');
+      } else {
+        startRows = formRow("適用開始日", dateIn("f-from", d), true);
+      }
+      openModal(
+        `<i class="fa-solid ${meta.icon} dic-modal-title-icon ${meta.cls}"></i>${esc(cur.name)}：${meta.label}${r ? `　<span class="dic-modal-title-sub">${esc(r.code)}　${esc(r.name)}</span>` : ""}`,
+        `<div class="c-modal-body"><div class="dic-mode ${meta.cls}">${meta.desc}</div></div>
+         <table class="c-form-table c-form-table-modal"><tbody>
+           ${formRow("コード", inp("f-code", o.code, r ? 'readonly title="コードは登録後に変更できません"' : 'maxlength="10"'), true)}
+           ${formRow("名称", inp("f-name", o.name, 'maxlength="200"'), true)}
+           ${cur.hier ? formRow("上位（所属先）", `<select id="f-parent" class="c-sel dic-f-input">${parentOptions(o.code, o.parent)}</select>`) : ""}
+           ${startRows}
+           ${formRow("ふりがな", inp("f-kana", o.kana, 'maxlength="200"'))}
+           ${formRow("英字", inp("f-en", o.en, 'maxlength="200"'))}
+           ${formRow("略称", inp("f-short", o.short, 'maxlength="100"'))}
+           ${formRow("分類", inp("f-cat", o.cat, 'maxlength="100"'))}
+           ${formRow("備考", `<textarea id="f-memo" class="c-textarea dic-f-input" rows="2" maxlength="1000">${esc(o.memo)}</textarea>`)}
+           ${formRow("非表示", `<label class="c-check-label"><input type="checkbox" id="f-hidden" ${o.hidden ? "checked" : ""}> 非表示にする（選択肢には出さない。過去データには残る）</label>`)}
+         </tbody></table>`,
+        [[mode === "new" ? "追加する" : meta.label + "を保存", "save", () => saveForm(mode, r)], ["キャンセル", "cancel", () => true]]);
+      if (mode === "rev") revNote();
+    }
+    function revNote() { const nd = $("f-from").value; $("rev-note").textContent = nd ? fd(dayBefore(nd)) + " に自動で変わります" : "―"; }
+    function saveForm(mode, r) {
+      const g = id => $(id) ? $(id).value : "";
+      const f = { name: g("f-name").trim(), parent: $("f-parent") ? g("f-parent") : (r ? r.parent : ""), kana: g("f-kana"), en: g("f-en"), short: g("f-short"), cat: g("f-cat"), memo: g("f-memo"), hidden: $("f-hidden").checked ? 1 : 0 };
+      if (!f.name) { alert("名称を入力して下さい"); return false; }
+      if (mode === "new") {
+        const code = g("f-code").trim(), from = g("f-from");
+        if (!code || !from) { alert("コードと適用開始日を入力して下さい"); return false; }
+        if (cur.rows.some(x => x.code === code)) { alert("コード「" + code + "」は既にあります。内容を変えるときは、その明細の「変更」か「改定」を使って下さい。"); return false; }
+        cur.rows.push(v(code, f.name, { ...f, from })); if (f.parent) collapsed[cur.name + ":" + f.parent] = false; renderMain(); toast("「" + f.name + "」を追加しました。"); return true;
+      }
+      if (mode === "edit") {
+        const from = g("f-from") || r.from, pv = prevOf(r), to = $("f-to") ? (g("f-to") || T) : r.to;
+        if (from > to) { alert("開始日は終了日以前にして下さい"); return false; }
+        if (pv && from <= pv.from) { alert("前の版（開始 " + pv.from + "）の開始日以前には動かせません。"); return false; }
+        if (pv && from !== r.from && !confirm(AUTO + "\n前の版の終了日が " + dayBefore(from) + " になります。")) return false;
+        Object.assign(r, f, { from, to }); if (pv) pv.to = dayBefore(from);
+        renderMain(); toast("「" + f.name + "」を変更しました。"); return true;
+      }
+      const nd = g("f-from"), min = nextDay(r.from);
+      if (!nd || nd < min) { alert("改定の開始日は " + min + " 以降にして下さい"); return false; }
+      if (!confirm(AUTO + "\n前の版の終了日が " + dayBefore(nd) + " になります。")) return false;
+      cur.rows.push({ ...r, ...f, id: "r" + uid++, from: nd, to: T }); r.to = dayBefore(nd); renderMain(); toast("「" + f.name + "」を改定しました。"); return true;
+    }
+
+    showDicts();
+  </script>
+
+</body>
+</html>

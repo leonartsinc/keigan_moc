@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>慧眼（egen）｜MBO一覧</title>
+  <link rel="icon" href="img/siteicon.png" sizes="192x192" />
+  <link rel="stylesheet" href="css/topstyle.css">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/theme-dark.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/070_mbo_list.css">
+</head>
+<body>
+  <div id="app-header"></div>
+
+  <div id="mainContent" class="app-main">
+
+    <main class="app-main__inner">
+
+      <!-- Layout: MboListPageHead（ぱんくず＋タイトル：ヘッダー直下に固定） -->
+      <div class="c-page-head">
+
+      <!-- Component: MboListBreadcrumb -->
+      <div class="site-breadcrumb">
+        <span class="is-current">MBO一覧</span>
+      </div>
+      <!-- /Component: MboListBreadcrumb -->
+
+      <!-- Component: MboListTopBar -->
+      <div class="c-topbar">
+        <span class="c-page-title">MBO一覧</span>
+      </div>
+      <!-- /Component: MboListTopBar -->
+
+      </div>
+      <!-- /Layout: MboListPageHead -->
+
+
+      <!-- Component: MboListFilterForm（検索条件） -->
+      <section class="c-search-panel">
+        <table class="c-form-table-plain">
+          <tbody>
+            <tr>
+              <td class="c-label-plain">グループ</td>
+              <td class="c-value">
+                <select id="mbl-f-group" class="c-sel mbl-f-group">
+                  <option>全て</option>
+                  <option selected>インダストリーズ本部＞デジタルソリューション事業部＞製造・流通グループ</option>
+                </select>
+              </td>
+            </tr>
+            <tr>
+              <td class="c-label-plain">承認者</td>
+              <td class="c-value">
+                <select id="mbl-f-approver" class="c-sel mbl-f-approver">
+                  <option>全て</option>
+                  <option selected>木田　清春</option>
+                </select>
+              </td>
+            </tr>
+            <tr>
+              <td class="c-label-plain">氏名</td>
+              <td class="c-value">
+                <select id="mbl-f-name" class="c-sel mbl-f-name">
+                  <option selected>全て</option>
+                </select>
+              </td>
+            </tr>
+            <tr>
+              <td class="c-label-plain">年度</td>
+              <td class="c-value">
+                <select id="mbl-f-year" class="c-sel mbl-f-year">
+                  <option>全て</option>
+                  <option selected>2026(25/4-26/3)</option>
+                  <option>2025(24/4-25/3)</option>
+                  <option>2024(23/4-24/3)</option>
+                </select>
+              </td>
+            </tr>
+            <tr>
+              <td class="c-label-plain">役職</td>
+              <td class="c-value">
+                <select id="mbl-f-title" class="c-sel mbl-f-title">
+                  <option selected>全て</option>
+                </select>
+              </td>
+            </tr>
+            <tr>
+              <td class="c-label-plain">職種</td>
+              <td class="c-value">
+                <select id="mbl-f-job" class="c-sel mbl-f-job">
+                  <option selected>全て</option>
+                </select>
+              </td>
+            </tr>
+            <tr>
+              <td class="c-label-plain">専門分野</td>
+              <td class="c-value">
+                <select id="mbl-f-field" class="c-sel mbl-f-field">
+                  <option selected>全て</option>
+                </select>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <!-- Component: MboListSearchActions -->
+        <div class="c-search-actions-compact">
+          <button type="button" class="c-btn c-btn-primary" onclick="searchMbo()">
+            <i class="fa-solid fa-magnifying-glass"></i>検索
+          </button>
+        </div>
+        <!-- /Component: MboListSearchActions -->
+
+      </section>
+      <!-- /Component: MboListFilterForm -->
+
+      <!-- Component: MboListStatusTabs -->
+      <div class="c-status-tabs" id="mbl-status-tabs">
+        <button type="button" class="c-status-tab is-active" onclick="mboStatusTab.select('全て', this)">全て</button>
+        <button type="button" class="c-status-tab" onclick="mboStatusTab.select('未', this)">未</button>
+        <button type="button" class="c-status-tab" onclick="mboStatusTab.select('差戻し', this)">差戻し</button>
+        <button type="button" class="c-status-tab" onclick="mboStatusTab.select('承認済', this)">承認済</button>
+      </div>
+      <!-- /Component: MboListStatusTabs -->
+
+      <!-- Component: MboListTable -->
+      <section class="c-panel">
+        <div class="c-result-title">
+          <span>検索結果</span>
+          <span class="c-panel-summary" id="mbl-count"></span>
+        </div>
+      <div class="c-list-wrap c-list-wrap-last">
+        <table class="c-list-table-lined">
+          <colgroup>
+            <col class="mbl-col-w-approve">
+            <col class="mbl-col-w-name">
+            <col class="mbl-col-w-year">
+            <col class="mbl-col-w-title">
+            <col class="mbl-col-w-job">
+            <col class="mbl-col-w-field">
+            <col class="mbl-col-w-note">
+            <col class="mbl-col-w-approval">
+            <col class="mbl-col-w-result">
+          </colgroup>
+          <thead>
+            <tr>
+              <th class="c-col-center c-sortable" onclick="sortMboListBy('approve', this)">状態<i class="fa-solid fa-sort c-sort-icon"></i></th>
+              <th class="c-sortable" onclick="sortMboListBy('name', this)">氏名<i class="fa-solid fa-sort c-sort-icon"></i></th>
+              <th class="c-sortable" onclick="sortMboListBy('year', this)">年度<i class="fa-solid fa-sort c-sort-icon"></i></th>
+              <th class="c-sortable" onclick="sortMboListBy('title', this)">役職<i class="fa-solid fa-sort c-sort-icon"></i></th>
+              <th class="c-sortable" onclick="sortMboListBy('job2', this)">職種<i class="fa-solid fa-sort c-sort-icon"></i></th>
+              <th class="c-sortable" onclick="sortMboListBy('field', this)">専門分野<i class="fa-solid fa-sort c-sort-icon"></i></th>
+              <th class="c-sortable" onclick="sortMboListBy('note', this)">備考<i class="fa-solid fa-sort c-sort-icon"></i></th>
+              <th class="c-col-center mbl-col-action">承認</th>
+              <th class="c-col-center mbl-col-action">結果</th>
+            </tr>
+          </thead>
+          <tbody id="mbl-body"></tbody>
+        </table>
+      </div>
+      </section>
+      <!-- /Component: MboListTable -->
+
+    </main>
+
+    <div id="app-footer"></div>
+  </div>
+
+  <script src="js/menu-data.js"></script>
+  <script src="js/common.js"></script>
+  <script>
+    mountHeader('MBO一覧画面');
+    mountFooter();
+
+    // ========== モックデータ：MBO一覧 ==========
+    const MBO_APPROVE_TAG = {
+      "未":     "is-review",
+      "差戻し": "is-rejected",
+      "承認済": "is-done",
+    };
+
+    const MBO_LIST = [
+      { approve: "未", name: "獅子　太郎", year: "2026(25/4-26/3)", title: "一般",                  job2: "アプリケーションスペシャリスト", field: "業務パッケージ", note: "" },
+      { approve: "未", name: "怜王　花子", year: "2026(25/4-26/3)", title: "一般",                  job2: "アプリケーションスペシャリスト", field: "業務パッケージ", note: "" },
+      { approve: "未", name: "獅子　次郎", year: "2026(25/4-26/3)", title: "取締役",                job2: "アプリケーションスペシャリスト", field: "業務システム",   note: "" },
+      { approve: "未", name: "怜王　裕美", year: "2026(25/4-26/3)", title: "",                      job2: "アプリケーションスペシャリスト", field: "業務システム",   note: "" },
+      { approve: "未", name: "獅子　三郎", year: "2026(25/4-26/3)", title: "",                      job2: "アプリケーションスペシャリスト", field: "業務パッケージ", note: "" },
+      { approve: "未", name: "怜王　明美", year: "2026(25/4-26/3)", title: "",                      job2: "アプリケーションスペシャリスト", field: "業務システム",   note: "" },
+      { approve: "未", name: "獅子　四郎", year: "2026(25/4-26/3)", title: "",                      job2: "アプリケーションスペシャリスト", field: "業務パッケージ", note: "" },
+      { approve: "未", name: "怜王　夏美", year: "2026(25/4-26/3)", title: "",                      job2: "ITサービスマネジメント",        field: "サービスデスク", note: "" },
+    ];
+
+    // ========== 検索フォーム：選択肢の動的生成 ==========
+    // 選択肢の作成は common.js の renderSelectOptions
+    function initFilterOptions() {
+      renderSelectOptions("mbl-f-name", uniqueValues(MBO_LIST, "name"));
+      renderSelectOptions("mbl-f-title", uniqueValues(MBO_LIST, "title"));
+      renderSelectOptions("mbl-f-job", uniqueValues(MBO_LIST, "job2"));
+      renderSelectOptions("mbl-f-field", uniqueValues(MBO_LIST, "field"));
+    }
+
+    // ========== 承認状態タブ ==========
+    const mboStatusTab = createStatusTab("全て", applyMboFilter); // common.js
+
+    // ========== 一覧描画・絞り込み ==========
+    function renderMboList(rows) {
+      const tbody = document.getElementById("mbl-body");
+      document.getElementById("mbl-count").textContent = `${rows.length}件`;
+      if (rows.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="9" class="c-empty-row">該当するMBOが見つかりません</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = rows.map(r => `
+        <tr>
+          <td class="c-col-center"><span class="c-tag ${MBO_APPROVE_TAG[r.approve]}">${r.approve}</span></td>
+          <td title="${r.name}">${r.name}</td>
+          <td title="${r.year}">${r.year}</td>
+          <td title="${r.title}">${r.title}</td>
+          <td title="${r.job2}">${r.job2}</td>
+          <td title="${r.field}">${r.field}</td>
+          <td title="${r.note}">${r.note}</td>
+          <td class="c-col-center c-row-action-cell"><i class="fa-solid fa-stamp c-row-edit-icon" title="承認" onclick="openMboApproval('${r.name}', '${r.year}')"></i></td>
+          <td class="c-col-center c-row-action-cell"><i class="fa-solid fa-pen c-row-edit-icon" title="結果" onclick="openMboInterview('${r.name}', '${r.year}')"></i></td>
+        </tr>`).join("");
+    }
+
+    // ========== 検索 ==========
+    // 検索条件（状態）：検索ボタン押下時にフォームの値で確定する
+    let mboSearchCondition = null;
+
+    function readMboSearchForm() {
+      return {
+        group: fieldValue("mbl-f-group"),
+        approver: fieldValue("mbl-f-approver"),
+        name: fieldValue("mbl-f-name"),
+        year: fieldValue("mbl-f-year"),
+        title: fieldValue("mbl-f-title"),
+        job: fieldValue("mbl-f-job"),
+        field: fieldValue("mbl-f-field"),
+      };
+    }
+
+    function searchMbo() {
+      mboSearchCondition = readMboSearchForm();
+      applyMboFilter();
+    }
+
+    // 確定済みの検索条件 × ステータスタブで一覧を絞り込む
+    function applyMboFilter() {
+      const { name, year, title, job, field } = mboSearchCondition || readMboSearchForm();
+
+      const rows = MBO_LIST.filter(r =>
+        mboStatusTab.matches(r.approve) &&
+        (name === "全て" || r.name === name) &&
+        (year === "全て" || r.year === year) &&
+        (title === "全て" || r.title === title) &&
+        (job === "全て" || r.job2 === job) &&
+        (field === "全て" || r.field === field)
+      );
+      renderMboList(rows);
+    }
+
+    // ========== ソート ==========
+    // 承認・結果（アイコン列）以外の全項目で並べ替えできる。状態は 未→差戻し→承認済 の順、空欄は昇順・降順とも末尾に置く
+    const sortMboListBy = createListSorter(() => MBO_LIST, applyMboFilter, {
+      order: { approve: ["未", "差戻し", "承認済"] },
+    });
+
+    function openMboApproval(name, year) {
+      // c=3: 承認モード（承認コメント＋承認／差戻しのみ有効、他はすべて照会）
+      window.open(singleTabUrl(`072_mbo.html?c=3&name=${encodeURIComponent(name)}&year=${encodeURIComponent(year)}`), "_blank", "noopener");
+    }
+
+    function openMboInterview(name, year) {
+      // c=5: 面談結果モード（年間目標は照会のみ、下部のコメント追記のみ有効）
+      window.open(singleTabUrl(`072_mbo.html?c=5&name=${encodeURIComponent(name)}&year=${encodeURIComponent(year)}`), "_blank", "noopener");
+    }
+
+    // ========== 初期化 ==========
+    initFilterOptions();
+    searchMbo();
+  </script>
+
+</body>
+</html>

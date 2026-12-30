@@ -1,0 +1,79 @@
+/* ══════════════════════════════════════════════════════════════
+   360°一覧（査定）（115） 専用の差分スタイル
+   共通部分は assessment.css にあるため、必ず assessment.css の後に読み込むこと。
+   ══════════════════════════════════════════════════════════════ */
+
+/* ── 評価者ごとの評価列（360°他者評価_複数：4名分） ── */
+div.c-tier__header {
+    grid-template-columns: 1fr 70px 70px 70px 70px;
+}
+div.c-subsection dl {
+    grid-template-columns: minmax(120px, 5fr) minmax(280px, 12fr) 70px 70px 70px 70px;
+    /* dl は min-width で section の表示幅より右へはみ出すため、
+       section の白背景に頼らず自前で背景色を持たせる（はみ出し部分が
+       body の背景色（薄いグレー）に透けて見えるのを防ぐ） */
+    background-color: #fff;
+}
+div.c-tier__header h3.main-eval-hd {
+    background-color: #3a6ea5;
+    color: #fff;
+    font-size: 1em;
+    font-weight: normal;
+    text-align: center;
+    margin: 0;
+    padding: 3px 5px;
+    border-left: 1px solid #2d5a87;
+}
+dd.main-eval-val {
+    border-left: 1px solid #aac4e0;
+    padding: 5px 0;
+    background-color: rgba(58, 110, 165, 0.04);
+}
+dd.main-eval-val ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+/* ── 参照列（c=2：上長評価（前年）／自己評価。評価者列の左に2列追加） ── */
+body.is-self-eval-mode div.c-tier__header {
+    grid-template-columns: 1fr 70px 70px 70px 70px 70px 70px;
+}
+body.is-self-eval-mode div.c-subsection dl {
+    grid-template-columns: minmax(120px, 5fr) minmax(280px, 12fr) 70px 70px 70px 70px 70px 70px;
+}
+/* 追加2列分（70px×2）だけスクロール領域を広げる */
+body.is-self-eval-mode .c-tier,
+body.is-self-eval-mode .c-tier__body,
+body.is-self-eval-mode .c-section,
+body.is-self-eval-mode .c-subsection,
+body.is-self-eval-mode .c-page-footer,
+body.is-self-eval-mode .page-wrapper .l-content-wrapper section > .c-tier__header.main-tier-header--sticky {
+    min-width: calc(100% + 280px);
+}
+div.c-tier__header h3.ref-eval-hd {
+    background-color: #6b7280;
+    border-left-color: #4b5563;
+    font-size: 0.85em;
+}
+dd.ref-eval-val {
+    border-left-color: #d1d5db;
+    background-color: rgba(107, 114, 128, 0.06);
+}
+div.c-subsection dd.main-eval-val.ref-eval-val li {
+    color: #4b5563;
+}
+
+div.c-subsection dd.main-eval-val li {
+    font-size: 11px;
+    color: #3a6ea5;
+    font-style: italic;
+    text-align: center;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    overflow: hidden;
+}

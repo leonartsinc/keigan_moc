@@ -1,0 +1,30 @@
+/* =========================================================
+   Component: ControlColor（チェックボックス・ラジオ・スライダーの色）
+   - 色は 2 種類だけ使う。色を変えるときは下の 2 つの変数だけを直す
+       --c-ctrl-search：検索系（グレー）＝今のデザイン仕様
+       --c-ctrl-input ：入力系（青）  ＝アセスメント画面のデザイン仕様（ブラウザ標準の青を明示したもの）
+   - どのコントロールをどちらにするかも、このファイルにだけ書く。ページの CSS には accent-color を書かない
+   - 読み込み：components.css と assessment.css の先頭で @import する（各 HTML に link は足さない）
+   ========================================================= */
+:root {
+  --c-ctrl-search: #404040;
+  --c-ctrl-input: #0075FF;
+}
+
+/* 検索系（既定）：検索条件・一覧の選択チェック・出力条件・ダウンロード条件・ログイン前画面 */
+input[type="checkbox"],
+input[type="radio"],
+input[type="range"] {
+  accent-color: var(--c-ctrl-search);
+}
+
+/* 入力系：登録・編集のフォーム。範囲の外枠（パネル・モーダル・フォーム）に c-ctrl-input を付ける */
+.c-ctrl-input input[type="checkbox"],
+.c-ctrl-input input[type="radio"],
+.c-ctrl-input input[type="range"],
+/* 入力系：アセスメント画面（102〜115）の評価項目 */
+div.c-subsection input[type="checkbox"],
+div.c-subsection input[type="radio"],
+div.c-subsection input[type="range"] {
+  accent-color: var(--c-ctrl-input);
+}

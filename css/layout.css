@@ -1,0 +1,529 @@
+/* =========================================================
+   画面の枠：ヘッダー・サイドメニュー・フッター・本文の枠・モーダルの枠
+   - ヘッダー・サイドメニュー・フッター・確認ダイアログの HTML は js/common.js が作る
+   - 新デザインの配色の上書きは theme-dark.css（Component: Header / Sidebar / SubSidebar / Footer）
+   ========================================================= */
+
+/* =========================
+   Component: Header
+========================= */
+.app-header {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 40;
+  height: 3.5rem;
+  padding: 0.5rem 0.75rem;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #262626;
+  backdrop-filter: blur(12px);
+}
+.app-header__left {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.app-header__logo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0.5rem 0.5rem 4rem; /* 左はサイドメニューの幅の分 */
+}
+.app-header__logo--no-menu {
+  padding-left: 0.5rem;
+}
+.app-header__logo-link {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  padding-right: 1rem;
+}
+.app-header__logo-img {
+  height: 2.25rem;
+  object-fit: contain;
+}
+.app-header__title {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  padding: 1.25rem 0 1rem 3rem;
+  color: #ffffff;
+}
+.app-header__title-name {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+.app-header__title-sub {
+  margin-left: 0.5rem;
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+.app-header__right {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.app-header__help {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 9999px;
+  color: #ffffff;
+  transition: background-color 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.app-header__help:hover {
+  background-color: #fbbf24;
+}
+.app-header__help-mark {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 600;
+}
+.app-header__avatar {
+  display: block;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 9999px;
+  overflow: hidden;
+}
+.app-header__avatar--button {
+  transition: box-shadow 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.app-header__avatar--button:hover {
+  box-shadow: 0 0 0 1px #fdba74;
+}
+.app-header__avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* =========================
+   Component: UserMenu（ユーザーアイコンを押すと開く。is-open で表示）
+========================= */
+.user-menu {
+  display: none;
+  position: absolute;
+  right: 0;
+  top: 2.75rem;
+  z-index: 50;
+  width: 18rem;
+  padding: 0.5rem;
+  overflow: hidden;
+  background-color: #ffffff;
+  border: 1px solid #f3f4f6;
+  border-radius: 0.75rem;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  color: #000000;
+}
+.user-menu.is-open {
+  display: block;
+}
+.user-menu__profile {
+  padding: 1rem;
+  background-color: #f3f4f6;
+}
+.user-menu__row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.user-menu__photo {
+  width: 5rem;
+  height: 5rem;
+  border-radius: 9999px;
+  overflow: hidden;
+}
+.user-menu__name {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 700;
+}
+.user-menu__text,
+.user-menu__mail,
+.user-menu__label {
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+.user-menu__text {
+  color: #6b7280;
+}
+.user-menu__mail {
+  color: #3b82f6;
+}
+.user-menu__label {
+  font-weight: 700;
+}
+.user-menu__inquiry {
+  padding: 1rem;
+  border-bottom: 1px solid #f3f4f6;
+}
+.user-menu__number-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding-top: 0.5rem;
+}
+.user-menu__number {
+  padding: 0.75rem;
+  border: 1px solid #e5e5e5;
+  border-radius: 0.75rem;
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+  color: #404040;
+}
+.user-menu__links {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 500;
+}
+.user-menu__link {
+  display: flex;
+  align-items: center;
+  padding: 0.75rem 1rem;
+  border-radius: 0.25rem;
+}
+.user-menu__link:hover {
+  background-color: #fbbf24;
+  color: #ffffff;
+}
+.user-menu__divider {
+  border-top: 1px solid #f3f4f6;
+}
+
+/* =========================
+   Component: MobileHeader（幅 768px 未満で表示）
+========================= */
+.app-header-mobile {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  background-color: #ffffff;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1);
+}
+.app-header-mobile__spacer {
+  width: 2rem;
+}
+.app-header-mobile__menu {
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+}
+.app-header-mobile__title {
+  font-weight: 700;
+}
+.app-header-mobile__avatar {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 9999px;
+  background-color: #d1d5db;
+}
+
+/* =========================
+   Component: Sidebar（左端のアイコンメニュー。選んでいるメニューは is-active）
+========================= */
+.app-sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 50;
+  width: 66px;
+  height: 100vh;
+  overflow: visible;
+  background-color: #171717;
+  color: #ffffff;
+  backdrop-filter: blur(12px);
+  transition: all 0.3s cubic-bezier(0, 0, 0.2, 1);
+}
+.app-sidebar.is-closed {
+  transform: translateX(-100%);
+}
+.app-sidebar__nav {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+.app-sidebar__space {
+  padding: 0.5rem 0;
+}
+.app-sidebar__item {
+  position: relative;
+}
+.app-sidebar__button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 0.75rem;
+  transition: all 0.2s cubic-bezier(0, 0, 0.2, 1);
+}
+.app-sidebar__button.is-active {
+  background-color: #262626;
+  color: #ffffff;
+}
+.app-sidebar__button:hover {
+  background-color: #262626;
+  color: #fbbf24;
+}
+.app-sidebar__icon {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+.app-sidebar__svg {
+  width: 1rem;
+  height: 2rem;
+}
+.app-sidebar__badge {
+  position: absolute;
+  top: 0.25rem;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 9999px;
+  background-image: linear-gradient(to right, #fbbf24, #f59e0b, #fb923c);
+  color: #ffffff;
+  font-size: 9px;
+}
+
+/* 幅 768px 未満でメニューを開いたときの背景 */
+.app-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background-color: rgba(0, 0, 0, 0.5);
+}
+.app-overlay.is-open {
+  display: block;
+}
+
+/* =========================
+   Component: SubSidebar（アイコンを押すと開くメニュー。幅と閉じた状態は topstyle.css の #subSidebar）
+========================= */
+.app-submenu {
+  position: fixed;
+  top: 3.5rem;
+  left: 66px;
+  z-index: 30;
+  height: calc(100vh - 56px);
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0, 0, 0.2, 1);
+}
+.app-submenu__head {
+  padding: 2.25rem 1rem 1rem;
+}
+.app-submenu__title {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 600;
+  text-align: center;
+  color: #ffffff;
+}
+.app-submenu__content {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  color: #ffffff;
+}
+.app-submenu__section {
+  margin: 0.5rem 0;
+  padding: 0 1rem;
+}
+.app-submenu__section-line {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid #a1a1aa;
+}
+.app-submenu__section-name {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+  color: #a1a1aa;
+}
+.app-submenu__link {
+  display: block;
+  margin: 0.25rem 0.5rem;
+  padding: 0.75rem 1rem;
+  border-radius: 0.25rem;
+  font-weight: 600;
+  transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.app-submenu__link:hover {
+  background-color: #fbbf24;
+  color: #ffffff;
+}
+
+/* =========================
+   Layout: AppMain（本文の枠。is-menu-open＝サブメニューを開いた状態）
+   角丸・背景・上の余白は theme-dark.css の AppFrame
+========================= */
+.app-main {
+  display: flex;
+  flex-direction: column;
+  margin-left: 78px;
+  width: calc(100% - 80px);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.app-main.is-menu-open {
+  margin-left: 290px;
+  width: calc(100% - 292px);
+}
+/* 目次やタイトルを固定表示する画面の body。
+   body をスクロールコンテナにすると sticky が効かないため、見た目は hidden と同じ clip にする */
+.app-body-sticky {
+  overflow: clip;
+  height: auto;
+}
+/* サイドメニューを出さない画面（042 など） */
+.app-main--no-menu {
+  margin-left: 0;
+  width: auto;
+}
+.app-main__inner {
+  flex: 1 1 0%;
+  width: 100%;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 0 1rem 1.25rem;
+}
+
+/* =========================
+   Component: Footer
+========================= */
+.app-footer {
+  margin-top: auto;
+  background-color: #262626;
+}
+.app-footer__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 1rem 1.5rem;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  color: #ffffff;
+}
+.app-footer__links {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.app-footer__link {
+  transition: color 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.app-footer__link:hover {
+  color: #fbbf24;
+}
+.app-footer__copyright {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.app-footer__logo {
+  width: 2rem;
+  height: 2rem;
+}
+
+@media (min-width: 768px) {
+  .app-header { display: flex; }
+  .app-header-mobile,
+  .app-overlay.is-open { display: none; }
+  .app-footer__inner { flex-direction: row; }
+}
+
+/* =========================
+   Component: Modal（枠。is-open で表示）
+   <div id="…" class="c-modal">
+     <div class="c-modal__backdrop" data-modal-close></div>
+     <div class="c-modal__panel c-modal-form">
+       <div class="c-modal__head"><h2 class="c-modal__title">…</h2><button class="c-modal__close" data-modal-close>…</button></div>
+       中身（c-form-table-modal・c-modal-body）、ボタン欄（c-form-actions）
+   幅（c-modal-form・c-modal-dialog）・中身・ボタンは components.css、ボタンの配色は theme-dark.css
+========================= */
+.c-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  align-items: center;
+  justify-content: center;
+}
+.c-modal.is-open {
+  display: flex;
+}
+.c-modal--confirm {
+  z-index: 60; /* 確認ダイアログは、開いているモーダルの上に出す */
+}
+.c-modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(4px);
+}
+.c-modal__panel {
+  position: relative;
+  width: 100%;
+  margin: 0 1rem;
+  overflow: hidden;
+  background-color: #E5E5E5;
+  border-radius: 0.75rem;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
+  color: #404040;
+}
+.c-modal--confirm .c-modal__panel {
+  max-width: 28rem;
+}
+.c-modal__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  padding: 12px 1.5rem;
+  background-color: #404040;
+}
+.c-modal__title {
+  font-size: 1rem;
+  line-height: 1.5rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+.c-modal__close {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  color: #d4d4d4;
+  transition: background-color 0.15s, color 0.15s;
+}
+.c-modal__close:hover {
+  background-color: #525252;
+  color: #ffffff;
+}
+.c-modal__foot {
+  display: flex;
+  gap: 0.75rem;
+  padding: 16px 1.5rem 1.25rem;
+  background-color: #E5E5E5;
+}
+
+/* =========================
+   状態：表示しない（JS で付け外しする。画面の CSS の display より優先する）
+========================= */
+.is-hidden {
+  display: none !important;
+}

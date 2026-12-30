@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ja">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width" />
+        <title>慧眼（egen）｜360°一覧（査定）</title>
+        <link rel="stylesheet" href="css/style.css" />
+        <link rel="stylesheet" href="css/layout.css">
+        <link rel="stylesheet" href="css/assessment.css" />
+        <link rel="stylesheet" href="css/115_360_list_approval.css" />
+        <link rel="icon" href="img/siteicon.png" sizes="192x192" />
+        <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600;700&display=swap" rel="stylesheet" />
+    </head>
+    <body class="approval-360-page">
+        <div id="app-header"></div>
+        <script src="data/assessment-questions.js"></script>
+        <script src="js/assessment-questions.js"></script>
+        <script src="js/assessment-body-loader.js"></script>
+        <script>
+          includeAssessmentBody('partials/assessment-body-single.js', {
+            '__ASSESSMENT_MODE_TITLE__': '360°一覧　（査定）',
+            '__ASSESSMENT_TOC__': renderAssessmentToc(),
+            '__ASSESSMENT_QUESTIONS__': renderAssessmentQuestions({
+              heading: '<span id="nendo">?</span>（<span id="kakuteiym">?</span>）年度 八木亮介さん評価（査定者：北村清和）',
+              headerId: 'person-eval-header'
+            })
+          });
+        </script>
+        <script src="js/assessment-common.js"></script>
+        <script src="js/115_360_list_approval.js"></script>
+        <script src="js/menu-data.js"></script>
+        <script src="js/common.js"></script>
+        <script>
+          mountHeader('360°一覧（査定）', { singleTab: true });
+          mountFooter();
+        </script>
+    </body>
+</html>

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>慧眼（egen）｜ユーザ登録</title>
+  <link rel="icon" href="img/siteicon.png" sizes="192x192" />
+  <link rel="stylesheet" href="css/topstyle.css">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/theme-dark.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/042_user_registration.css">
+</head>
+<body>
+  <div id="app-header"></div>
+
+  <!-- ログイン前画面のため、ヘッダー（ロゴのみ）とフッターのみ表示。サイドメニューなし -->
+  <div id="mainContent" class="app-main app-main--no-menu">
+
+    <main class="app-main__inner">
+
+      <!-- Layout: UserRegPageHead（ぱんくず＋タイトル：ヘッダー直下に固定） -->
+      <div class="c-page-head">
+
+      <!-- Component: UserRegBreadcrumb -->
+      <div class="site-breadcrumb">
+        <span class="is-current">ユーザ登録</span>
+      </div>
+      <!-- /Component: UserRegBreadcrumb -->
+
+      <!-- Component: UserRegTopBar -->
+      <div class="c-topbar">
+        <span class="c-page-title">ユーザ登録</span>
+      </div>
+      <!-- /Component: UserRegTopBar -->
+
+      </div>
+      <!-- /Layout: UserRegPageHead -->
+
+      <div class="c-side-layout">
+
+        <!-- Component: UserRegSidebar -->
+        <aside class="c-side-layout__aside c-side-sticky">
+          <div class="c-side-nav">
+            <nav id="usr-toc">
+              <a class="c-nav-link is-active" onclick="tocScrollTo('usr-sec-info')">ユーザ情報</a>
+            </nav>
+          </div>
+
+          <!-- Component: UserRegActionButtons -->
+          <div class="c-side-actions">
+            <button type="button" class="c-side-btn c-side-btn-save" onclick="submitUserRegistration()">
+              <i class="fa-solid fa-floppy-disk"></i>保存
+            </button>
+          </div>
+          <!-- /Component: UserRegActionButtons -->
+        </aside>
+        <!-- /Component: UserRegSidebar -->
+
+        <!-- Component: UserRegFormContent -->
+        <div class="c-side-layout__main c-ctrl-input">
+
+          <!-- Section: ユーザ情報 -->
+          <section id="usr-sec-info" class="c-panel">
+            <div class="c-panel-title">
+              <span>ユーザ情報</span>
+            </div>
+            <table class="c-form-table">
+              <tbody>
+                <tr>
+                  <td class="c-label"><span class="req-mark">*</span>氏名</td>
+                  <td class="c-value">
+                    <input type="text" id="usr-name" class="c-inp usr-f-name" value="獅子　太郎">
+                  </td>
+                </tr>
+                <tr>
+                  <td class="c-label"><span class="req-mark">*</span>カナ</td>
+                  <td class="c-value">
+                    <input type="text" id="usr-kana" class="c-inp usr-f-kana" value="シシ　タロウ">
+                  </td>
+                </tr>
+                <tr>
+                  <td class="c-label"><span class="req-mark">*</span>生年月日</td>
+                  <td class="c-value">
+                    <input type="date" id="usr-birth-date" class="c-inp usr-f-date" value="1975-04-02" onchange="updateBirthComputed('usr')">
+                    <span class="c-computed" id="usr-birth-weekday">(木)</span>
+                    <span class="c-computed" id="usr-age">48歳</span>
+                    <span class="c-computed" id="usr-birth-era">昭和50年4月2日</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="c-label">携帯番号</td>
+                  <td class="c-value">
+                    <input type="text" id="usr-mobile1" class="c-inp usr-f-mobile" value="090" maxlength="4">
+                    <span class="c-sep">-</span>
+                    <input type="text" id="usr-mobile2" class="c-inp usr-f-mobile" value="1234" maxlength="4">
+                    <span class="c-sep">-</span>
+                    <input type="text" id="usr-mobile3" class="c-inp usr-f-mobile" value="xxxx" maxlength="4">
+                  </td>
+                </tr>
+                <tr>
+                  <td class="c-label"><span class="req-mark">*</span>入社日</td>
+                  <td class="c-value">
+                    <input type="date" id="usr-join-date" class="c-inp usr-f-date" onchange="updateJoinWeekday()">
+                    <span class="c-computed" id="usr-join-weekday"></span>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="c-label"><span class="req-mark">*</span>ログインメール</td>
+                  <td class="c-value">
+                    <input type="email" id="usr-login-email" class="c-inp usr-f-login-email" value="leoleo-xxxx@gmail.com">
+                  </td>
+                </tr>
+                <tr>
+                  <td class="c-label"><span class="req-mark">*</span>パスワード</td>
+                  <td class="c-value">
+                    <input type="password" id="usr-login-password" class="c-inp usr-f-login-password" value="lea0n@rts2026">
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+          <!-- /Section: ユーザ情報 -->
+
+        </div>
+        <!-- /Component: UserRegFormContent -->
+
+      </div>
+
+    </main>
+
+    <div id="app-footer"></div>
+  </div>
+
+  <script src="js/menu-data.js"></script>
+  <script src="js/common.js"></script>
+  <script>
+    mountHeader('ユーザ登録画面', { guest: true });
+    mountFooter();
+
+    function formatDateInputValue(date) {
+      const y = date.getFullYear();
+      const m = String(date.getMonth() + 1).padStart(2, "0");
+      const d = String(date.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    // ========== 入社日：曜日の自動計算 ==========
+    function updateJoinWeekday() {
+      const dateStr = document.getElementById("usr-join-date").value;
+      const el = document.getElementById("usr-join-weekday");
+      el.textContent = dateStr ? weekdayLabel(dateStr) : "";
+    }
+
+    // ========== 保存 ==========
+    function submitUserRegistration() {
+      markSaved();
+      const email = document.getElementById("usr-login-email").value.trim();
+      window.location.href = `043_login_mail_mock.html?email=${encodeURIComponent(email)}`;
+    }
+
+    // ========== 初期化 ==========
+    document.getElementById("usr-join-date").value = formatDateInputValue(new Date());
+    updateJoinWeekday();
+    // 未保存の変更があるまま画面を離れるときに警告する（common.js の UnsavedChangesGuard）
+    watchUnsavedChanges("main");
+  </script>
+
+</body>
+</html>

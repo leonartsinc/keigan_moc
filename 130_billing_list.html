@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>慧眼（egen）｜ご利用プラン/請求一覧</title>
+  <link rel="icon" href="img/siteicon.png" sizes="192x192" />
+  <link rel="stylesheet" href="css/topstyle.css">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/theme-dark.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/130_billing_list.css">
+</head>
+<body>
+  <div id="app-header"></div>
+
+  <div id="mainContent" class="app-main">
+
+    <main class="app-main__inner">
+
+      <!-- Layout: BillingListPageHead（ぱんくず＋タイトル：ヘッダー直下に固定） -->
+      <div class="c-page-head">
+
+      <!-- Component: BillingListBreadcrumb -->
+      <div class="site-breadcrumb">
+        <span class="is-current">ご利用プラン/請求一覧</span>
+      </div>
+      <!-- /Component: BillingListBreadcrumb -->
+
+      <!-- Component: BillingListTopBar -->
+      <div class="c-topbar">
+        <span class="c-page-title">ご利用プラン/請求一覧</span>
+      </div>
+      <!-- /Component: BillingListTopBar -->
+
+      </div>
+      <!-- /Layout: BillingListPageHead -->
+
+      <!-- Component: BillingListFilterBar（検索条件：検索ボタンで一覧に反映。他の一覧と同じ） -->
+      <section class="c-search-panel">
+        <table class="c-form-table-plain">
+          <tbody>
+            <tr>
+              <td class="c-label-plain">期間</td>
+              <td class="c-value">
+                <select id="bil-f-period" class="c-sel bil-f-period">
+                  <option value="">全ての期間</option>
+                </select>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <!-- Component: BillingListSearchActions -->
+        <div class="c-search-actions-compact">
+          <button type="button" class="c-btn c-btn-primary" onclick="searchBilling()">
+            <i class="fa-solid fa-magnifying-glass"></i>検索
+          </button>
+        </div>
+        <!-- /Component: BillingListSearchActions -->
+
+      </section>
+      <!-- /Component: BillingListFilterBar -->
+
+
+      <!-- Component: BillingListTable -->
+      <section class="c-panel">
+        <div class="c-result-title">
+          <span>請求一覧</span>
+          <span class="c-panel-summary" id="bil-count"></span>
+        </div>
+        <div class="c-list-wrap c-list-wrap-last">
+          <table class="c-list-table-lined">
+            <colgroup>
+              <col class="bil-col-w-no">
+              <col class="bil-col-w-date">
+              <col class="bil-col-w-users">
+              <col class="bil-col-w-detail">
+              <col class="bil-col-w-amount">
+              <col class="bil-col-w-status">
+              <col class="bil-col-w-action">
+            </colgroup>
+            <thead>
+              <tr>
+                <th class="c-sortable" onclick="sortBillingBy('no', this)">請求番号<i class="fa-solid fa-sort c-sort-icon"></i></th>
+                <th class="c-sortable" onclick="sortBillingBy('date', this)">請求日<i class="fa-solid fa-sort c-sort-icon"></i></th>
+                <th class="c-sortable" onclick="sortBillingBy('users', this)">利用ユーザ数<i class="fa-solid fa-sort c-sort-icon"></i></th>
+                <th class="c-sortable" onclick="sortBillingBy('detail', this)">取引内容<i class="fa-solid fa-sort c-sort-icon"></i></th>
+                <th class="c-sortable" onclick="sortBillingBy('amount', this)">請求金額<i class="fa-solid fa-sort c-sort-icon"></i></th>
+                <th class="c-sortable" onclick="sortBillingBy('status', this)">請求書<i class="fa-solid fa-sort c-sort-icon"></i></th>
+                <th class="c-col-center bil-col-action"></th>
+              </tr>
+            </thead>
+            <tbody id="bil-body"></tbody>
+          </table>
+        </div>
+      </section>
+      <!-- /Component: BillingListTable -->
+
+    </main>
+
+    <div id="app-footer"></div>
+  </div>
+
+  <script src="js/menu-data.js"></script>
+  <script src="js/common.js"></script>
+  <script>
+    mountHeader('ご利用プラン/請求一覧');
+    mountFooter();
+
+    // ========== モックデータ：請求一覧 ==========
+    // users  ：ユーザ数（その月の利用人数。ライセンス数の選択ではなく 1 人ずつ数える）
+    // amount ：請求金額。請求書に出す金額のため、請求したときに計算した値（ユーザ数 × 単価 2,000 円）をデータとして持つ
+    //          （単価が変わっても過去の請求金額は変わらない）
+    const BILLING_LIST = [
+      { no: 112, date: "2025/06/30", users: 27, detail: "ご利用料金（2025/6分）", amount: 54000, status: "未発行" },
+      { no: 108, date: "2025/05/31", users: 25, detail: "ご利用料金（2025/5分）", amount: 50000, status: "発行済" },
+      { no: 92,  date: "2025/04/30", users: 24, detail: "ご利用料金（2025/4分）", amount: 48000, status: "発行済" },
+      { no: 65,  date: "2025/03/31", users: 8,  detail: "ご利用料金（2025/3分）", amount: 16000, status: "発行済" },
+    ];
+
+    const STATUS_TAG_CLASS = {
+      "未発行": "is-unissued",
+      "発行済": "is-issued",
+    };
+
+    // ========== 検索フォーム：選択肢の動的生成 ==========
+    function periodLabel(dateStr) {
+      // "25/6/30" → "2025年6月"
+      const [yy, mm] = dateStr.split("/");
+      return `20${yy}年${mm}月`;
+    }
+
+    function initFilterOptions() {
+      const periods = [...new Set(BILLING_LIST.map(r => periodLabel(r.date)))];
+      const pSel = document.getElementById("bil-f-period");
+      periods.forEach(p => { const o = document.createElement("option"); o.value = p; o.textContent = p; pSel.appendChild(o); });
+    }
+
+    // ========== 一覧描画・絞り込み ==========
+    function renderBillingList(rows) {
+      const tbody = document.getElementById("bil-body");
+      document.getElementById("bil-count").textContent = `${rows.length}件`;
+      if (rows.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" class="c-empty-row">該当する請求が見つかりません</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = rows.map(r => {
+        const tagClass = STATUS_TAG_CLASS[r.status] || "is-unissued";
+        return `
+          <tr>
+            <td class="bil-col-num">
+              <a href="files/sample.pdf" target="_blank" rel="noopener" class="c-row-link" title="請求書PDFを別タブで開く">${r.no}</a>
+            </td>
+            <td class="bil-col-date">${r.date}</td>
+            <td class="bil-col-users">${r.users}名</td>
+            <td>${r.detail}</td>
+            <td class="bil-col-amount">${r.amount.toLocaleString()}</td>
+            <td><span class="c-tag ${tagClass}">${r.status}</span></td>
+            <td class="c-col-center c-row-action-cell"><i class="fa-solid fa-print c-row-edit-icon" title="請求書を印刷" onclick="printInvoice(${r.no})"></i></td>
+          </tr>`;
+      }).join("");
+    }
+
+    // ========== 請求書の印刷 ==========
+    // 請求書PDFを別タブで開く（モック：サンプルPDF）。未発行なら発行済にする
+    function printInvoice(no) {
+      const row = BILLING_LIST.find(r => r.no === no);
+      if (!row) return;
+      window.open("files/sample.pdf", "_blank", "noopener");
+      if (row.status === "未発行") {
+        row.status = "発行済";
+        applyBillingFilter();
+      }
+    }
+
+    // 検索条件：検索ボタン押下時にフォームの値で確定する
+    let billingSearchPeriod = "";
+
+    function searchBilling() {
+      billingSearchPeriod = document.getElementById("bil-f-period").value;
+      applyBillingFilter();
+    }
+
+    // 並べ替え（見出しクリック。common.js の createListSorter）
+    const sortBillingBy = createListSorter(() => BILLING_LIST, applyBillingFilter, {
+      numericKeys: ["no", "users", "amount"],
+      order: { status: ["未発行", "発行済"] },
+    });
+
+    function applyBillingFilter() {
+      const period = billingSearchPeriod;
+      const rows = BILLING_LIST.filter(r => !period || periodLabel(r.date) === period);
+      renderBillingList(rows);
+    }
+
+    // ========== 初期化 ==========
+    initFilterOptions();
+    applyBillingFilter();
+  </script>
+
+</body>
+</html>

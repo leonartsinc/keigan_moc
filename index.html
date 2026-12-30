@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>慧眼（keigen）</title>
+
+  <link rel="icon" href="img/siteicon01.png" sizes="192x192" />
+  <link rel="stylesheet" href="css/topstyle.css">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/index.css">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <script>
+    // デザイン切り替え：新デザインが既定。旧デザインのときだけ <html> に design-old を付ける。
+    // 選択は localStorage に保存する（URL に ?design=old / ?design=new を付けても切り替えられる）
+    (function () {
+      var KEY = 'keigan.indexDesign';
+      var design = null;
+      try {
+        var param = new URLSearchParams(location.search).get('design');
+        if (param === 'old' || param === 'new') localStorage.setItem(KEY, param);
+        design = localStorage.getItem(KEY);
+      } catch (e) { /* 保存できない環境では新デザインのまま */ }
+      window.OLD_DESIGN = design === 'old';
+      if (window.OLD_DESIGN) document.documentElement.classList.add('design-old');
+
+      // ヘッダーの切り替えボタンから呼ぶ。グラフの色も変えるため、保存してから読み込み直す
+      window.setIndexDesign = function (next) {
+        if ((next === 'old') === window.OLD_DESIGN) return;
+        try { localStorage.setItem(KEY, next); } catch (e) { /* 保存できなくても続ける */ }
+        var url = new URL(location.href);
+        url.searchParams.delete('design');
+        location.replace(url.href);
+      };
+    })();
+  </script>
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+</head>
+
+<body class="p-dashboard">
+
+  <!-- ヘッダー・サイドメニュー（js/common.js の mountHeader） -->
+  <div id="app-header"></div>
+
+  <div class="dsh-layout">
+
+    <!-- =====================
+      Main
+    ===================== -->
+    <main id="mainContent" class="app-main is-menu-open dsh-main">
+
+      <section class="dsh-main__inner">
+
+        <!-- =====================
+          ToDo(個人)
+        ===================== -->
+        <section id="todoSection" class="dsh-section">
+          <!-- Component: PersonalTodoList -->
+          <div class="dsh-card dsh-card--clip dsh-list" id="dshTodoPersonal">
+            <div class="dsh-card__head dsh-list__head">
+              <h2>ToDo リスト</h2>
+            </div>
+            <div class="dsh-list__scroll">
+              <div class="dsh-list__body">
+                <table class="dsh-table">
+                  <colgroup>
+                    <col class="dsh-list__col-date">
+                    <col class="dsh-list__col-kind">
+                    <col class="dsh-list__col-target">
+                    <col class="dsh-list__col-text">
+                  </colgroup>
+                  <tbody></tbody>
+                </table>
+                <div class="dsh-list__fade"></div>
+              </div>
+              <div class="dsh-list__more">
+                <button type="button" class="dsh-link" onclick="toggleDashboardList('dshTodoPersonal')">もっと見る</button>
+              </div>
+            </div>
+          </div>
+          <!-- /Component: PersonalTodoList -->
+        </section>
+
+        <!-- =====================
+          共通テーブル（パーソナルナレッジ・能力向上への取り組み・結果／スコア）
+        ===================== -->
+        <section id="assessmentSection" class="dsh-assessment">
+
+          <!-- Component: PersonalKnowledge -->
+          <div class="dsh-card dsh-card--pad">
+            <div class="dsh-card__head">
+              <h2>パーソナルナレッジ</h2>
+            </div>
+            <div class="dsh-facts dsh-facts--gap dsh-facts--knowledge" id="dshKnowledge">
+              <table class="dsh-table">
+                <colgroup>
+                  <col class="dsh-facts__col-name">
+                  <col class="dsh-facts__col-detail">
+                </colgroup>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+          <!-- /Component: PersonalKnowledge -->
+
+          <!-- Component: SkillImprovement -->
+          <div class="dsh-card dsh-card--pad">
+            <div class="dsh-card__head">
+              <h2>能力向上への取り組み・結果</h2>
+            </div>
+            <div class="dsh-facts" id="dshQualifications">
+              <table class="dsh-table">
+                <colgroup>
+                  <col class="dsh-facts__col-icon">
+                  <col class="dsh-facts__col-kind">
+                  <col class="dsh-facts__col-count">
+                  <col class="dsh-facts__col-top">
+                </colgroup>
+                <thead>
+                  <tr>
+                    <th></th>
+                    <th>種類</th>
+                    <th>取得数</th>
+                    <th>最上位資格</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+            <div class="dsh-facts__divider"></div>
+            <div class="dsh-facts" id="dshTrainings">
+              <table class="dsh-table">
+                <colgroup>
+                  <col class="dsh-facts__col-icon">
+                  <col class="dsh-facts__col-kind">
+                  <col class="dsh-facts__col-count">
+                  <col class="dsh-facts__col-top">
+                </colgroup>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+          <!-- /Component: SkillImprovement -->
+
+          <!-- Component: CurrentCareer -->
+          <div class="dsh-card dsh-card--pad dsh-card--clip">
+            <div class="dsh-card__head">
+              <h2>現在のキャリア</h2>
+            </div>
+            <div class="dsh-facts dsh-facts--gap" id="dshCareer">
+              <table class="dsh-table">
+                <colgroup>
+                  <col class="dsh-facts__col-icon">
+                  <col class="dsh-facts__col-item">
+                  <col class="dsh-facts__col-content">
+                </colgroup>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+          <!-- /Component: CurrentCareer -->
+
+          <!-- Component: ScoreGauge -->
+          <div class="dsh-card dsh-card--pad dsh-card--clip dsh-gauge">
+            <h1 class="dsh-gauge__title">総合スコア</h1>
+            <h2 class="dsh-gauge__date">2026/3末のアセスメント</h2>
+            <div class="dsh-gauge__body">
+              <div class="dsh-gauge__rank">
+                <span class="dsh-gauge__rank-main">A</span>
+                <span class="dsh-gauge__rank-sign">+</span>
+              </div>
+              <svg width="200" height="200" viewBox="0 0 200 200">
+                <circle class="dsh-gauge__track" cx="105" cy="80" r="70" />
+                <circle class="dsh-gauge__bar" id="scoreCircle" cx="131" cy="100" r="70" transform="rotate(-95 109 102)" />
+              </svg>
+              <div class="dsh-gauge__value">
+                <span id="scoreValue"></span>
+              </div>
+            </div>
+            <div class="dsh-gauge__positions" id="scorePositions"></div>
+          </div>
+          <!-- /Component: ScoreGauge -->
+
+        </section>
+
+        <!-- =====================
+          チャート
+        ===================== -->
+        <section id="chartSection" class="dsh-charts">
+
+          <!-- Component: ItssLevelChart -->
+          <div class="dsh-card dsh-card--clip dsh-chart">
+            <h3 class="dsh-chart__title">経験したプロジェクトのITSSレベル</h3>
+            <div class="dsh-chart__body">
+              <div class="dsh-chart__donut">
+                <canvas id="scaleChart"></canvas>
+              </div>
+              <div class="dsh-chart__legend" id="scaleLegend"></div>
+            </div>
+          </div>
+          <!-- /Component: ItssLevelChart -->
+
+          <!-- Component: LanguageChart -->
+          <div class="dsh-card dsh-card--clip dsh-chart dsh-chart--language">
+            <h3 class="dsh-chart__title">経験したプログラム言語</h3>
+            <div class="dsh-chart__bars">
+              <canvas id="languageChart"></canvas>
+            </div>
+          </div>
+          <!-- /Component: LanguageChart -->
+
+          <!-- Component: CareerChart -->
+          <div class="dsh-card dsh-card--clip dsh-chart">
+            <h3 class="dsh-chart__title">職種と専門分野</h3>
+            <div class="dsh-chart__body">
+              <div class="dsh-chart__donut">
+                <canvas id="careerChart"></canvas>
+              </div>
+              <div class="dsh-chart__legend" id="careerLegend"></div>
+            </div>
+          </div>
+          <!-- /Component: CareerChart -->
+
+          <!-- Component: IndustryChart -->
+          <div class="dsh-card dsh-card--clip dsh-chart">
+            <h3 class="dsh-chart__title">経験した産業</h3>
+            <div class="dsh-chart__body">
+              <div class="dsh-chart__donut">
+                <canvas id="industryChart"></canvas>
+              </div>
+              <div class="dsh-chart__legend" id="industryLegend"></div>
+            </div>
+          </div>
+          <!-- /Component: IndustryChart -->
+
+          <!-- Component: PositionChart -->
+          <div class="dsh-card dsh-card--clip dsh-chart">
+            <h3 class="dsh-chart__title">経験した立場</h3>
+            <div class="dsh-chart__body">
+              <div class="dsh-chart__donut">
+                <canvas id="positionChart"></canvas>
+              </div>
+              <div class="dsh-chart__legend" id="positionLegend"></div>
+            </div>
+          </div>
+          <!-- /Component: PositionChart -->
+
+        </section>
+
+        <!-- =====================
+          ToDo(管理者)
+        ===================== -->
+        <section id="todoSection2" class="dsh-section dsh-manager-todo">
+
+          <div class="dsh-manager-todo__main">
+            <!-- Component: ManagerTodoList -->
+            <div class="dsh-card dsh-card--clip dsh-list" id="dshTodoManager">
+              <div class="dsh-card__head dsh-list__head">
+                <h2>ToDo リスト【管理】</h2>
+              </div>
+              <div class="dsh-list__scroll">
+                <div class="dsh-list__body">
+                  <table class="dsh-table">
+                    <colgroup>
+                      <col class="dsh-list__col-date-m">
+                      <col class="dsh-list__col-kind-m">
+                      <col class="dsh-list__col-target-m">
+                      <col class="dsh-list__col-text-m">
+                    </colgroup>
+                    <tbody></tbody>
+                  </table>
+                  <div class="dsh-list__fade"></div>
+                </div>
+                <div class="dsh-list__more">
+                  <button type="button" class="dsh-link" onclick="toggleDashboardList('dshTodoManager')">もっと見る</button>
+                </div>
+              </div>
+            </div>
+            <!-- /Component: ManagerTodoList -->
+          </div>
+
+          <!-- Component: DashboardAlerts -->
+          <div class="dsh-card dsh-card--pad dsh-card--clip dsh-alerts">
+            <div class="dsh-alerts__head">
+              <h2>要確認</h2>
+              <span class="dsh-alerts__count" id="dshAlertCount"></span>
+            </div>
+            <div id="dshAlerts"></div>
+          </div>
+          <!-- /Component: DashboardAlerts -->
+
+        </section>
+
+        <!-- =========================================================
+            管理者ダッシュボード
+        ========================================================= -->
+        <section id="managerDashboard" class="dsh-manager">
+
+          <!-- ヘッダー -->
+          <!-- Component: ManagerHeading -->
+          <div class="dsh-heading">
+            <div class="dsh-heading__text">
+              <h1>人材ダッシュボード</h1>
+              <p>組織と人材の現在地を把握します</p>
+            </div>
+            <div class="dsh-heading__filters">
+              <select class="dsh-select">
+                <option>全社</option>
+                <option>アプリケーションスペシャリストＧ</option>
+                <option>ＩＴサービスマネジメントＧ</option>
+                <option>カスタマサービスＧ</option>
+              </select>
+              <select class="dsh-select">
+                <option>2026年度</option>
+                <option>2025年度</option>
+                <option>2024年度</option>
+              </select>
+            </div>
+          </div>
+          <!-- /Component: ManagerHeading -->
+
+          <!-- =====================================================
+              KPI
+          ====================================================== -->
+          <!-- Component: ManagerKpis -->
+          <div class="dsh-kpis dsh-kpis--manager" id="dshManagerKpis"></div>
+          <!-- /Component: ManagerKpis -->
+
+          <!-- =====================================================
+              人材ポートフォリオ
+          ====================================================== -->
+          <div class="dsh-portfolio">
+
+            <!-- Component: JobChart -->
+            <div class="dsh-card dsh-card--pad dsh-card--clip">
+              <div class="dsh-panel__head">
+                <div>
+                  <h2>職種</h2>
+                  <p>職種別の人材構成</p>
+                </div>
+                <button type="button" class="dsh-panel__link">詳細を見る →</button>
+              </div>
+              <div class="dsh-people">
+                <canvas id="managerJobChart"></canvas>
+                <div class="dsh-people__center">
+                  <span class="dsh-people__total"></span>
+                  <span class="dsh-people__unit">PERSON</span>
+                </div>
+              </div>
+            </div>
+            <!-- /Component: JobChart -->
+
+            <!-- Component: SkillBars -->
+            <div class="dsh-card dsh-card--pad dsh-card--clip">
+              <div class="dsh-panel__head dsh-panel__head--tight">
+                <div>
+                  <h2>スキル構成</h2>
+                  <p>組織全体の主要スキル保有状況</p>
+                </div>
+              </div>
+              <div class="dsh-skills" id="dshSkills"></div>
+            </div>
+            <!-- /Component: SkillBars -->
+
+            <!-- Component: ResponsibilityChart -->
+            <div class="dsh-card dsh-card--pad dsh-card--clip">
+              <div class="dsh-panel__head">
+                <div>
+                  <h2>職責</h2>
+                  <p>職責別の人材構成</p>
+                </div>
+                <button type="button" class="dsh-panel__link">詳細を見る →</button>
+              </div>
+              <div class="dsh-people">
+                <canvas id="responsibilitiesChart"></canvas>
+                <div class="dsh-people__center">
+                  <span class="dsh-people__total"></span>
+                  <span class="dsh-people__unit">PERSON</span>
+                </div>
+              </div>
+            </div>
+            <!-- /Component: ResponsibilityChart -->
+
+            <!-- Component: TalentMatrix -->
+            <div class="dsh-card dsh-card--pad dsh-card--clip dsh-portfolio__wide">
+              <div class="dsh-panel__head">
+                <div>
+                  <h2>人材マトリクス</h2>
+                  <p>能力 × 経験から見る人材ポートフォリオ</p>
+                </div>
+                <button type="button" class="dsh-panel__link">人材一覧 →</button>
+              </div>
+              <div class="dsh-matrix">
+                <canvas id="talentMatrixChart"></canvas>
+              </div>
+            </div>
+            <!-- /Component: TalentMatrix -->
+
+          </div>
+
+          <!-- =====================================================
+              ベンチマーク
+          ====================================================== -->
+          <!-- ヘッダー -->
+          <!-- Component: BenchmarkHeading -->
+          <div class="dsh-heading">
+            <div class="dsh-heading__text">
+              <h1>ベンチマーク</h1>
+              <p>評価項目別の自社スコアとベンチマークの比較</p>
+            </div>
+            <div class="dsh-heading__filters">
+              <select class="dsh-select">
+                <option>全ての業界</option>
+                <option>A:農業，林業</option>
+                <option>B:漁業</option>
+                <option>C:鉱業，採石業，砂利採取業</option>
+                <option>D:建設業</option>
+                <option>E:製造業</option>
+                <option>F:電気・ガス・熱供給・水道業</option>
+                <option>G:情報通信業</option>
+                <option>H:運輸業，郵便業</option>
+                <option>I:卸売業，小売業</option>
+                <option>J:金融業，保険業</option>
+                <option>K:不動産業，物品賃貸業</option>
+                <option>L:学術研究，専門・技術サービス業</option>
+                <option>M:宿泊業，飲食サービス業</option>
+                <option>N:生活関連サービス業，娯楽業</option>
+                <option>O:教育，学習支援業</option>
+                <option>P:医療，福祉</option>
+                <option>Q:複合サービス事業</option>
+                <option>R:サービス業（他に分類されないもの）</option>
+                <option>S:公務（他に分類されるものを除く）</option>
+                <option>T:分類不能の産業</option>
+              </select>
+              <select class="dsh-select">
+                <option>全ての企業規模</option>
+                <option>～10人</option>
+                <option>11～50人</option>
+                <option>51～100人</option>
+                <option>101～200人</option>
+                <option>201～500人</option>
+                <option>501～1000人</option>
+                <option>1001～10000人</option>
+                <option>10001～人</option>
+              </select>
+            </div>
+          </div>
+          <!-- /Component: BenchmarkHeading -->
+
+          <!-- ヘッダー２ -->
+          <!-- Component: BenchmarkTargets -->
+          <div class="benchmark-targets">
+            <div class="benchmark-targets__side">
+              <div class="benchmark-legend">
+                <span><span class="benchmark-legend__dot benchmark-legend__dot--positive"></span>自社が上回っている</span>
+                <span><span class="benchmark-legend__dot benchmark-legend__dot--negative"></span>自社が下回っている</span>
+              </div>
+            </div>
+            <div class="dsh-card benchmark-target">
+              <div class="benchmark-target__inner">
+                <div class="dsh-icon"><img src="icon/iconmonstr-trophy-7-72.png" alt="STANDARD"></div>
+                <div class="benchmark-target__text">
+                  <p>平均的なチーム</p>
+                  <h1>STANDARD</h1>
+                </div>
+              </div>
+            </div>
+            <div class="dsh-card benchmark-target">
+              <div class="benchmark-target__inner">
+                <div class="dsh-icon"><img src="icon/iconmonstr-trophy-11-72.png" alt="上位20%"></div>
+                <div class="benchmark-target__text">
+                  <p>上位のチーム</p>
+                  <h1>上位20%</h1>
+                </div>
+              </div>
+            </div>
+            <div class="dsh-card benchmark-target">
+              <div class="benchmark-target__inner">
+                <div class="dsh-icon"><img src="icon/iconmonstr-trophy-13-72.png" alt="上位5%"></div>
+                <div class="benchmark-target__text benchmark-target__text--compact">
+                  <p>トップのチーム</p>
+                  <h1>上位5%</h1>
+                </div>
+              </div>
+            </div>
+            <div class="benchmark-targets__side">
+              <div class="benchmark-actions">
+                <button type="button" onclick="expandAllBenchmark()">全 て 開 く</button>
+                <button type="button" onclick="collapseAllBenchmark()">全て 閉じる</button>
+              </div>
+            </div>
+          </div>
+          <!-- /Component: BenchmarkTargets -->
+
+          <!-- ベンチマーク -->
+          <!-- Component: BenchmarkTable -->
+          <section id="benchmarkSection" class="benchmark">
+            <div class="benchmark__scroll">
+              <table class="benchmark-table" id="benchmarkTable">
+                <thead>
+                  <tr>
+                    <th class="benchmark-table__name">キー項目</th>
+                    <th class="benchmark-table__score">自社スコア</th>
+                    <th class="benchmark-table__score">ベンチマーク</th>
+                    <th class="benchmark-table__bar">スコアの乖離</th>
+                    <th class="benchmark-table__gap">差異</th>
+                  </tr>
+                </thead>
+                <tbody id="benchmarkTableBody"></tbody>
+              </table>
+            </div>
+            <div class="benchmark__note">※ スコアは100点満点。差異 ＝ 自社スコア − ベンチマーク</div>
+          </section>
+          <!-- /Component: BenchmarkTable -->
+
+        </section>
+
+        <!-- =====================
+          ToDo(システム管理者)
+        ===================== -->
+        <section id="todoSection3" class="dsh-section">
+          <!-- Component: SystemTodoList -->
+          <div class="dsh-card dsh-card--clip dsh-list" id="dshTodoSystem">
+            <div class="dsh-card__head dsh-list__head">
+              <h2>ToDo リスト【システム全般】</h2>
+            </div>
+            <div class="dsh-list__scroll">
+              <div class="dsh-list__body">
+                <table class="dsh-table">
+                  <colgroup>
+                    <col class="dsh-list__col-date">
+                    <col class="dsh-list__col-kind">
+                    <col class="dsh-list__col-target">
+                    <col class="dsh-list__col-text">
+                  </colgroup>
+                  <tbody></tbody>
+                </table>
+                <div class="dsh-list__fade"></div>
+              </div>
+              <div class="dsh-list__more">
+                <button type="button" class="dsh-link" onclick="toggleDashboardList('dshTodoSystem')">もっと見る</button>
+              </div>
+            </div>
+          </div>
+          <!-- /Component: SystemTodoList -->
+        </section>
+
+        <!-- =========================================================
+            システム管理者ダッシュボード
+        ========================================================= -->
+        <section id="systemDashboard" class="dsh-section">
+
+          <!-- Component: SystemHeading -->
+          <div class="dsh-heading dsh-heading--plain">
+            <div class="dsh-heading__text">
+              <h1>システムダッシュボード</h1>
+              <p>慧眼サービス全体の利用状況と稼働状態</p>
+            </div>
+          </div>
+          <!-- /Component: SystemHeading -->
+
+          <!-- Component: SystemKpis -->
+          <div class="dsh-kpis dsh-kpis--system" id="dshSystemKpis"></div>
+          <!-- /Component: SystemKpis -->
+
+          <!-- Component: AccountInfo -->
+          <div class="dsh-info">
+            <h2 class="dsh-info__title dsh-info__title--first">アカウント情報</h2>
+            <div class="dsh-info__body">
+              <table>
+                <tbody id="dshAccountInfo"></tbody>
+              </table>
+            </div>
+          </div>
+          <!-- /Component: AccountInfo -->
+
+          <!-- Component: CompanyInfo -->
+          <div class="dsh-info">
+            <h2 class="dsh-info__title">会社情報</h2>
+            <div class="dsh-info__body">
+              <table>
+                <tbody id="dshCompanyInfo"></tbody>
+              </table>
+            </div>
+          </div>
+          <!-- /Component: CompanyInfo -->
+
+        </section>
+
+        <!-- =====================
+          お知らせ
+        ===================== -->
+        <section id="newsSection" class="dsh-section dsh-news">
+
+          <!-- Component: ManagerNewsList -->
+          <div class="dsh-card dsh-card--clip dsh-list" id="dshNewsManager">
+            <div class="dsh-card__head dsh-list__head">
+              <h2>管理者からの通知</h2>
+            </div>
+            <div class="dsh-list__scroll">
+              <div class="dsh-list__body">
+                <table class="dsh-table">
+                  <colgroup>
+                    <col class="dsh-list__col-news-date">
+                    <col class="dsh-list__col-news-text">
+                  </colgroup>
+                  <tbody></tbody>
+                </table>
+                <div class="dsh-list__fade"></div>
+              </div>
+              <div class="dsh-list__more">
+                <button type="button" class="dsh-link" onclick="toggleDashboardList('dshNewsManager')">もっと見る</button>
+              </div>
+            </div>
+          </div>
+          <!-- /Component: ManagerNewsList -->
+
+          <!-- Component: SystemNewsList -->
+          <div class="dsh-card dsh-card--clip dsh-list" id="dshNewsSystem">
+            <div class="dsh-card__head dsh-list__head">
+              <h2>お知らせ</h2>
+            </div>
+            <div class="dsh-list__scroll">
+              <div class="dsh-list__body">
+                <table class="dsh-table">
+                  <colgroup>
+                    <col class="dsh-list__col-news-date">
+                    <col class="dsh-list__col-news-text">
+                  </colgroup>
+                  <tbody></tbody>
+                </table>
+                <div class="dsh-list__fade"></div>
+              </div>
+              <div class="dsh-list__more">
+                <button type="button" class="dsh-link" onclick="toggleDashboardList('dshNewsSystem')">もっと見る</button>
+              </div>
+            </div>
+          </div>
+          <!-- /Component: SystemNewsList -->
+
+        </section>
+
+        <!-- フッター（js/common.js の mountFooter） -->
+        <div id="app-footer"></div>
+
+      </section>
+
+    </main>
+
+  </div>
+
+  <script src="js/menu-data.js"></script>
+  <script src="js/common.js"></script>
+  <script src="data/dashboard_data.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

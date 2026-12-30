@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>慧眼（egen）｜従業員一覧</title>
+  <link rel="icon" href="img/siteicon.png" sizes="192x192" />
+  <link rel="stylesheet" href="css/topstyle.css">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/theme-dark.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/090_employee_list.css">
+</head>
+<body>
+  <div id="app-header"></div>
+
+  <div id="mainContent" class="app-main">
+
+    <main class="app-main__inner">
+
+      <!-- Layout: EmployeeListPageHead（ぱんくず＋タイトル：ヘッダー直下に固定） -->
+      <div class="c-page-head">
+
+      <!-- Component: EmployeeListBreadcrumb -->
+      <div class="site-breadcrumb">
+        <span class="is-current">従業員一覧</span>
+      </div>
+      <!-- /Component: EmployeeListBreadcrumb -->
+
+      <!-- Component: EmployeeListTopBar -->
+      <div class="c-topbar">
+        <span class="c-page-title">従業員一覧</span>
+      </div>
+      <!-- /Component: EmployeeListTopBar -->
+
+      </div>
+      <!-- /Layout: EmployeeListPageHead -->
+
+      <!-- Component: EmployeeListSearchPanel（検索条件） -->
+      <section class="c-search-panel">
+        <table class="c-form-table-plain">
+          <tbody>
+            <tr>
+              <td class="c-label-plain">グループ</td>
+              <td class="c-value">
+                <select id="eml-f-group" class="c-sel c-sel-wide">
+                  <option>全て</option>
+                </select>
+              </td>
+            </tr>
+            <tr>
+              <td class="c-label-plain">氏名</td>
+              <td class="c-value">
+                <select id="eml-f-name" class="c-sel eml-f-name">
+                  <option selected>全て</option>
+                </select>
+              </td>
+            </tr>
+            <tr>
+              <td class="c-label-plain">入社日</td>
+              <td class="c-value">
+                <input type="date" id="eml-f-join-from" class="c-inp eml-f-date">
+                <span class="c-sep">〜</span>
+                <input type="date" id="eml-f-join-to" class="c-inp eml-f-date">
+              </td>
+            </tr>
+            <tr>
+              <td class="c-label-plain">役職</td>
+              <td class="c-value">
+                <select id="eml-f-title" class="c-sel eml-f-title">
+                  <option>全て</option>
+                </select>
+              </td>
+            </tr>
+            <tr>
+              <td class="c-label-plain">職種</td>
+              <td class="c-value">
+                <select id="eml-f-job" class="c-sel eml-f-job">
+                  <option>全て</option>
+                </select>
+              </td>
+            </tr>
+            <tr>
+              <td class="c-label-plain">雇用</td>
+              <td class="c-value">
+                <select id="eml-f-employment" class="c-sel eml-f-employment">
+                  <option>全て</option>
+                </select>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <!-- Component: EmployeeListSearchActions（検索） -->
+        <div class="c-search-actions-compact">
+          <button type="button" class="c-btn c-btn-primary" onclick="searchEmployees()">
+            <i class="fa-solid fa-magnifying-glass"></i>検索
+          </button>
+        </div>
+        <!-- /Component: EmployeeListSearchActions -->
+
+      </section>
+      <!-- /Component: EmployeeListSearchPanel -->
+
+      <!-- Component: EmployeeListStatusTabs（在籍状況） -->
+      <div class="c-status-tabs" id="eml-status-tabs">
+        <button type="button" class="c-status-tab" onclick="employeeStatusTab.select('全て', this)">全て</button>
+        <button type="button" class="c-status-tab is-active" onclick="employeeStatusTab.select('在職中', this)">在職中</button>
+        <button type="button" class="c-status-tab" onclick="employeeStatusTab.select('休職中', this)">休職中</button>
+        <button type="button" class="c-status-tab" onclick="employeeStatusTab.select('退職済', this)">退職済</button>
+        <button type="button" class="c-status-tab" onclick="employeeStatusTab.select('内定', this)">内定</button>
+      </div>
+      <!-- /Component: EmployeeListStatusTabs -->
+
+      <!-- Component: EmployeeListTable（検索結果） -->
+      <section class="c-panel">
+        <div class="c-result-title eml-result-title">
+          <span>検索結果</span>
+          <span class="c-panel-summary" id="eml-count"></span>
+          <!-- Component: EmployeeListDownloadAction（従業員データダウンロード：件数の行の右端、表の右端にそろえる） -->
+          <button type="button" class="c-btn c-btn-neutral eml-result-download" onclick="openEmployeeDownloadModal()">
+            <i class="fa-solid fa-download"></i>従業員データダウンロード
+          </button>
+          <!-- /Component: EmployeeListDownloadAction -->
+        </div>
+        <div class="c-list-wrap c-list-wrap-last">
+          <table class="c-list-table-lined">
+            <colgroup>
+              <col class="eml-col-w-code">
+              <col class="eml-col-w-name">
+              <col class="eml-col-w-employment">
+              <col class="eml-col-w-join">
+              <col class="eml-col-w-title">
+              <col class="eml-col-w-job">
+              <col class="eml-col-w-group">
+              <col class="c-col-action">
+            </colgroup>
+            <thead>
+              <tr>
+                <th class="c-sortable" onclick="sortEmployeesBy('code', this)">社員コード<i class="fa-solid fa-sort c-sort-icon"></i></th>
+                <th class="c-sortable" onclick="sortEmployeesBy('name', this)">氏名<i class="fa-solid fa-sort c-sort-icon"></i></th>
+                <th class="c-sortable" onclick="sortEmployeesBy('employment', this)">雇用<i class="fa-solid fa-sort c-sort-icon"></i></th>
+                <th class="c-sortable" onclick="sortEmployeesBy('joinDate', this)">入社日<i class="fa-solid fa-sort c-sort-icon"></i></th>
+                <th class="c-sortable" onclick="sortEmployeesBy('title', this)">役職<i class="fa-solid fa-sort c-sort-icon"></i></th>
+                <th class="c-sortable" onclick="sortEmployeesBy('job', this)">職種<i class="fa-solid fa-sort c-sort-icon"></i></th>
+                <th class="c-sortable" onclick="sortEmployeesBy('group', this)">グループ<i class="fa-solid fa-sort c-sort-icon"></i></th>
+                <th class="c-col-center"></th>
+              </tr>
+            </thead>
+            <tbody id="eml-body"></tbody>
+          </table>
+        </div>
+      </section>
+      <!-- /Component: EmployeeListTable -->
+
+    </main>
+
+    <div id="app-footer"></div>
+  </div>
+
+  <!-- Component: EmployeeDownloadModal -->
+  <div id="eml-download-modal" class="c-modal">
+    <div class="c-modal__backdrop" data-modal-close></div>
+    <div class="c-modal__panel c-modal-form">
+      <div class="c-modal__head">
+        <h2 class="c-modal__title">従業員データダウンロード</h2>
+        <button type="button" data-modal-close class="c-modal__close">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <table class="c-form-table c-form-table-modal">
+        <tbody>
+          <tr>
+            <td class="c-label">ファイル形式</td>
+            <td class="c-value">
+              <div class="c-radio-row">
+                <label class="c-radio-label">
+                  <input type="radio" name="eml-modal-charset" value="UTF-8" checked> UTF-8（推奨）
+                </label>
+                <label class="c-radio-label">
+                  <input type="radio" name="eml-modal-charset" value="Shift-JIS"> Shift-JIS
+                </label>
+              </div>
+              <p class="c-note">Excel2016より前のバージョンのExcelをお使いの方はShift-JISをご利用下さい。</p>
+            </td>
+          </tr>
+          <tr>
+            <td class="c-label">ダウンロード対象</td>
+            <td class="c-value">
+              <div class="c-radio-row">
+                <label class="c-radio-label">
+                  <input type="radio" name="eml-modal-target" value="active" checked> 在職中＋休職中
+                </label>
+                <label class="c-radio-label">
+                  <input type="radio" name="eml-modal-target" value="filtered"> 検索絞込中の従業員
+                </label>
+                <label class="c-radio-label">
+                  <input type="radio" name="eml-modal-target" value="all"> 全従業員
+                </label>
+              </div>
+              <p class="c-note">
+                在職中＋休職中：在職および休職中の従業員情報をダウンロードします。<br>
+                検索絞込中の従業員：従業員一覧で検索絞込した従業員情報をダウンロードします。<br>
+                全従業員：全従業員情報をダウンロードします。（※退職済みの従業員を含む）
+              </p>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="c-form-actions">
+        <button type="button" onclick="submitEmployeeDownload()" class="c-form-btn c-form-btn-save">
+          ダウンロード
+        </button>
+        <button type="button" data-modal-close class="c-form-btn c-form-btn-cancel">
+          キャンセル
+        </button>
+      </div>
+    </div>
+  </div>
+  <!-- /Component: EmployeeDownloadModal -->
+
+  <script src="js/menu-data.js"></script>
+  <script src="js/common.js"></script>
+  <script>
+    mountHeader('従業員一覧画面');
+    mountFooter();
+
+    // ========== モックデータ：従業員一覧 ==========
+    const EMPLOYEES = [
+      { code: "260401", name: "獅子　太郎", employment: "正社員",   joinDate: "2026/04/01", title: "常務取締役",             job: "アプリケーションスペシャリスト", group: "インダストリーズ本部＞デジタルソリューション事業部＞製造・流通グループ", status: "在職中" },
+      { code: "260402", name: "怜王　花子", employment: "正社員",   joinDate: "2022/04/01", title: "一般",                   job: "アプリケーションスペシャリスト", group: "インダストリーズ本部＞デジタルソリューション事業部＞製造・流通グループ", status: "在職中" },
+      { code: "210403", name: "獅子　次郎", employment: "正社員",   joinDate: "2021/04/01", title: "取締役",                   job: "アプリケーションスペシャリスト", group: "インダストリーズ本部＞デジタルソリューション事業部＞業務システムグループ", status: "在職中" },
+      { code: "190404", name: "怜王　裕美", employment: "正社員",   joinDate: "2019/04/01", title: "",                       job: "アプリケーションスペシャリスト", group: "インダストリーズ本部＞デジタルソリューション事業部＞業務システムグループ", status: "休職中" },
+      { code: "220405", name: "獅子　三郎", employment: "契約社員", joinDate: "2022/10/01", title: "",                       job: "アプリケーションスペシャリスト", group: "インダストリーズ本部＞デジタルソリューション事業部＞製造・流通グループ", status: "在職中" },
+      { code: "230406", name: "怜王　明美", employment: "正社員",   joinDate: "2023/04/01", title: "",                       job: "アプリケーションスペシャリスト", group: "インダストリーズ本部＞デジタルソリューション事業部＞業務システムグループ", status: "退職済" },
+      { code: "240407", name: "獅子　四郎", employment: "正社員",   joinDate: "2024/04/01", title: "",                       job: "アプリケーションスペシャリスト", group: "インダストリーズ本部＞デジタルソリューション事業部＞製造・流通グループ", status: "在職中" },
+      { code: "250408", name: "怜王　夏美", employment: "正社員",   joinDate: "2025/04/01", title: "",                       job: "ITサービスマネジメント",         group: "インダストリーズ本部＞ITサービス事業部＞サービスデスクグループ",         status: "内定" },
+    ];
+
+    // ========== 検索フォーム：選択肢の動的生成 ==========
+    // 選択肢の作成は common.js の renderSelectOptions
+    function initFilterOptions() {
+      renderSelectOptions("eml-f-name", uniqueValues(EMPLOYEES, "name"));
+      renderSelectOptions("eml-f-employment", uniqueValues(EMPLOYEES, "employment"));
+      renderSelectOptions("eml-f-title", uniqueValues(EMPLOYEES, "title"));
+      renderSelectOptions("eml-f-job", uniqueValues(EMPLOYEES, "job"));
+      renderSelectOptions("eml-f-group", uniqueValues(EMPLOYEES, "group"));
+    }
+
+    // ========== 在籍状況タブ ==========
+    const employeeStatusTab = createStatusTab("在職中", applyEmployeeFilter); // common.js
+
+    // ========== 並べ替え（見出しクリック。common.js の createListSorter） ==========
+    const sortEmployeesBy = createListSorter(() => EMPLOYEES, () => applyEmployeeFilter());
+
+    // ========== 一覧描画・絞り込み ==========
+    function renderEmployeeList(rows) {
+      const tbody = document.getElementById("eml-body");
+      document.getElementById("eml-count").textContent = `${rows.length}件`;
+      if (rows.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="8" class="c-empty-row">該当する従業員が見つかりません</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = rows.map(e => `
+        <tr>
+          <td title="${e.code}">${e.code}</td>
+          <td title="${e.name}">${e.name}</td>
+          <td title="${e.employment}">${e.employment}</td>
+          <td title="${e.joinDate}">${e.joinDate}</td>
+          <td title="${e.title}">${e.title || ""}</td>
+          <td title="${e.job}">${e.job}</td>
+          <td title="${e.group}">${e.group}</td>
+          <td class="c-col-center c-row-action-cell">
+            <i class="fa-solid fa-pen c-row-edit-icon" title="編集" onclick="navigateToEmployeeProfile('${e.code}')"></i>
+          </td>
+        </tr>`).join("");
+    }
+
+    // ========== 検索 ==========
+    // 検索条件（状態）：検索ボタン押下時にフォームの値で確定する
+    let employeeSearchCondition = null;
+
+    function readEmployeeSearchForm() {
+      return {
+        name: fieldValue("eml-f-name"),
+        employment: fieldValue("eml-f-employment"),
+        joinFrom: fieldValue("eml-f-join-from"), // "YYYY-MM-DD"。空なら下限なし
+        joinTo: fieldValue("eml-f-join-to"),     // "YYYY-MM-DD"。空なら上限なし
+        title: fieldValue("eml-f-title"),
+        job: fieldValue("eml-f-job"),
+        group: fieldValue("eml-f-group"),
+      };
+    }
+
+    function searchEmployees() {
+      employeeSearchCondition = readEmployeeSearchForm();
+      applyEmployeeFilter();
+    }
+
+    // 確定済みの検索条件 × 在籍状況タブで一覧を絞り込む
+    function applyEmployeeFilter() {
+      const { name, employment, joinFrom, joinTo, title, job, group } = employeeSearchCondition || readEmployeeSearchForm();
+      const toIso = d => d.replace(/\//g, "-"); // "2026/04/01" → "2026-04-01"（文字列のまま大小比較できる）
+
+      const rows = EMPLOYEES.filter(e =>
+        employeeStatusTab.matches(e.status) &&
+        (name === "全て" || e.name === name) &&
+        (employment === "全て" || e.employment === employment) &&
+        (!joinFrom || toIso(e.joinDate) >= joinFrom) &&
+        (!joinTo || toIso(e.joinDate) <= joinTo) &&
+        (title === "全て" || e.title === title) &&
+        (job === "全て" || e.job === job) &&
+        (group === "全て" || e.group === group)
+      );
+      renderEmployeeList(rows);
+    }
+
+    // ========== 編集アイコン：プロフィール画面（050）へ同タブ遷移 ==========
+    // c=3: プロフィールの企業(企業)編集モード（所属企業情報を編集、他は照会）
+    // ※050 は従業員指定パラメータ未対応のため、モックでは code を渡さず固定の従業員を表示
+    function navigateToEmployeeProfile(code) {
+      window.location.href = "050_profile.html?c=3";
+    }
+
+    // ========== 従業員データダウンロード：モーダル ==========
+    function openEmployeeDownloadModal() {
+      document.querySelector('input[name="eml-modal-charset"][value="UTF-8"]').checked = true;
+      document.querySelector('input[name="eml-modal-target"][value="active"]').checked = true;
+      showModal("eml-download-modal");
+    }
+
+    const DOWNLOAD_TARGET_LABEL = {
+      active:   "在職中＋休職中",
+      filtered: "検索絞込中の従業員",
+      all:      "全従業員",
+    };
+
+    function submitEmployeeDownload() {
+      const charset = document.querySelector('input[name="eml-modal-charset"]:checked').value;
+      const target = document.querySelector('input[name="eml-modal-target"]:checked').value;
+      hideModal("eml-download-modal");
+      alert(`${DOWNLOAD_TARGET_LABEL[target]}の従業員データを${charset}形式でダウンロードしました（モック）`);
+    }
+
+    // ========== 初期化 ==========
+    initFilterOptions();
+    searchEmployees();
+  </script>
+
+</body>
+</html>

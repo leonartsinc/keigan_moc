@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>慧眼（egen）｜職務経歴一覧</title>
+  <link rel="icon" href="img/siteicon.png" sizes="192x192" />
+  <link rel="stylesheet" href="css/topstyle.css">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/theme-dark.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/084_work_history_list.css">
+</head>
+<body>
+  <div id="app-header"></div>
+
+  <div id="mainContent" class="app-main">
+
+    <main class="app-main__inner">
+
+      <!-- Layout: WorkHistoryListPageHead（ぱんくず＋タイトル：ヘッダー直下に固定） -->
+      <div class="c-page-head">
+
+      <!-- Component: WorkHistoryListBreadcrumb -->
+      <div class="site-breadcrumb">
+        <span class="is-current">職務経歴一覧</span>
+      </div>
+      <!-- /Component: WorkHistoryListBreadcrumb -->
+
+      <!-- Component: WorkHistoryListTopBar -->
+      <div class="c-topbar">
+        <span class="c-page-title">職務経歴一覧</span>
+      </div>
+      <!-- /Component: WorkHistoryListTopBar -->
+
+      </div>
+      <!-- /Layout: WorkHistoryListPageHead -->
+
+
+      <!-- Component: WorkHistoryListFilterForm（検索条件） -->
+      <section class="c-search-panel">
+        <table class="c-form-table-plain">
+          <tbody>
+            <tr>
+              <td class="c-label-plain">グループ</td>
+              <td class="c-value">
+                <select id="whl-f-group" class="c-sel whl-f-group">
+                  <option>全て</option>
+                </select>
+              </td>
+            </tr>
+            <tr>
+              <td class="c-label-plain">承認者</td>
+              <td class="c-value">
+                <select id="whl-f-approver" class="c-sel whl-f-approver">
+                  <option>全て</option>
+                </select>
+              </td>
+            </tr>
+            <tr>
+              <td class="c-label-plain">氏名</td>
+              <td class="c-value">
+                <select id="whl-f-name" class="c-sel whl-f-name">
+                  <option selected>全て</option>
+                </select>
+              </td>
+            </tr>
+            <tr>
+              <td class="c-label-plain">期間</td>
+              <td class="c-value">
+                <input type="date" id="whl-f-date-from" class="c-inp whl-f-date" value="2025-04-01">
+                <span class="c-sep">〜</span>
+                <input type="date" id="whl-f-date-to" class="c-inp whl-f-date" value="2026-03-31">
+              </td>
+            </tr>
+            <tr>
+              <td class="c-label-plain">プロジェクト名</td>
+              <td class="c-value">
+                <input type="text" id="whl-f-project" class="c-inp whl-f-project" placeholder="プロジェクト名の一部を入力（あいまい検索）"
+                       onkeydown="if (event.key === 'Enter') searchWorkHistory()">
+              </td>
+            </tr>
+            <tr>
+              <td class="c-label-plain">職種</td>
+              <td class="c-value">
+                <select id="whl-f-job" class="c-sel whl-f-job">
+                  <option selected>全て</option>
+                </select>
+              </td>
+            </tr>
+            <tr>
+              <td class="c-label-plain">専門分野</td>
+              <td class="c-value">
+                <select id="whl-f-field" class="c-sel whl-f-field">
+                  <option selected>全て</option>
+                </select>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <!-- Component: WorkHistoryListSearchActions -->
+        <div class="c-search-actions-compact">
+          <button type="button" class="c-btn c-btn-primary" onclick="searchWorkHistory()">
+            <i class="fa-solid fa-magnifying-glass"></i>検索
+          </button>
+        </div>
+        <!-- /Component: WorkHistoryListSearchActions -->
+
+      </section>
+      <!-- /Component: WorkHistoryListFilterForm -->
+
+      <!-- Component: WorkHistoryListStatusTabs -->
+      <div class="c-status-tabs" id="whl-status-tabs">
+        <button type="button" class="c-status-tab" onclick="workHistoryStatusTab.select('全て', this)">全て</button>
+        <button type="button" class="c-status-tab is-active" onclick="workHistoryStatusTab.select('未', this)">未</button>
+        <button type="button" class="c-status-tab" onclick="workHistoryStatusTab.select('差戻し', this)">差戻し</button>
+        <button type="button" class="c-status-tab" onclick="workHistoryStatusTab.select('承認済', this)">承認済</button>
+      </div>
+      <!-- /Component: WorkHistoryListStatusTabs -->
+
+      <!-- Component: WorkHistoryListTable -->
+      <section class="c-panel">
+        <div class="c-result-title">
+          <span>検索結果</span>
+          <span class="c-panel-summary" id="whl-count"></span>
+        </div>
+      <div class="c-list-wrap c-list-wrap-last c-list-wrap-scroll">
+        <table class="c-list-table-lined c-list-table-wide">
+          <colgroup>
+            <col class="whl-col-w-approve">
+            <col class="whl-col-w-name">
+            <col class="whl-col-w-start">
+            <col class="whl-col-w-end">
+            <col class="whl-col-w-period">
+            <col class="whl-col-w-project">
+            <col class="whl-col-w-industry">
+            <col class="whl-col-w-job">
+            <col class="whl-col-w-field">
+            <col class="whl-col-w-itss">
+            <col class="whl-col-w-result">
+            <col class="whl-col-note">
+            <col>
+          </colgroup>
+          <thead>
+            <tr>
+              <th class="c-col-center c-sortable" onclick="sortWorkHistoryListBy('approve', this)">状態<i class="fa-solid fa-sort c-sort-icon"></i></th>
+              <th class="c-sortable" onclick="sortWorkHistoryListBy('name', this)">氏名<i class="fa-solid fa-sort c-sort-icon"></i></th>
+              <th class="c-sortable" onclick="sortWorkHistoryListBy('start', this)">開始<i class="fa-solid fa-sort c-sort-icon"></i></th>
+              <th class="c-sortable" onclick="sortWorkHistoryListBy('end', this)">終了<i class="fa-solid fa-sort c-sort-icon"></i></th>
+              <th class="c-sortable" onclick="sortWorkHistoryListBy('period', this)">期間<i class="fa-solid fa-sort c-sort-icon"></i></th>
+              <th class="c-sortable" onclick="sortWorkHistoryListBy('project', this)">プロジェクト名<i class="fa-solid fa-sort c-sort-icon"></i></th>
+              <th class="c-sortable" onclick="sortWorkHistoryListBy('industry', this)">対象産業<i class="fa-solid fa-sort c-sort-icon"></i></th>
+              <th class="c-sortable" onclick="sortWorkHistoryListBy('job', this)">職種<i class="fa-solid fa-sort c-sort-icon"></i></th>
+              <th class="c-sortable" onclick="sortWorkHistoryListBy('field', this)">専門分野<i class="fa-solid fa-sort c-sort-icon"></i></th>
+              <th class="c-col-center c-sortable" onclick="sortWorkHistoryListBy('itss', this)">ITSS<i class="fa-solid fa-sort c-sort-icon"></i></th>
+              <th class="c-col-center c-sortable" onclick="sortWorkHistoryListBy('result', this)">顛末<i class="fa-solid fa-sort c-sort-icon"></i></th>
+              <th class="whl-col-note c-sortable" onclick="sortWorkHistoryListBy('note', this)">備考<i class="fa-solid fa-sort c-sort-icon"></i></th>
+              <th class="c-col-center"></th>
+            </tr>
+          </thead>
+          <tbody id="whl-body"></tbody>
+        </table>
+      </div>
+      </section>
+      <!-- /Component: WorkHistoryListTable -->
+
+    </main>
+
+    <div id="app-footer"></div>
+  </div>
+
+  <script src="js/menu-data.js"></script>
+  <script src="js/common.js"></script>
+  <script>
+    mountHeader('職務経歴一覧画面');
+    mountFooter();
+
+    // ========== モックデータ：職務経歴一覧 ==========
+    const WORK_HISTORY_APPROVE_TAG = {
+      "未":     "is-review",
+      "差戻し": "is-rejected",
+      "承認済": "is-done",
+    };
+
+    const WORK_HISTORY_LIST = [
+      { approve: "未", name: "獅子　太郎", group: "インダストリーズ本部＞デジタルソリューション事業部＞製造・流通グループ", approver: "木田　清春", start: "2025/12/01", end: "",           period: "5.0", project: "製品開発",                       industry: "卸売業，小売業",     job: "アプリケーションスペシャリスト", field: "業務パッケージ", itss: 4, result: "○",  note: "" },
+      { approve: "未", name: "怜王　花子", group: "インダストリーズ本部＞デジタルソリューション事業部＞製造・流通グループ", approver: "木田　清春", start: "2025/01/01", end: "2025/11/30", period: "6.0", project: "医療機器卸向け販売管理システム", industry: "卸売業，小売業",     job: "アプリケーションスペシャリスト", field: "業務パッケージ", itss: 5, result: "◎",  note: "" },
+      { approve: "未", name: "獅子　次郎", group: "インダストリーズ本部＞デジタルソリューション事業部＞業務システムグループ", approver: "木田　清春", start: "2024/11/01", end: "2025/05/01", period: "2.0", project: "無線局管理台帳システム",         industry: "公務",               job: "アプリケーションスペシャリスト", field: "業務システム",   itss: 5, result: "▲",  note: "" },
+      { approve: "差戻し", name: "怜王　裕美", group: "インダストリーズ本部＞デジタルソリューション事業部＞業務システムグループ", approver: "木田　清春", start: "2025/01/01", end: "2025/11/30", period: "2.0", project: "工事案件管理製品開発",           industry: "建設業",             job: "アプリケーションスペシャリスト", field: "業務システム",   itss: 3, result: "◎",  note: "" },
+      { approve: "差戻し", name: "獅子　三郎", group: "インダストリーズ本部＞デジタルソリューション事業部＞製造・流通グループ", approver: "木田　清春", start: "2024/11/01", end: "2025/05/01", period: "5.0", project: "製品開発",                       industry: "卸売業，小売業",     job: "アプリケーションスペシャリスト", field: "業務パッケージ", itss: 4, result: "○",  note: "" },
+      { approve: "承認済", name: "怜王　明美", group: "インダストリーズ本部＞デジタルソリューション事業部＞製造・流通グループ", approver: "木田　清春", start: "2025/01/01", end: "2025/11/30", period: "3.0", project: "カーショップ向けFC本部システム", industry: "複合サービス事業",   job: "アプリケーションスペシャリスト", field: "業務システム",   itss: 4, result: "◎",  note: "" },
+      { approve: "承認済", name: "獅子　四郎", group: "インダストリーズ本部＞デジタルソリューション事業部＞業務システムグループ", approver: "木田　清春", start: "2024/11/01", end: "2025/05/01", period: "1.0", project: "チケット発券システム",           industry: "生活関連サービス業", job: "アプリケーションスペシャリスト", field: "業務パッケージ", itss: 2, result: "ー",  note: "" },
+      { approve: "承認済", name: "怜王　夏美", group: "インダストリーズ本部＞ITサービス事業部＞サービスデスクグループ",         approver: "木田　清春", start: "2025/01/01", end: "2025/11/30", period: "0.4", project: "SAP：サブシステム保守",          industry: "製造業",             job: "ITサービスマネジメント",         field: "サービスデスク", itss: 2, result: "▲",  note: "" },
+    ];
+
+    // ========== 検索フォーム：選択肢の動的生成 ==========
+    // 選択肢の作成は common.js の renderSelectOptions
+    function initFilterOptions() {
+      renderSelectOptions("whl-f-group", uniqueValues(WORK_HISTORY_LIST, "group"),
+        "インダストリーズ本部＞デジタルソリューション事業部＞製造・流通グループ");
+      renderSelectOptions("whl-f-approver", uniqueValues(WORK_HISTORY_LIST, "approver"), "木田　清春");
+      renderSelectOptions("whl-f-name", uniqueValues(WORK_HISTORY_LIST, "name"));
+      renderSelectOptions("whl-f-job", uniqueValues(WORK_HISTORY_LIST, "job"));
+      renderSelectOptions("whl-f-field", uniqueValues(WORK_HISTORY_LIST, "field"));
+    }
+
+    // ========== 承認状態タブ ==========
+    const workHistoryStatusTab = createStatusTab("未", applyWorkHistoryFilter); // common.js
+
+    // ========== 一覧描画・絞り込み ==========
+    function renderWorkHistoryList(rows) {
+      const tbody = document.getElementById("whl-body");
+      document.getElementById("whl-count").textContent = `${rows.length}件`;
+      if (rows.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="13" class="c-empty-row">該当する職務経歴が見つかりません</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = rows.map(r => `
+        <tr>
+          <td class="c-col-center"><span class="c-tag ${WORK_HISTORY_APPROVE_TAG[r.approve]}">${r.approve}</span></td>
+          <td title="${r.name}">${r.name}</td>
+          <td title="${r.start}">${r.start}</td>
+          <td title="${r.end}">${r.end}</td>
+          <td title="${r.period}">${r.period}</td>
+          <td title="${r.project}">${r.project}</td>
+          <td title="${r.industry}">${r.industry}</td>
+          <td title="${r.job}">${r.job}</td>
+          <td title="${r.field}">${r.field}</td>
+          <td class="c-col-center" title="${r.itss}">${r.itss}</td>
+          <td class="c-col-center" title="${r.result}">${r.result}</td>
+          <td class="whl-col-note" title="${r.note}">${r.note}</td>
+          <td class="c-col-center c-row-action-cell">${renderWorkHistoryActionIcon(r)}</td>
+        </tr>`).join("");
+    }
+
+    // ========== 承認／照会アイコン：職務経歴画面（060）へ同タブ遷移 ==========
+    // 未 → c=3（承認モード）／差戻し・承認済 → c=1（照会モード）
+    function renderWorkHistoryActionIcon(r) {
+      if (r.approve === "未") {
+        return `<i class="fa-solid fa-stamp c-row-edit-icon" title="承認" onclick="navigateToWorkHistory('${r.name}', '${r.start}', 3)"></i>`;
+      }
+      return `<i class="fa-solid fa-eye c-row-edit-icon" title="照会" onclick="navigateToWorkHistory('${r.name}', '${r.start}', 1)"></i>`;
+    }
+
+    function navigateToWorkHistory(name, start, mode) {
+      window.location.href = `060_work_history.html?c=${mode}&name=${encodeURIComponent(name)}&start=${encodeURIComponent(start)}`;
+    }
+
+    // ========== 検索 ==========
+    // 検索条件（状態）：検索ボタン押下時にフォームの値で確定する
+    let workHistorySearchCondition = null;
+
+    function readWorkHistorySearchForm() {
+      return {
+        group: fieldValue("whl-f-group"),
+        approver: fieldValue("whl-f-approver"),
+        name: fieldValue("whl-f-name"),
+        project: fieldValue("whl-f-project"),
+        dateFrom: fieldValue("whl-f-date-from"),
+        dateTo: fieldValue("whl-f-date-to"),
+        job: fieldValue("whl-f-job"),
+        field: fieldValue("whl-f-field"),
+      };
+    }
+
+    function searchWorkHistory() {
+      workHistorySearchCondition = readWorkHistorySearchForm();
+      applyWorkHistoryFilter();
+    }
+
+    // あいまい検索用に文字をそろえる：全角／半角（英数字・カナ・記号）、大文字／小文字、空白の有無を区別しない
+    function normalizeForFuzzySearch(text) {
+      return String(text ?? "").normalize("NFKC").toLowerCase().replace(/\s+/g, "");
+    }
+
+    // 確定済みの検索条件 × ステータスタブ（× ソート）で一覧を絞り込む
+    function applyWorkHistoryFilter() {
+      // 「グループ」「承認者」「期間」は現在ログイン中の承認者の担当範囲を示す文脈情報として表示するのみで、
+      // 一覧の絞り込みには氏名・プロジェクト名（部分一致）・職種・専門分野・承認状況を用いる（070_mbo_list.htmlと同じ方針）
+      const { name, project, job, field } = workHistorySearchCondition || readWorkHistorySearchForm();
+      const projectKey = normalizeForFuzzySearch(project);
+
+      const rows = WORK_HISTORY_LIST.filter(r =>
+        workHistoryStatusTab.matches(r.approve) &&
+        (name === "全て" || r.name === name) &&
+        (projectKey === "" || normalizeForFuzzySearch(r.project).includes(projectKey)) &&
+        (job === "全て" || r.job === job) &&
+        (field === "全て" || r.field === field)
+      );
+      renderWorkHistoryList(rows);
+    }
+
+    // ========== ソート ==========
+    // 全項目で並べ替えできる。期間・ITSS は数値、承認は 未→差戻し→承認済 の順で比べ、空欄は昇順・降順とも末尾に置く
+    const sortWorkHistoryListBy = createListSorter(() => WORK_HISTORY_LIST, applyWorkHistoryFilter, {
+      order: { approve: ["未", "差戻し", "承認済"] },
+      numericKeys: ["period", "itss"],
+    });
+
+    // ========== 初期化 ==========
+    initFilterOptions();
+    searchWorkHistory();
+  </script>
+
+</body>
+</html>

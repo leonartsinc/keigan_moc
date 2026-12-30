@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>慧眼（egen）｜アセスメント一覧</title>
+  <link rel="icon" href="img/siteicon.png" sizes="192x192" />
+  <link rel="stylesheet" href="css/topstyle.css">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/theme-dark.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/100_assessment_list.css">
+</head>
+<body>
+  <div id="app-header"></div>
+
+  <div id="mainContent" class="app-main">
+
+    <main class="app-main__inner">
+
+      <!-- Layout: AssessmentListPageHead（ぱんくず＋タイトル：ヘッダー直下に固定） -->
+      <div class="c-page-head">
+
+      <!-- Component: AssessmentListBreadcrumb -->
+      <div class="site-breadcrumb">
+        <span class="is-current">アセスメント一覧</span>
+      </div>
+      <!-- /Component: AssessmentListBreadcrumb -->
+
+      <!-- Component: AssessmentListTopBar -->
+      <div class="c-topbar">
+        <span class="c-page-title">アセスメント一覧</span>
+      </div>
+      <!-- /Component: AssessmentListTopBar -->
+
+      </div>
+      <!-- /Layout: AssessmentListPageHead -->
+
+
+      <!-- Component: AssessmentListFilterForm（検索条件） -->
+      <section class="c-search-panel">
+        <table class="c-form-table-plain">
+          <tbody>
+            <tr>
+              <td class="c-label-plain">グループ</td>
+              <td class="c-value">
+                <select id="asl-f-group" class="c-sel asl-f-group">
+                  <option>全て</option>
+                </select>
+              </td>
+            </tr>
+            <tr>
+              <td class="c-label-plain">承認者</td>
+              <td class="c-value">
+                <select id="asl-f-approver" class="c-sel asl-f-approver">
+                  <option>全て</option>
+                </select>
+              </td>
+            </tr>
+            <tr>
+              <td class="c-label-plain">氏名</td>
+              <td class="c-value">
+                <select id="asl-f-name" class="c-sel asl-f-name">
+                  <option selected>全て</option>
+                </select>
+              </td>
+            </tr>
+            <tr>
+              <td class="c-label-plain">年度</td>
+              <td class="c-value">
+                <select id="asl-f-year" class="c-sel asl-f-year">
+                  <option>全て</option>
+                </select>
+              </td>
+            </tr>
+            <tr>
+              <td class="c-label-plain">役職</td>
+              <td class="c-value">
+                <select id="asl-f-title" class="c-sel asl-f-title">
+                  <option selected>全て</option>
+                </select>
+              </td>
+            </tr>
+            <tr>
+              <td class="c-label-plain">職種</td>
+              <td class="c-value">
+                <select id="asl-f-job" class="c-sel asl-f-job">
+                  <option selected>全て</option>
+                </select>
+              </td>
+            </tr>
+            <tr>
+              <td class="c-label-plain">専門分野</td>
+              <td class="c-value">
+                <select id="asl-f-field" class="c-sel asl-f-field">
+                  <option selected>全て</option>
+                </select>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <!-- Component: AssessmentListSearchActions -->
+        <div class="c-search-actions-compact">
+          <button type="button" class="c-btn c-btn-primary" onclick="searchAssessment()">
+            <i class="fa-solid fa-magnifying-glass"></i>検索
+          </button>
+        </div>
+        <!-- /Component: AssessmentListSearchActions -->
+      </section>
+      <!-- /Component: AssessmentListFilterForm -->
+
+      <!-- Component: AssessmentListStatusTabs -->
+      <div class="c-status-tabs" id="asl-status-tabs">
+        <button type="button" class="c-status-tab is-active" onclick="assessmentStatusTab.select('全て', this)">全て</button>
+        <button type="button" class="c-status-tab" onclick="assessmentStatusTab.select('未', this)">未</button>
+        <button type="button" class="c-status-tab" onclick="assessmentStatusTab.select('差戻し', this)">差戻し</button>
+        <button type="button" class="c-status-tab" onclick="assessmentStatusTab.select('承認済', this)">承認済</button>
+      </div>
+      <!-- /Component: AssessmentListStatusTabs -->
+
+      <!-- Component: AssessmentListTable -->
+      <section class="c-panel">
+        <div class="c-result-title">
+          <span>検索結果</span>
+          <span class="c-panel-summary" id="asl-count"></span>
+        </div>
+      <div class="c-list-wrap c-list-wrap-last c-list-wrap-scroll">
+        <table class="c-list-table-lined c-list-table-wide">
+          <colgroup>
+            <col class="asl-col-w-check">
+            <col class="asl-col-w-name">
+            <col class="asl-col-w-year">
+            <col class="asl-col-w-self">
+            <col class="asl-col-w-three-sixty">
+            <col class="asl-col-w-boss">
+            <col class="asl-col-w-boss">
+            <col class="asl-col-w-boss">
+            <col class="asl-col-w-boss">
+            <col class="asl-col-w-boss">
+          </colgroup>
+          <thead>
+            <tr>
+              <th class="c-col-check">
+                <input type="checkbox" id="asl-check-all" onchange="rowSelection.toggleAll(this)">
+              </th>
+              <th class="c-sortable" onclick="sortAssessmentListBy('name', this)">氏名<i class="fa-solid fa-sort c-sort-icon"></i></th>
+              <th class="c-sortable" onclick="sortAssessmentListBy('year', this)">年度<i class="fa-solid fa-sort c-sort-icon"></i></th>
+              <th class="c-sortable" onclick="sortAssessmentListBy('self', this)">自己評価<i class="fa-solid fa-sort c-sort-icon"></i></th>
+              <th class="c-sortable" onclick="sortAssessmentListBy('threeSixtyCount', this)">360°<i class="fa-solid fa-sort c-sort-icon"></i></th>
+              <th class="c-sortable" onclick="sortAssessmentListBy('boss1', this)">上長評価<i class="fa-solid fa-sort c-sort-icon"></i></th>
+              <th class="c-sortable" onclick="sortAssessmentListBy('boss2', this)">上長評価<i class="fa-solid fa-sort c-sort-icon"></i></th>
+              <th class="c-sortable" onclick="sortAssessmentListBy('boss3', this)">上長評価<i class="fa-solid fa-sort c-sort-icon"></i></th>
+              <th class="c-sortable" onclick="sortAssessmentListBy('boss4', this)">上長評価<i class="fa-solid fa-sort c-sort-icon"></i></th>
+              <th class="c-sortable" onclick="sortAssessmentListBy('boss5', this)">上長評価<i class="fa-solid fa-sort c-sort-icon"></i></th>
+            </tr>
+          </thead>
+          <tbody id="asl-body"></tbody>
+        </table>
+      </div>
+      </section>
+      <!-- /Component: AssessmentListTable -->
+
+      <!-- Component: AssessmentListActionBar -->
+      <div class="c-list-actions">
+        <button type="button" id="asl-start-btn" class="c-btn c-btn-primary" disabled onclick="startAssessmentEvaluation()">評価開始する</button>
+      </div>
+      <!-- /Component: AssessmentListActionBar -->
+
+
+    </main>
+
+    <div id="app-footer"></div>
+  </div>
+
+  <script src="js/menu-data.js"></script>
+  <script src="js/common.js"></script>
+  <script>
+    mountHeader('アセスメント一覧画面');
+    mountFooter();
+
+    // ========== モックデータ：アセスメント一覧 ==========
+    // self/boss1〜5：実施済みの場合は { name, time }、未実施は null
+    // threeSixtyCount：360°評価の実施人数（0 は未実施）
+    const ASSESSMENT_LIST = [
+      { code: "260401", name: "獅子　太郎", group: "インダストリーズ本部＞デジタルソリューション事業部＞製造・流通グループ", approver: "橋本　次郎", year: "2026(25/4-26/3)", title: "常務取締役",             job: "アプリケーションスペシャリスト", field: "業務パッケージ", approve: "未",
+        self: { name: "獅子　太郎", time: "2026/3/21 9:05:22" }, threeSixtyCount: 3,
+        boss1: { name: "山本　三郎", time: "2026/3/21 9:05:22" }, boss2: null, boss3: null, boss4: null, boss5: null },
+      { code: "260402", name: "怜王　花子", group: "インダストリーズ本部＞デジタルソリューション事業部＞製造・流通グループ", approver: "橋本　次郎", year: "2026(25/4-26/3)", title: "一般",                   job: "アプリケーションスペシャリスト", field: "業務パッケージ", approve: "未",
+        self: null, threeSixtyCount: 2, boss1: null, boss2: null, boss3: null, boss4: null, boss5: null },
+      { code: "210403", name: "獅子　次郎", group: "インダストリーズ本部＞デジタルソリューション事業部＞業務システムグループ", approver: "橋本　次郎", year: "2026(25/4-26/3)", title: "取締役",                   job: "アプリケーションスペシャリスト", field: "業務システム",   approve: "未",
+        self: { name: "獅子　次郎", time: "2026/3/20 16:12:48" }, threeSixtyCount: 3, boss1: null, boss2: null, boss3: null, boss4: null, boss5: null },
+      { code: "190404", name: "怜王　裕美", group: "インダストリーズ本部＞デジタルソリューション事業部＞業務システムグループ", approver: "橋本　次郎", year: "2026(25/4-26/3)", title: "",                       job: "アプリケーションスペシャリスト", field: "業務システム",   approve: "未",
+        self: null, threeSixtyCount: 0, boss1: null, boss2: null, boss3: null, boss4: null, boss5: null },
+      { code: "220405", name: "獅子　三郎", group: "インダストリーズ本部＞デジタルソリューション事業部＞製造・流通グループ", approver: "橋本　次郎", year: "2026(25/4-26/3)", title: "",                       job: "アプリケーションスペシャリスト", field: "業務パッケージ", approve: "未",
+        self: null, threeSixtyCount: 0, boss1: null, boss2: null, boss3: null, boss4: null, boss5: null },
+      { code: "230406", name: "怜王　明美", group: "インダストリーズ本部＞デジタルソリューション事業部＞業務システムグループ", approver: "橋本　次郎", year: "2026(25/4-26/3)", title: "",                       job: "アプリケーションスペシャリスト", field: "業務システム",   approve: "未",
+        self: null, threeSixtyCount: 0, boss1: null, boss2: null, boss3: null, boss4: null, boss5: null },
+      { code: "240407", name: "獅子　四郎", group: "インダストリーズ本部＞デジタルソリューション事業部＞製造・流通グループ", approver: "橋本　次郎", year: "2026(25/4-26/3)", title: "",                       job: "アプリケーションスペシャリスト", field: "業務パッケージ", approve: "未",
+        self: null, threeSixtyCount: 0, boss1: null, boss2: null, boss3: null, boss4: null, boss5: null },
+      { code: "250408", name: "怜王　夏美", group: "インダストリーズ本部＞ITサービス事業部＞サービスデスクグループ",         approver: "橋本　次郎", year: "2026(25/4-26/3)", title: "",                       job: "ITサービスマネジメント",         field: "サービスデスク", approve: "未",
+        self: null, threeSixtyCount: 0, boss1: null, boss2: null, boss3: null, boss4: null, boss5: null },
+    ];
+
+    // 選択した行（common.js の createRowSelection）
+    const rowSelection = createRowSelection({
+      masterId: "asl-check-all",
+      rowSelector: ".asl-row-check",
+      keyOf: cb => cb.dataset.code,
+      onChange: syncAssessmentStartButton,
+    });
+
+    // ========== 検索フォーム：選択肢の動的生成 ==========
+    // 選択肢の作成は common.js の renderSelectOptions
+    function initFilterOptions() {
+      renderSelectOptions("asl-f-group", uniqueValues(ASSESSMENT_LIST, "group"),
+        "インダストリーズ本部＞デジタルソリューション事業部＞製造・流通グループ");
+      renderSelectOptions("asl-f-approver", uniqueValues(ASSESSMENT_LIST, "approver"), "橋本　次郎");
+      renderSelectOptions("asl-f-name", uniqueValues(ASSESSMENT_LIST, "name"));
+      renderSelectOptions("asl-f-year", uniqueValues(ASSESSMENT_LIST, "year"), "2026(25/4-26/3)");
+      renderSelectOptions("asl-f-title", uniqueValues(ASSESSMENT_LIST, "title"));
+      renderSelectOptions("asl-f-job", uniqueValues(ASSESSMENT_LIST, "job"));
+      renderSelectOptions("asl-f-field", uniqueValues(ASSESSMENT_LIST, "field"));
+    }
+
+    // ========== 承認状態タブ ==========
+    const assessmentStatusTab = createStatusTab("全て", applyAssessmentFilter); // common.js
+
+    // ========== 一覧描画・絞り込み ==========
+    function renderSlot(slot) {
+      if (!slot) return `<span class="asl-slot-empty">-</span>`;
+      return `<span class="asl-slot-name">${slot.name}</span><br><span class="asl-slot-time">${slot.time}</span>`;
+    }
+
+    // 360°列：実施人数のみ表示（0 は未実施として「-」）
+    function renderThreeSixtyCount(count) {
+      return count > 0 ? `<span class="asl-slot-name">${count}名</span>` : `<span class="asl-slot-empty">-</span>`;
+    }
+
+    // ========== 並べ替え（見出しクリック。common.js の createListSorter） ==========
+    // 自己評価・上長評価は評価した日時で並べる（未実施は末尾）
+    const slotTime = key => row => (row[key] ? toSortableDateTime(row[key].time) : null);
+    const sortAssessmentListBy = createListSorter(() => ASSESSMENT_LIST, () => applyAssessmentFilter(), {
+      numericKeys: ["threeSixtyCount", "self", "boss1", "boss2", "boss3", "boss4", "boss5"],
+      getters: Object.fromEntries(["self", "boss1", "boss2", "boss3", "boss4", "boss5"].map(k => [k, slotTime(k)])),
+    });
+
+    function renderAssessmentList(rows) {
+      const tbody = document.getElementById("asl-body");
+      document.getElementById("asl-count").textContent = `${rows.length}件`;
+      if (rows.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="10" class="c-empty-row">該当するアセスメントが見つかりません</td></tr>`;
+        rowSelection.refresh();
+        return;
+      }
+      tbody.innerHTML = rows.map(r => {
+        const isChecked = rowSelection.keys.has(r.code);
+        return `
+          <tr class="${isChecked ? "is-checked" : ""}">
+            <td class="c-col-check">
+              <input type="checkbox" class="asl-row-check" data-code="${r.code}"
+                     ${isChecked ? "checked" : ""} onchange="rowSelection.onRowChange(this)">
+            </td>
+            <td title="${r.name}">${r.name}</td>
+            <td title="${r.year}">${r.year}</td>
+            <td class="asl-col-slot">${renderSlot(r.self)}</td>
+            <td class="asl-col-slot">${renderThreeSixtyCount(r.threeSixtyCount)}</td>
+            <td class="asl-col-slot">${renderSlot(r.boss1)}</td>
+            <td class="asl-col-slot">${renderSlot(r.boss2)}</td>
+            <td class="asl-col-slot">${renderSlot(r.boss3)}</td>
+            <td class="asl-col-slot">${renderSlot(r.boss4)}</td>
+            <td class="asl-col-slot">${renderSlot(r.boss5)}</td>
+          </tr>`;
+      }).join("");
+      rowSelection.refresh();
+    }
+
+    // ========== 検索 ==========
+    // 検索条件（状態）：検索ボタン押下時にフォームの値で確定する
+    let assessmentSearchCondition = null;
+
+    function readAssessmentSearchForm() {
+      return {
+        group: fieldValue("asl-f-group"),
+        approver: fieldValue("asl-f-approver"),
+        name: fieldValue("asl-f-name"),
+        year: fieldValue("asl-f-year"),
+        title: fieldValue("asl-f-title"),
+        job: fieldValue("asl-f-job"),
+        field: fieldValue("asl-f-field"),
+      };
+    }
+
+    function searchAssessment() {
+      assessmentSearchCondition = readAssessmentSearchForm();
+      applyAssessmentFilter();
+    }
+
+    // 確定済みの検索条件 × ステータスタブ（× ソート）で一覧を絞り込む
+    function applyAssessmentFilter() {
+      const { name, title, job, field } = assessmentSearchCondition || readAssessmentSearchForm();
+
+      const rows = ASSESSMENT_LIST.filter(r =>
+        assessmentStatusTab.matches(r.approve) &&
+        (name === "全て" || r.name === name) &&
+        (title === "全て" || r.title === title) &&
+        (job === "全て" || r.job === job) &&
+        (field === "全て" || r.field === field)
+      );
+      renderAssessmentList(rows);
+    }
+
+    // ========== 評価開始ボタン ==========
+    function syncAssessmentStartButton() {
+      document.getElementById("asl-start-btn").disabled = rowSelection.keys.size === 0;
+    }
+
+    function startAssessmentEvaluation() {
+      const checkedRows = ASSESSMENT_LIST.filter(r => rowSelection.keys.has(r.code));
+      if (checkedRows.length === 0) return;
+
+      if (checkedRows.length > 1) {
+        const codes = checkedRows.map(r => r.code).join(",");
+        window.open(`108_assessment_manager_multi.html?codes=${encodeURIComponent(codes)}`, "_blank", "noopener");
+        return;
+      }
+
+      // 1件選択：上長評価あり → 106／上長評価なし・360°あり → 115（自己評価なし c=1／あり c=2）／それ以外 → 104
+      const row = checkedRows[0];
+      const hasBossAssessment = [row.boss1, row.boss2, row.boss3, row.boss4, row.boss5].some(slot => slot);
+      const code = encodeURIComponent(row.code);
+      if (hasBossAssessment) {
+        window.open(`106_assessment_manager2.html?code=${code}`, "_blank", "noopener");
+        return;
+      }
+      if (row.threeSixtyCount > 0) {
+        const c = row.self ? 2 : 1;
+        window.open(`115_360_list_approval.html?c=${c}&code=${code}`, "_blank", "noopener");
+        return;
+      }
+      window.open(`104_assessment_manager1.html?code=${code}`, "_blank", "noopener");
+    }
+
+    // ========== 初期化 ==========
+    initFilterOptions();
+    searchAssessment();
+  </script>
+
+</body>
+</html>

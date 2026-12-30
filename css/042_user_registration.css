@@ -1,0 +1,18 @@
+/* 042 ユーザ登録だけのスタイル。共通部品（c-panel・c-form-table・c-side-layout 等）は components.css */
+
+/* 入力欄の幅 */
+.usr-f-name,
+.usr-f-kana,
+.usr-f-login-password {
+  width: 14rem;
+}
+.usr-f-date {
+  width: 10rem;
+}
+.usr-f-mobile {
+  width: 4rem;
+  text-align: center;
+}
+.usr-f-login-email {
+  width: 18rem;
+}

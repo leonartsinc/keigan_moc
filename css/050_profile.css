@@ -1,0 +1,394 @@
+/* 050 プロフィールだけのスタイル。共通部品（c-panel・c-form-table・c-list-table 等）は components.css */
+
+/* Component: ProfileBasicColumns（基本情報：本人情報／緊急連絡先の 2 列） */
+.prf-basic-cols {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 0;
+}
+.prf-basic-cols > table {
+  flex: 1 1 0%;
+  min-width: 0;
+}
+/* 基本情報の枠が狭いとき（ブラウザ拡大時・サブサイドバー表示時など）は
+   本人情報／緊急連絡先を縦に並べ、電話番号などの入力欄が改行されないようにする。
+   画面幅ではなく枠の幅で判定するため、コンテナクエリを使う */
+#prf-sec-basic {
+  container: prf-basic / inline-size;
+}
+@container prf-basic (max-width: 760px) {
+  .prf-basic-cols {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .prf-basic-cols > table {
+    flex: none;
+    width: 100%;
+  }
+}
+table.prf-table-login {
+  margin: 0;
+  width: 100%;
+}
+/* Component: ProfileBirthField（生年月日：年齢・和暦を折り返し表示） */
+.prf-birth-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.prf-birth-sub {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+}
+.prf-birth-sub .c-computed {
+  margin-left: 0;
+}
+
+/* 経歴モーダル：サービス利用はラベル表示（背景はセルのまま、文字色だけ明細と合わせる） */
+.prf-usage-label {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 26px; /* 他の行の入力欄と同じ高さ */
+  color: #404040;
+}
+.prf-usage-label.is-active    { color: #F97316; }
+.prf-usage-label.is-withdrawn { color: #737373; }
+.prf-usage-label.is-pending   { color: #ef4444; }
+
+/* Component: ProfileCompanyEdit（c=3：所属企業情報を入力欄で編集。.is-editing で表示用テキストと入力欄を切り替え） */
+.prf-company-edit {
+  display: none;
+}
+.c-panel.is-editing .prf-company-view {
+  display: none;
+}
+.c-panel.is-editing .prf-company-edit {
+  display: inline-block;
+}
+.c-panel.is-editing textarea.prf-company-edit {
+  display: block;
+}
+.c-panel:not(.is-editing) .prf-company-edit-only {
+  display: none !important;
+}
+.prf-company-mobile-label-inp {
+  margin-left: 8px;
+}
+
+/* Component: ProfileReadonlyMode（c=3：所属企業情報以外は照会のみ。追加ボタンを非表示、明細は照会アイコンのみ） */
+.prf-content.is-readonly .prf-edit-only {
+  display: none !important;
+}
+
+/* Component: ProfileCompanySelectBar（区切り線の下：会社選択。所属企業情報〜アセスメントに適用） */
+.prf-company-select-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.prf-company-select-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #404040;
+}
+
+.prf-mbo-count {
+  color: #FBBF24;
+  font-weight: 500;
+  text-align: center;
+}
+
+/* 入力欄の幅 */
+.prf-f-tel,
+.prf-f-fax,
+.prf-f-mobile {
+  width: 3.5rem;
+  text-align: center;
+}
+.prf-f-zip1,
+.prf-f-dependents {
+  width: 4rem;
+  text-align: center;
+}
+.prf-f-blood-type,
+.prf-f-spouse {
+  width: 5rem;
+}
+.prf-f-zip2,
+.prf-f-training-hours {
+  width: 5rem;
+  text-align: center;
+}
+.prf-f-gender {
+  width: 6rem;
+}
+.prf-f-education,
+.prf-f-mbti,
+.prf-f-householder {
+  width: 7rem;
+}
+.prf-f-prefecture,
+.prf-f-company-mobile-label {
+  width: 8rem;
+}
+.prf-f-birth-date,
+.prf-f-company-join-date,
+.prf-f-company-leave-date {
+  width: 9rem;
+}
+.prf-f-name,
+.prf-f-kana,
+.prf-f-emg-relation,
+.prf-f-company-code,
+.prf-f-company-mobile,
+.prf-f-career-date,
+.prf-f-career-status,
+.prf-f-career-category,
+.prf-f-license-date,
+.prf-f-license-category,
+.prf-f-personnel-date,
+.prf-f-personnel-employment,
+.prf-f-leave-start,
+.prf-f-leave-end,
+.prf-f-training-from,
+.prf-f-training-to {
+  width: 10rem;
+}
+.prf-f-withdraw {
+  width: 12rem;
+}
+.prf-f-city,
+.prf-f-block,
+.prf-f-building,
+.prf-f-login-password,
+.prf-f-company-select,
+.prf-f-training-provider {
+  width: 14rem;
+}
+.prf-f-station {
+  width: 16rem;
+}
+.prf-f-login-email,
+.prf-f-company-email {
+  width: 18rem;
+}
+.prf-f-basic-note,
+.prf-f-company-note,
+.prf-f-career-entry,
+.prf-f-career-industry,
+.prf-f-career-note,
+.prf-f-license-name,
+.prf-f-license-note,
+.prf-f-personnel-title,
+.prf-f-personnel-job,
+.prf-f-personnel-group,
+.prf-f-leave-reason,
+.prf-f-training-name,
+.prf-f-training-note {
+  width: 100%;
+}
+
+/* 明細の列幅（.prf-col-w-<一覧>-<列>） */
+.prf-col-w-career-approve {
+  width: 6.4%;
+}
+.prf-col-w-career-date {
+  width: 11.7%;
+}
+.prf-col-w-career-entry {
+  width: 24.5%;
+}
+.prf-col-w-career-status {
+  width: 7.4%;
+}
+.prf-col-w-career-industry {
+  width: 16%;
+}
+.prf-col-w-career-category {
+  width: 9.6%;
+}
+.prf-col-w-career-note {
+  width: 15.8%;
+}
+.prf-col-w-career-usage {
+  width: 8.6%;
+}
+.prf-col-w-license-attach {
+  width: 5.4%;
+}
+.prf-col-w-license-date {
+  width: 14.0%;
+}
+.prf-col-w-license-name {
+  width: 40.0%;
+}
+.prf-col-w-license-category {
+  width: 13.3%;
+}
+.prf-col-w-license-note {
+  width: 28.3%;
+}
+.prf-col-w-training-attach {
+  width: 5.4%;
+}
+.prf-col-w-training-from,
+.prf-col-w-training-to {
+  width: 10.8%;
+}
+.prf-col-w-training-name {
+  width: 30.1%;
+}
+.prf-col-w-training-hours {
+  width: 7.5%;
+}
+.prf-col-w-training-provider {
+  width: 16.1%;
+}
+.prf-col-w-training-note {
+  width: 19.3%;
+}
+.prf-col-w-personnel-date,
+.prf-col-w-personnel-employment {
+  width: 13%;
+}
+.prf-col-w-personnel-title {
+  width: 20%;
+}
+.prf-col-w-personnel-job {
+  width: 17%;
+}
+.prf-col-w-personnel-group {
+  width: 37%;
+}
+.prf-col-w-leave-start,
+.prf-col-w-leave-end {
+  width: 22%;
+}
+.prf-col-w-leave-reason {
+  width: 56%;
+}
+.prf-col-w-work-approve,
+.prf-col-w-work-period,
+.prf-col-w-work-itss,
+.prf-col-w-work-rating {
+  width: 5%;
+}
+.prf-col-w-work-company {
+  width: 14%;
+}
+.prf-col-w-work-start,
+.prf-col-w-work-end {
+  width: 8%;
+}
+.prf-col-w-work-industry {
+  width: 11%;
+}
+.prf-col-w-work-job {
+  width: 13%;
+}
+.prf-col-w-work-field,
+.prf-col-w-work-note {
+  width: 10%;
+}
+.prf-col-w-mbo-approve {
+  width: 5%;
+}
+.prf-col-w-mbo-company {
+  width: 13%;
+}
+.prf-col-w-mbo-year,
+.prf-col-w-mbo-follow {
+  width: 8%;
+}
+.prf-col-w-mbo-month {
+  width: 4%;
+}
+.prf-col-w-mbo-note {
+  width: 14%;
+}
+.prf-col-w-assessment-approve {
+  width: 6%;
+}
+.prf-col-w-assessment-company {
+  width: 16%;
+}
+.prf-col-w-assessment-year {
+  width: 10%;
+}
+.prf-col-w-assessment-total {
+  width: 9%;
+}
+.prf-col-w-assessment-general,
+.prf-col-w-assessment-judge,
+.prf-col-w-assessment-assist,
+.prf-col-w-assessment-manage,
+.prf-col-w-assessment-exec {
+  width: 7%;
+}
+.prf-col-w-assessment-note {
+  width: 17%;
+}
+
+/* =========================================================
+   Section: 所属企業情報（#prf-sec-company）専用のスタイル
+   - ここに書いた指定は所属企業情報の中だけに効く（他セクションには影響しない）
+   - 先頭に #prf-sec-company を付けるため、共通クラスの指定より優先される
+   - モード（URL パラメータ c）は data-mode 属性で判定する
+       c=1：本人(企業)　所属企業情報は照会表示
+       c=2：本人(個人)　所属企業情報は照会表示（所属企業の初期選択が「全て」）
+       c=3：企業(企業)　所属企業情報を入力欄で編集（.is-editing が付く）
+     ※ c 未指定・不正値は c=1 扱い
+   ========================================================= */
+
+/* --- 全モード共通 --- */
+#prf-sec-company .c-panel-title {            /* 見出し「所属企業情報」 */
+}
+#prf-sec-company .c-form-table-static .c-label { /* 社員コード・入社日などの項目名 */
+}
+#prf-sec-company .c-form-table-static .c-value { /* 同・値の欄 */
+}
+#prf-sec-company .c-subtitle {               /* 人事履歴・休職履歴の見出し */
+}
+#prf-sec-company .c-list-table th {          /* 人事履歴・休職履歴の列見出し */
+}
+#prf-sec-company .c-list-table td {          /* 人事履歴・休職履歴の明細 */
+}
+
+/* --- c=1：本人(企業) --- */
+#prf-sec-company[data-mode="1"] .c-panel-title {
+}
+#prf-sec-company[data-mode="1"] .c-form-table-static .c-label {
+}
+#prf-sec-company[data-mode="1"] .c-form-table-static .c-value {
+}
+#prf-sec-company[data-mode="1"] .c-list-table td {
+}
+
+/* --- c=2：本人(個人) --- */
+#prf-sec-company[data-mode="2"] .c-panel-title {
+}
+#prf-sec-company[data-mode="2"] .c-form-table-static .c-label {
+}
+#prf-sec-company[data-mode="2"] .c-form-table-static .c-value {
+}
+#prf-sec-company[data-mode="2"] .c-list-table td {
+}
+
+/* --- c=3：企業(企業)　編集中 --- */
+#prf-sec-company[data-mode="3"] .c-panel-title {
+}
+#prf-sec-company[data-mode="3"] .c-form-table-static .c-label {
+}
+#prf-sec-company[data-mode="3"] .c-form-table-static .c-value {
+}
+#prf-sec-company[data-mode="3"] .c-inp {     /* 入力欄 */
+}
+#prf-sec-company[data-mode="3"] .c-list-table td {
+}

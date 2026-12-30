@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>慧眼（egen）｜アセスメント年度確定</title>
+  <link rel="icon" href="img/siteicon.png" sizes="192x192" />
+  <link rel="stylesheet" href="css/topstyle.css">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/theme-dark.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/120_assessment_finalize.css">
+</head>
+<body>
+  <div id="app-header"></div>
+
+  <div id="mainContent" class="app-main">
+
+    <main class="app-main__inner">
+
+      <!-- Layout: FinalizePageHead（ぱんくず＋タイトル：ヘッダー直下に固定） -->
+      <div class="c-page-head">
+
+      <!-- Component: FinalizeBreadcrumb -->
+      <div class="site-breadcrumb">
+        <span class="is-current">アセスメント年度確定</span>
+      </div>
+      <!-- /Component: FinalizeBreadcrumb -->
+
+      <!-- Component: FinalizeTopBar -->
+      <div class="c-topbar">
+        <span class="c-page-title">アセスメント年度確定</span>
+        <span class="afl-topbar-sub">2026(25/4-26/3)｜対象期間: 2025-04-01 〜 2026-03-31</span>
+      </div>
+      <!-- /Component: FinalizeTopBar -->
+
+      </div>
+      <!-- /Layout: FinalizePageHead -->
+
+      <!-- Component: FinalizeInfoBanner -->
+      <div class="afl-info-banner">
+        年度確定するユーザを選択し、「年度確定する」ボタンを押して下さい。<br>
+        <strong>確定後、翌年度のデータが自動で作成されます。確定した年度を修正したい場合、確定取消を実施して下さい。</strong>
+      </div>
+      <!-- /Component: FinalizeInfoBanner -->
+
+      <!-- Component: FinalizeFilterForm（検索条件：年度・グループ・氏名・状態。見た目は 100 アセスメント一覧と同じ） -->
+      <section class="c-search-panel">
+        <table class="c-form-table-plain">
+          <tbody>
+            <tr>
+              <td class="c-label-plain">年度</td>
+              <td class="c-value">
+                <select id="afl-f-year" class="c-sel afl-f-year">
+                  <option>全て</option>
+                </select>
+              </td>
+            </tr>
+            <tr>
+              <td class="c-label-plain">グループ</td>
+              <td class="c-value">
+                <select id="afl-f-group" class="c-sel afl-f-group">
+                  <option>全て</option>
+                </select>
+              </td>
+            </tr>
+            <tr>
+              <td class="c-label-plain">氏名</td>
+              <td class="c-value">
+                <select id="afl-f-name" class="c-sel afl-f-name">
+                  <option>全て</option>
+                </select>
+              </td>
+            </tr>
+            <tr>
+              <td class="c-label-plain">状態</td>
+              <td class="c-value">
+                <select id="afl-f-status" class="c-sel afl-f-status">
+                  <option>全て</option>
+                </select>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <!-- Component: FinalizeSearchActions -->
+        <div class="c-search-actions-compact">
+          <button type="button" class="c-btn c-btn-primary" onclick="searchFinalizeTargets()">
+            <i class="fa-solid fa-magnifying-glass"></i>検索
+          </button>
+        </div>
+        <!-- /Component: FinalizeSearchActions -->
+
+      </section>
+      <!-- /Component: FinalizeFilterForm -->
+
+
+      <!-- Component: FinalizeListTable -->
+      <section class="c-panel">
+        <div class="c-result-title">
+          <span>ユーザ一覧</span>
+          <span class="c-panel-summary" id="filterCount"></span>
+        </div>
+      <div class="c-list-wrap c-list-wrap-last">
+        <table class="c-list-table-lined">
+          <colgroup>
+            <col class="afl-col-w-check">
+            <col class="afl-col-w-year">
+            <col class="afl-col-w-name">
+            <col class="afl-col-w-group">
+            <col class="afl-col-w-title">
+            <col class="afl-col-w-career">
+            <col class="afl-col-w-mbo">
+            <col class="afl-col-w-assessment">
+            <col class="afl-col-w-fixed-at">
+            <col class="afl-col-w-fixed-by">
+          </colgroup>
+          <thead>
+            <tr>
+              <th class="c-col-check">
+                  <input type="checkbox" id="checkAll" title="全て選択" onchange="rowSelection.toggleAll(this)">
+                </th>
+              <th class="c-sortable" onclick="sortFinalizeBy('year', this)">年度<i class="fa-solid fa-sort c-sort-icon"></i></th>
+              <th class="c-sortable" onclick="sortFinalizeBy('name', this)">氏名<i class="fa-solid fa-sort c-sort-icon"></i></th>
+              <th class="c-sortable" onclick="sortFinalizeBy('group', this)">グループ<i class="fa-solid fa-sort c-sort-icon"></i></th>
+              <th class="c-sortable" onclick="sortFinalizeBy('title', this)">役職<i class="fa-solid fa-sort c-sort-icon"></i></th>
+              <th class="c-col-center c-sortable" onclick="sortFinalizeBy('career', this)">職歴<i class="fa-solid fa-sort c-sort-icon"></i></th>
+              <th class="c-col-center c-sortable" onclick="sortFinalizeBy('mbo', this)">MBO<i class="fa-solid fa-sort c-sort-icon"></i></th>
+              <th class="c-col-center c-sortable" onclick="sortFinalizeBy('assessment', this)">アセスメント<i class="fa-solid fa-sort c-sort-icon"></i></th>
+              <th class="c-sortable" onclick="sortFinalizeBy('fixedAt', this)">確定<i class="fa-solid fa-sort c-sort-icon"></i></th>
+              <th class="c-sortable" onclick="sortFinalizeBy('fixedBy', this)">確定者<i class="fa-solid fa-sort c-sort-icon"></i></th>
+            </tr>
+          </thead>
+          <tbody id="userListBody"></tbody>
+        </table>
+      </div>
+      </section>
+      <!-- /Component: FinalizeListTable -->
+
+      <!-- Component: FinalizeActionBar -->
+      <div class="c-list-actions">
+        <span class="afl-selected-count" id="selBadge">
+          <span id="selectedCount">0 件 選択中</span>
+        </span>
+        <button type="button" onclick="openConfirmModal('finalize')" id="finalizeBtn" disabled class="c-btn c-btn-primary">
+          年度確定する
+        </button>
+        <button type="button" onclick="openConfirmModal('cancel')" id="cancelFinalizeBtn" disabled class="c-btn c-btn-danger">
+          確定取消
+        </button>
+      </div>
+      <!-- /Component: FinalizeActionBar -->
+
+
+    </main>
+
+    <div id="app-footer"></div>
+  </div>
+
+  <!-- Component: ConfirmModal -->
+  <div id="confirmModal" class="c-modal">
+    <div class="c-modal__backdrop" data-modal-close></div>
+    <div class="c-modal__panel c-modal-form">
+
+      <div class="c-modal__head">
+        <h2 class="c-modal__title">最終確認</h2>
+        <button type="button" data-modal-close class="c-modal__close">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="c-modal-body">
+        <p class="c-note afl-confirm-note" id="confirmNote"></p>
+        <p class="c-modal-message" id="confirmMessage"></p>
+        <div class="c-modal-list">
+          <ul id="confirmUserList" class="afl-confirm-users"></ul>
+        </div>
+      </div>
+
+      <div class="c-form-actions">
+        <button type="button" onclick="executeConfirmAction()" id="confirmExecBtn" class="c-form-btn c-form-btn-save">確定する</button>
+        <button type="button" data-modal-close class="c-form-btn c-form-btn-cancel">戻る</button>
+      </div>
+    </div>
+  </div>
+  <!-- /Component: ConfirmModal -->
+
+  <!-- Component: CompleteModal -->
+  <div id="completeModal" class="c-modal">
+    <div class="c-modal__backdrop"></div>
+    <div class="c-modal__panel c-modal-dialog afl-complete">
+      <div class="afl-complete__icon">
+        <i class="fa-solid fa-circle-check"></i>
+      </div>
+      <h2 class="afl-complete__title" id="completeTitle">確定が完了しました</h2>
+      <p class="afl-complete__message" id="completeMessage">選択したユーザの年度確定処理が正常に完了しました。</p>
+      <button type="button" data-modal-close class="c-form-btn c-form-btn-save afl-complete__close">
+        閉じる
+      </button>
+    </div>
+  </div>
+  <!-- /Component: CompleteModal -->
+
+  <script src="js/menu-data.js"></script>
+  <script src="js/common.js"></script>
+  <script>
+    mountHeader('アセスメント年度確定');
+    mountFooter();
+
+    // ========== モックデータ：年度確定対象の従業員一覧 ==========
+    // career／mbo／assessment：その年度の職歴・MBO・アセスメントの承認状態（未／差戻し／承認済）
+    // fixedAt／fixedBy：年度確定した日と確定者（未確定は空）
+    const USERS = [
+      { id: "U001", year: "2026(25/4-26/3)", name: "丸尾　幹", group: "インダストリーズ本部＞デジタルソリューション事業部＞製造・流通グループ", title: "常務取締役", career: "承認済", mbo: "承認済", assessment: "承認済", fixedAt: "", fixedBy: "" },
+      { id: "U002", year: "2026(25/4-26/3)", name: "佐藤　花子", group: "インダストリーズ本部＞デジタルソリューション事業部＞製造・流通グループ", title: "一般", career: "承認済", mbo: "承認済", assessment: "承認済", fixedAt: "", fixedBy: "" },
+      { id: "U003", year: "2026(25/4-26/3)", name: "鈴木　太郎", group: "インダストリーズ本部＞デジタルソリューション事業部＞業務システムグループ", title: "取締役", career: "承認済", mbo: "承認済", assessment: "承認済", fixedAt: "", fixedBy: "" },
+      { id: "U004", year: "2026(25/4-26/3)", name: "高橋　一郎", group: "インダストリーズ本部＞デジタルソリューション事業部＞業務システムグループ", title: "", career: "承認済", mbo: "未", assessment: "承認済", fixedAt: "", fixedBy: "" },
+      { id: "U005", year: "2026(25/4-26/3)", name: "伊藤　次郎", group: "インダストリーズ本部＞デジタルソリューション事業部＞製造・流通グループ", title: "一般", career: "承認済", mbo: "承認済", assessment: "未", fixedAt: "", fixedBy: "" },
+      { id: "U006", year: "2026(25/4-26/3)", name: "渡辺　美咲", group: "インダストリーズ本部＞デジタルソリューション事業部＞製造・流通グループ", title: "", career: "未", mbo: "未", assessment: "未", fixedAt: "", fixedBy: "" },
+      { id: "U007", year: "2026(25/4-26/3)", name: "小林　健二", group: "インダストリーズ本部＞ITサービス事業部＞サービスデスクグループ", title: "", career: "承認済", mbo: "承認済", assessment: "承認済", fixedAt: "2026/04/03", fixedBy: "丸尾　幹" },
+      { id: "U008", year: "2026(25/4-26/3)", name: "加藤　恵子", group: "インダストリーズ本部＞ITサービス事業部＞サービスデスクグループ", title: "一般", career: "差戻し", mbo: "承認済", assessment: "承認済", fixedAt: "", fixedBy: "" },
+      { id: "U009", year: "2026(25/4-26/3)", name: "吉田　誠", group: "インダストリーズ本部＞デジタルソリューション事業部＞業務システムグループ", title: "", career: "承認済", mbo: "承認済", assessment: "承認済", fixedAt: "2026/04/03", fixedBy: "丸尾　幹" },
+      { id: "U010", year: "2026(25/4-26/3)", name: "山田　智子", group: "インダストリーズ本部＞デジタルソリューション事業部＞業務システムグループ", title: "", career: "承認済", mbo: "差戻し", assessment: "未", fixedAt: "", fixedBy: "" },
+    ];
+
+    // 承認状態のタグ（070・084 と同じ色）
+    const APPROVE_TAG_CLASS = {
+      "未":     "is-review",
+      "差戻し": "is-rejected",
+      "承認済": "is-done",
+    };
+    const FINALIZE_STATUS = ["未確定", "確定済"];
+    const finalizeStatusOf = u => (u.fixedAt ? "確定済" : "未確定");
+    const canFinalize = u => !u.fixedAt && [u.career, u.mbo, u.assessment].every(v => v === "承認済");
+    const canCancelFinalize = u => !!u.fixedAt;
+    // ログイン中のユーザ（確定者として記録する。モック）
+    const LOGIN_USER_NAME = "丸尾　幹";
+
+    // 選択した行（common.js の createRowSelection）
+    const rowSelection = createRowSelection({
+      masterId: "checkAll",
+      rowSelector: ".user-check:not(:disabled)",
+      keyOf: cb => cb.dataset.id,
+      onChange: updateSelectedCount,
+    });
+    let filteredUsers = [...USERS];
+
+    // ========== 検索フォーム：選択肢の動的生成 ==========
+    // 選択肢の作成は common.js の renderSelectOptions
+    function initFilterOptions() {
+      renderSelectOptions("afl-f-year", ["2026(25/4-26/3)", "2025(24/4-25/3)"], "2026(25/4-26/3)");
+      renderSelectOptions("afl-f-group", uniqueValues(USERS, "group"));
+      renderSelectOptions("afl-f-name", uniqueValues(USERS, "name"));
+      renderSelectOptions("afl-f-status", FINALIZE_STATUS);
+    }
+
+    // ========== 検索 ==========
+    // 検索条件：検索ボタン押下時にフォームの値で確定する（年度・グループ・氏名・状態（未確定／確定済）のすべてで絞り込む）
+    let finalizeSearchCondition = null;
+
+    function readFinalizeSearchForm() {
+      return { year: fieldValue("afl-f-year"), group: fieldValue("afl-f-group"), name: fieldValue("afl-f-name"), status: fieldValue("afl-f-status") };
+    }
+
+    function searchFinalizeTargets() {
+      finalizeSearchCondition = readFinalizeSearchForm();
+      applyFiltersAndSort();
+    }
+
+    // ========== 並べ替え（見出しクリック。common.js の createListSorter） ==========
+    const sortFinalizeBy = createListSorter(() => USERS, applyFiltersAndSort, {
+      order: { career: ["未", "差戻し", "承認済"], mbo: ["未", "差戻し", "承認済"], assessment: ["未", "差戻し", "承認済"] },
+    });
+
+    function applyFiltersAndSort() {
+      const { year, group, name, status } = finalizeSearchCondition || readFinalizeSearchForm();
+      const match = (cond, value) => cond === "全て" || cond === value;
+      filteredUsers = USERS.filter(u =>
+        match(year, u.year) && match(group, u.group) && match(name, u.name) && match(status, finalizeStatusOf(u)));
+      // 検索で一覧から外れた人は選択を外す（見えない人が確定の対象に入らないように）
+      USERS.filter(u => !filteredUsers.includes(u)).forEach(u => rowSelection.keys.delete(u.id));
+      document.getElementById("filterCount").textContent = `${filteredUsers.length} / ${USERS.length} 件`;
+      renderList();
+    }
+
+    function renderList() {
+      const tbody = document.getElementById("userListBody");
+      if (filteredUsers.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="10" class="c-empty-row">該当するユーザが見つかりません</td></tr>`;
+        rowSelection.refresh();
+        return;
+      }
+      // 選べるのは、年度確定できる人（未確定で、職歴・MBO・アセスメントがすべて承認済）と、確定取消できる人（確定済）
+      const approveTag = v => `<span class="c-tag ${APPROVE_TAG_CLASS[v] || ""}">${v}</span>`;
+      tbody.innerHTML = filteredUsers.map(u => {
+        const canSelect = canFinalize(u) || canCancelFinalize(u);
+        const isChecked = rowSelection.keys.has(u.id);
+        return `
+          <tr class="${isChecked ? "is-checked" : ""}">
+            <td class="c-col-check">
+              <input type="checkbox" class="user-check" data-id="${u.id}"
+                     ${isChecked ? "checked" : ""} ${canSelect ? "" : 'disabled title="選択できません"'}
+                     onchange="rowSelection.onRowChange(this)">
+            </td>
+            <td title="${u.year}">${u.year}</td>
+            <td title="${u.name}">${u.name}</td>
+            <td title="${u.group}">${u.group}</td>
+            <td title="${u.title}">${u.title}</td>
+            <td class="c-col-center">${approveTag(u.career)}</td>
+            <td class="c-col-center">${approveTag(u.mbo)}</td>
+            <td class="c-col-center">${approveTag(u.assessment)}</td>
+            <td>${u.fixedAt || "-"}</td>
+            <td title="${u.fixedBy}">${u.fixedBy || "-"}</td>
+          </tr>`;
+      }).join("");
+      rowSelection.refresh();
+    }
+
+    function updateSelectedCount() {
+      const c = rowSelection.keys.size;
+      document.getElementById("selectedCount").textContent = `${c} 件 選択中`;
+      // 年度確定は未確定の人だけ、確定取消は確定済の人だけを選んでいるときに押せる
+      const selected = USERS.filter(u => rowSelection.keys.has(u.id));
+      document.getElementById("finalizeBtn").disabled = c === 0 || !selected.every(canFinalize);
+      document.getElementById("cancelFinalizeBtn").disabled = c === 0 || !selected.every(canCancelFinalize);
+      document.getElementById("selBadge").classList.toggle("is-active", c > 0);
+    }
+
+    // ========== 確認の画面（年度確定／確定取消） ==========
+    const CONFIRM_MODES = {
+      finalize: {
+        note: "年度確定 — 確定後、翌年度のデータが自動で作成されます",
+        message: "以下のユーザのアセスメントを確定します。よろしいですか？",
+        button: "確定する",
+        completeTitle: "確定が完了しました",
+        completeMessage: "選択したユーザの年度確定処理が正常に完了しました。",
+      },
+      cancel: {
+        note: "確定取消 — 取り消すと、その年度を修正できるようになります",
+        message: "以下のユーザの年度確定を取り消します。よろしいですか？",
+        button: "取り消す",
+        completeTitle: "確定取消が完了しました",
+        completeMessage: "選択したユーザの年度確定を取り消しました。",
+      },
+    };
+    let confirmMode = "finalize";
+
+    function openConfirmModal(mode) {
+      if (!rowSelection.keys.size) return;
+      confirmMode = mode;
+      const m = CONFIRM_MODES[mode];
+      document.getElementById("confirmNote").textContent = m.note;
+      document.getElementById("confirmMessage").textContent = m.message;
+      document.getElementById("confirmExecBtn").textContent = m.button;
+      document.getElementById("confirmUserList").innerHTML = USERS.filter(u => rowSelection.keys.has(u.id)).map(u => `
+        <li class="afl-confirm-user">
+          <span class="afl-confirm-user__name">${u.name}</span>
+          <span class="afl-confirm-user__group">（${u.group}）</span>
+        </li>`).join("");
+      showModal("confirmModal");
+    }
+
+
+    function executeConfirmAction() {
+      hideModal("confirmModal");
+      const m = CONFIRM_MODES[confirmMode];
+      const today = new Date();
+      const pad = n => String(n).padStart(2, "0");
+      const todayText = `${today.getFullYear()}/${pad(today.getMonth() + 1)}/${pad(today.getDate())}`;
+      USERS.forEach(u => {
+        if (!rowSelection.keys.has(u.id)) return;
+        if (confirmMode === "finalize") { u.fixedAt = todayText; u.fixedBy = LOGIN_USER_NAME; }
+        else { u.fixedAt = ""; u.fixedBy = ""; }
+      });
+      rowSelection.keys.clear();
+      document.getElementById("checkAll").checked = false;
+      document.getElementById("completeTitle").textContent = m.completeTitle;
+      document.getElementById("completeMessage").textContent = m.completeMessage;
+      showModal("completeModal");
+      applyFiltersAndSort();
+    }
+
+    // ========== 初期化 ==========
+    initFilterOptions();
+    searchFinalizeTargets();
+  </script>
+
+</body>
+</html>

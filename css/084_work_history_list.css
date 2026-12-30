@@ -1,0 +1,49 @@
+/* 084 職務経歴一覧だけのスタイル。共通部品（c-panel・c-form-table・c-list-table・c-status-tabs・c-tag 等）は components.css */
+
+/* 備考列：ほかの列より広く取る（横スクロールの明細）。長い文章は末尾を「…」で省略し、マウスを乗せると全文を出す */
+.c-list-table-lined .whl-col-note {
+  min-width: 400px;
+  max-width: 400px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 検索条件の入力欄の幅 */
+.whl-f-group,
+.whl-f-job,
+.whl-f-field {
+  width: 100%;
+}
+.whl-f-approver,
+.whl-f-name {
+  width: 14rem;
+}
+.whl-f-date {
+  width: 10rem;
+}
+.whl-f-project {
+  width: 24rem;
+}
+
+/* 明細の列幅 */
+.whl-col-w-approve {
+  width: 4.5%;
+}
+.whl-col-w-name,
+.whl-col-w-start,
+.whl-col-w-end {
+  width: 8%;
+}
+.whl-col-w-period,
+.whl-col-w-itss,
+.whl-col-w-result {
+  width: 4%;
+}
+.whl-col-w-project,
+.whl-col-w-job {
+  width: 15%;
+}
+.whl-col-w-industry,
+.whl-col-w-field {
+  width: 10%;
+}

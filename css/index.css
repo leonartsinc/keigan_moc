@@ -1,0 +1,1009 @@
+/* =========================================================
+   ダッシュボード（index.html）専用スタイル
+   - 共通の topstyle.css に影響を与えないよう、
+     グローバルに効くセレクタは .p-dashboard 配下に限定する
+========================================================= */
+
+/* デザインごとの色（white＝新デザインが既定。dark＝旧デザインは <html> に design-old が付く） */
+.p-dashboard {
+  --dsh-card-bg: linear-gradient(to right, #737373, #525252);
+  --dsh-muted: #d4d4d8;
+  --dsh-news-gap: 1rem;
+  --dsh-gauge-track: #a3a3a3;
+  --dsh-language-width: 260px;
+  --dsh-alert-radius: 0.5rem;
+  --dsh-badge-bg: #262626;
+  --dsh-main-bg: linear-gradient(to right, #525252, rgba(82, 82, 82, 0));
+  --dsh-people-width: 220px;
+  --dsh-people-height: 230px;
+  --dsh-people-center-bottom: 10px; /* 凡例を離した分（js/dashboard.js の LEGEND_SPACING） */
+  --dsh-people-unit-bottom: 2.5rem;
+}
+.design-old .p-dashboard {
+  --dsh-card-bg: linear-gradient(to right, #262626, #171717);
+  --dsh-muted: #a1a1aa;
+  --dsh-news-gap: 0;
+  --dsh-gauge-track: #262626;
+  --dsh-language-width: 267px;
+  --dsh-alert-radius: 0;
+  --dsh-badge-bg: #404040;
+  --dsh-main-bg: none;
+  --dsh-main-color: #171717;
+  --dsh-people-width: auto;
+  --dsh-people-height: 240px;
+  --dsh-people-center-bottom: 0;
+  --dsh-people-unit-bottom: 3rem;
+}
+
+/* Layout: 画面全体（body の色・ヘッダーの下の本文の枠） */
+.p-dashboard {
+  background-color: #262626;
+}
+.dsh-layout {
+  display: flex;
+}
+.dsh-main {
+  height: calc(100vh - 56px);
+  margin-top: 56px;
+  overflow-y: auto;
+  border-radius: 0.75rem;
+  background-color: var(--dsh-main-color, transparent);
+  background-image: var(--dsh-main-bg);
+}
+.dsh-main__inner {
+  flex: 1 1 0%;
+  padding-top: 1rem;
+  overflow-y: auto;
+}
+
+/* Component: DesignSwitch（ヘッダーの white / dark の切り替え。選んでいる側は is-active） */
+.design-switch {
+  display: flex;
+  align-items: center;
+  padding: 0.125rem;
+  border: 1px solid #525252;
+  border-radius: 9999px;
+  font-size: 11px;
+}
+.design-switch__button {
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  color: #d4d4d8;
+  transition: color 0.15s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.design-switch__button:hover {
+  color: #ffffff;
+}
+.design-switch__button.is-active {
+  background-color: #fbbf24;
+  font-weight: 600;
+  color: #171717;
+}
+
+/* Layout: DashboardSection（本文のまとまり。メニューごとの表示は js/dashboard.js） */
+.dsh-section {
+  padding: 0 1rem 1rem;
+}
+.dsh-news {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: var(--dsh-news-gap);
+}
+
+/* Component: DashboardCard（カードの枠） */
+.dsh-card {
+  background-image: var(--dsh-card-bg);
+  border-radius: 0.5rem;
+  box-shadow: 0 1px 3px 0 rgba(115, 115, 115, 0.3), 0 1px 2px -1px rgba(115, 115, 115, 0.3);
+  font-size: 0.75rem;
+  line-height: 1rem;
+  color: #ffffff;
+}
+.dsh-card--clip {
+  overflow: hidden;
+}
+.dsh-card--pad {
+  padding: 1rem;
+}
+.dsh-card__head {
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid #a1a1aa;
+}
+.dsh-table {
+  width: 100%;
+  table-layout: fixed;
+  text-align: left;
+}
+.dsh-link {
+  color: #fbbf24;
+}
+.dsh-link:hover {
+  text-decoration: underline;
+}
+
+/* Component: DashboardList（ToDo・お知らせ） */
+.dsh-list__head {
+  margin: 0 1rem;
+  padding-top: 1rem;
+}
+.dsh-list__scroll {
+  overflow-x: auto;
+}
+.dsh-list__body {
+  position: relative;
+}
+.dsh-list__row td {
+  padding: 0.5rem 1rem;
+}
+.dsh-list__row:hover {
+  background-color: rgba(249, 250, 251, 0.4);
+  box-shadow: inset 3px 0 0 #fb923c;
+  color: #fbbf24;
+}
+.dsh-list__fade {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 2rem;
+  background-image: linear-gradient(to top, #525252, transparent);
+}
+.dsh-list__more {
+  padding: 0.5rem;
+  text-align: center;
+}
+.dsh-list__col-date,
+.dsh-list__col-kind,
+.dsh-list__col-target {
+  width: 10%;
+}
+.dsh-list__col-text {
+  width: 70%;
+}
+.dsh-list__col-date-m,
+.dsh-list__col-kind-m {
+  width: 13.5%;
+}
+.dsh-list__col-target-m {
+  width: 13%;
+}
+.dsh-list__col-text-m {
+  width: 60%;
+}
+.dsh-list__col-news-date {
+  width: 20%;
+}
+.dsh-list__col-news-text {
+  width: 80%;
+}
+
+/* Component: DashboardTip（下線付きの文字と、カーソルを合わせると出る一覧） */
+.dsh-tip {
+  position: relative;
+  display: inline-block;
+  cursor: pointer;
+}
+.dsh-tip__label {
+  border-bottom: 1px dotted #fbbf24;
+}
+.dsh-tip__list {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 50;
+  margin-top: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #737373;
+  border-radius: 0.375rem;
+  background-color: #404040;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+  font-size: 11px;
+  color: #ffffff;
+  white-space: nowrap;
+}
+.dsh-tip:hover .dsh-tip__list,
+.dsh-tip__list > span {
+  display: block;
+}
+
+.dsh-icon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+  width: 1.25rem;
+  height: 1.25rem;
+}
+.dsh-icon img {
+  width: 1.25rem;
+  height: 1.25rem;
+  object-fit: contain;
+}
+
+/* Layout: 個人の 4 枚のカード */
+.dsh-assessment {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: start;
+  margin: 0 0.75rem 1rem 0;
+}
+.dsh-assessment > .dsh-card {
+  margin-left: 1rem;
+}
+.dsh-assessment > .dsh-gauge {
+  margin-right: 1rem;
+}
+
+/* Component: DashboardFacts（項目と値の表） */
+.dsh-facts--gap {
+  margin-top: 0.5rem;
+}
+.dsh-facts thead tr {
+  color: var(--dsh-muted);
+}
+.dsh-facts th {
+  padding-top: 0.75rem;
+}
+.dsh-facts td {
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+}
+.dsh-facts--knowledge tr:last-child td {
+  padding-bottom: 1px;
+}
+.dsh-facts .dsh-facts__name {
+  font-size: 10px;
+  color: var(--dsh-muted);
+}
+.dsh-facts__divider {
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid #a1a1aa;
+}
+.dsh-facts__col-name,
+.dsh-facts__col-top {
+  width: 40%;
+}
+.dsh-facts__col-detail {
+  width: 60%;
+}
+.dsh-facts__col-icon {
+  width: 10%;
+}
+.dsh-facts__col-kind {
+  width: 30%;
+}
+.dsh-facts__col-count {
+  width: 20%;
+}
+.dsh-facts__col-item {
+  width: 25%;
+}
+.dsh-facts__col-content {
+  width: 65%;
+}
+
+/* Component: ScoreGauge（総合スコア） */
+.dsh-gauge__title {
+  padding-bottom: 0.25rem;
+}
+.dsh-gauge__date {
+  padding-bottom: 0.5rem;
+  color: var(--dsh-muted);
+}
+.dsh-gauge__body {
+  position: relative;
+  width: 220px;
+  height: 165px;
+  margin: 0.5rem auto;
+}
+.dsh-gauge__rank {
+  position: absolute;
+  top: 1.5rem;
+  left: 1.75rem;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 9999px;
+  background-image: linear-gradient(to right, #fbbf24, #f59e0b, #fb923c);
+}
+.dsh-gauge__rank-main {
+  font-size: 1.25rem;
+  line-height: 1;
+}
+.dsh-gauge__rank-sign {
+  position: absolute;
+  top: 0.25rem;
+  right: 0.5rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 600;
+}
+.dsh-gauge__track,
+.dsh-gauge__bar {
+  fill: none;
+  stroke-width: 18;
+  stroke-linecap: round;
+}
+.dsh-gauge__track {
+  stroke: var(--dsh-gauge-track);
+}
+.dsh-gauge__bar {
+  stroke: #fbbf24;
+}
+.dsh-gauge__value {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.dsh-gauge__value span {
+  margin-right: 0.5rem;
+  font-size: 35px;
+  font-weight: 300;
+}
+.dsh-gauge__positions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+.dsh-gauge__positions > div {
+  text-align: center;
+}
+.dsh-gauge__position-name {
+  font-size: 10px;
+  color: var(--dsh-muted);
+}
+
+/* Layout: 個人のグラフの段 */
+.dsh-charts {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  margin: 0 1rem 1rem;
+}
+.p-dashboard canvas {
+  display: block;
+  max-width: 100%;
+}
+
+/* Component: CareerDonut・LanguageChart（個人のグラフのカード） */
+.dsh-chart {
+  width: 260px;
+  padding: 1rem 1rem 0.5rem;
+}
+.dsh-chart--language {
+  width: var(--dsh-language-width);
+}
+.dsh-chart__title {
+  padding-bottom: 0.5rem;
+}
+.dsh-chart__body {
+  position: relative;
+  margin: 0.75rem 0;
+}
+.dsh-chart__donut {
+  position: relative;
+  width: 160px;
+  max-width: 100%;
+  height: 160px;
+  margin: 0 auto;
+}
+.dsh-chart__bars {
+  height: 260px;
+}
+.dsh-chart__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  margin-top: 1rem;
+}
+.dsh-chart__legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+.dsh-chart__dot + span {
+  font-size: 8pt;
+}
+.dsh-chart__dot {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 9999px;
+}
+
+/* Layout: 管理者のグラフの段 */
+.dsh-portfolio {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+  padding-bottom: 1rem;
+}
+@media (min-width: 1280px) {
+  .dsh-portfolio {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .dsh-portfolio__wide {
+    grid-column: span 2 / span 2;
+  }
+}
+.dsh-panel__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1.25rem;
+}
+.dsh-panel__head--tight {
+  margin-bottom: 0.75rem;
+}
+.dsh-panel__head h2 {
+  font-size: 14px;
+  font-weight: 500;
+}
+.dsh-panel__head p {
+  margin-top: 0.25rem;
+  color: var(--dsh-muted);
+}
+.dsh-panel__link {
+  color: #fbbf24;
+}
+.dsh-panel__link:hover {
+  color: #f97316;
+}
+
+/* Component: PeopleDonut（職種・職責） */
+.dsh-people {
+  position: relative;
+  width: var(--dsh-people-width);
+  height: var(--dsh-people-height);
+}
+.dsh-people__center {
+  position: absolute;
+  inset: 0 0 var(--dsh-people-center-bottom);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  pointer-events: none;
+}
+.dsh-people__total {
+  padding-bottom: 1.25rem;
+  font-size: 45px;
+  font-weight: 300;
+}
+.dsh-people__unit {
+  padding-bottom: var(--dsh-people-unit-bottom);
+  color: var(--dsh-muted);
+}
+
+/* Component: SkillBars（スキル構成） */
+.dsh-skills > * + * {
+  margin-top: 0.75rem;
+}
+.dsh-skills__head {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.25rem;
+}
+.dsh-skills__track {
+  height: 0.5rem;
+  border-radius: 9999px;
+  background-image: linear-gradient(to right, #a3a3a3, #737373);
+}
+.dsh-skills__track--plain {
+  background-image: linear-gradient(to right, #737373, #737373);
+}
+.dsh-skills__bar {
+  height: 0.5rem;
+  border-radius: 9999px;
+}
+
+/* Component: TalentMatrix（人材マトリクス） */
+.dsh-matrix {
+  position: relative;
+  width: 100%;
+  height: 240px;
+}
+
+/* Component: DashboardInfo（アカウント情報・会社情報） */
+.dsh-info__title {
+  padding-left: 1rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+.dsh-info__title--first {
+  padding-top: 0.5rem;
+}
+.dsh-info__body {
+  overflow: hidden;
+  border-radius: 0.5rem;
+}
+.dsh-info table {
+  width: 100%;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  color: #ffffff;
+}
+.dsh-info tr + tr {
+  border-top: 1px solid #a1a1aa;
+}
+.dsh-info td {
+  padding: 0.75rem 1rem;
+}
+.dsh-info .dsh-info__name {
+  width: 20%;
+  color: var(--dsh-muted);
+}
+.dsh-info__badge {
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.25rem;
+  background-color: var(--dsh-badge-bg);
+  color: #d4d4d4;
+}
+
+/* 業界選択リスト：背景を黒、文字を白にする */
+.p-dashboard select option {
+  background-color: #171717 !important;
+  color: #ffffff !important;
+}
+
+/* Layout: 管理者の本文（ToDo と要確認の段・見出し） */
+.dsh-manager {
+  min-height: 100vh;
+  padding: 0 1rem;
+}
+.dsh-manager-todo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+@media (min-width: 1280px) {
+  .dsh-manager-todo {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .dsh-manager-todo__main {
+    grid-column: span 3 / span 3;
+  }
+}
+.dsh-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  color: #ffffff;
+}
+.dsh-heading__text {
+  padding: 0 1rem;
+}
+.dsh-heading__text h1 {
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+}
+.dsh-heading__text p {
+  margin-top: 0.25rem;
+  color: var(--dsh-muted);
+}
+.dsh-heading__filters {
+  display: flex;
+  gap: 1rem;
+}
+.dsh-select {
+  padding: 0.25rem 0.75rem;
+  border-radius: 0.5rem;
+  background-image: var(--dsh-card-bg);
+}
+
+.dsh-heading--plain p {
+  color: inherit;
+}
+
+/* Component: DashboardAlerts（要確認） */
+.dsh-alerts__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.25rem;
+}
+.dsh-alerts__head h2 {
+  font-weight: 500;
+}
+.dsh-alerts__count {
+  padding: 0.125rem 0.5rem;
+  border-radius: 1rem;
+  background-color: #fbbf24;
+}
+.dsh-alerts__item {
+  padding: 0.375rem 0.75rem;
+  border-radius: var(--dsh-alert-radius);
+  background-image: linear-gradient(to right, #404040, #262626);
+}
+.dsh-alerts__item + .dsh-alerts__item {
+  margin-top: 0.125rem;
+}
+.dsh-alerts__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.dsh-alerts__title {
+  font-weight: 700;
+}
+.dsh-alerts__link {
+  font-size: 11px;
+  white-space: nowrap;
+}
+.dsh-alerts__item--high .dsh-alerts__title,
+.dsh-alerts__item--high .dsh-alerts__link {
+  color: #fb923c;
+}
+.dsh-alerts__item--middle .dsh-alerts__title,
+.dsh-alerts__item--middle .dsh-alerts__link {
+  color: #fbbf24;
+}
+.dsh-alerts__item--low .dsh-alerts__title,
+.dsh-alerts__item--low .dsh-alerts__link {
+  color: #facc15;
+}
+.dsh-alerts__item .dsh-alerts__link:hover {
+  color: #fcd34d;
+}
+.dsh-alerts__text {
+  margin-top: 0.125rem;
+  font-size: 11px;
+}
+
+/* Component: KpiCard（数値のカード。1 段につなげて並べ、両端だけ角を丸くする） */
+.dsh-kpis {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  padding: 0.5rem 0 0.75rem;
+}
+@media (min-width: 1280px) {
+  .dsh-kpis--manager {
+    grid-template-columns: repeat(9, minmax(0, 1fr));
+  }
+  .dsh-kpis--system {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+  }
+}
+.dsh-kpi {
+  padding: 0.25rem;
+  border-radius: 0;
+}
+.dsh-kpi:first-child {
+  border-radius: 0.5rem 0 0 0.5rem;
+}
+.dsh-kpi:last-child {
+  border-radius: 0 0.5rem 0.5rem 0;
+}
+.dsh-kpi__inner {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-left: 0.5rem;
+}
+.dsh-kpi__text {
+  min-width: 0;
+  padding: 0.5rem 0;
+}
+.dsh-kpi__text p {
+  padding-bottom: 0.5rem;
+  font-size: 11px;
+  color: var(--dsh-muted);
+}
+.dsh-kpi__text h1 {
+  padding-bottom: 0.5rem;
+  font-size: 15px;
+}
+.dsh-kpi__note {
+  font-size: 11px;
+}
+/* 補足がないカードも、ほかのカードと高さをそろえる */
+.dsh-kpi__note:empty {
+  min-height: 1rem;
+}
+.dsh-kpi__note--up {
+  color: #0ea5e9;
+}
+.dsh-kpi__note--down {
+  color: #ef4444;
+}
+.dsh-kpi__note--note {
+  color: var(--dsh-muted);
+}
+
+/* Component: BenchmarkTargets（凡例・比べる相手・全て開く／閉じる） */
+.benchmark-targets {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  padding: 0.5rem 0 0.75rem;
+}
+@media (min-width: 1280px) {
+  .benchmark-targets {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+.benchmark-targets__side {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 0.25rem;
+}
+.benchmark-legend {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding: 0 1rem;
+  font-size: 11px;
+  color: var(--dsh-muted);
+}
+.benchmark-legend > span {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+.benchmark-legend__dot {
+  flex-shrink: 0;
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 9999px;
+}
+.benchmark-legend__dot--positive {
+  background-color: #fbbf24;
+}
+.benchmark-legend__dot--negative {
+  background-color: #0ea5e9;
+}
+.benchmark-target {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0.25rem;
+  background: linear-gradient(to right, #262626, #292929, #171717);
+  transition: background 0.2s ease;
+  cursor: pointer;
+}
+.benchmark-target:hover {
+  background: #525252;
+}
+.benchmark-target__inner {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+}
+.benchmark-target__text {
+  min-width: 0;
+  padding: 0.5rem 0;
+}
+.benchmark-target__text p {
+  padding-bottom: 0.5rem;
+  font-size: 11px;
+  color: var(--dsh-muted);
+}
+.benchmark-target__text h1 {
+  padding-bottom: 0.5rem;
+  font-size: 15px;
+}
+.benchmark-target__text--compact {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0;
+}
+.benchmark-target__text--compact p {
+  padding-bottom: 0;
+  line-height: 1.25;
+}
+.benchmark-target__text--compact h1 {
+  margin-top: 0.25rem;
+  padding-bottom: 0;
+  line-height: 1.25;
+}
+.benchmark-actions {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+}
+.benchmark-actions button {
+  padding: 0.375rem 0.75rem;
+  border-radius: 0.5rem;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  color: #ffffff;
+}
+.benchmark-actions button:hover {
+  background-color: #fbbf24;
+}
+
+/* Component: BenchmarkTable（ベンチマークの比較表） */
+.benchmark {
+  padding-bottom: 1rem;
+}
+.benchmark__scroll {
+  overflow-x: auto;
+}
+.benchmark__note {
+  margin-top: 0.75rem;
+  font-size: 10px;
+  text-align: right;
+  color: var(--dsh-muted);
+}
+.benchmark-table {
+  width: 100%;
+  min-width: 850px;
+  border-collapse: collapse;
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+.benchmark-table thead tr {
+  background-image: var(--dsh-card-bg);
+  color: var(--dsh-muted);
+}
+.benchmark-table th {
+  padding: 0.75rem;
+  font-weight: 600;
+  text-align: center;
+}
+.benchmark-table .benchmark-table__name {
+  width: 38%;
+  text-align: left;
+}
+.benchmark-table__score {
+  width: 13%;
+}
+.benchmark-table__bar {
+  width: 24%;
+}
+.benchmark-table__gap {
+  width: 12%;
+}
+.benchmark-row td {
+  padding-top: 11px;
+  padding-bottom: 11px;
+  text-align: center;
+}
+.benchmark-row td:nth-child(-n+3) {
+  color: #ffffff;
+}
+.benchmark-row .benchmark-row__name {
+  padding-left: 0.75rem;
+  padding-right: 0.75rem;
+  text-align: start;
+}
+.benchmark-row .benchmark-row__bar {
+  padding-left: 1rem;
+  padding-right: 1rem;
+  text-align: start;
+}
+.benchmark-big-row .benchmark-toggle {
+  font-weight: 700;
+}
+.benchmark-middle-row .benchmark-toggle {
+  padding-left: 1.25rem;
+  font-weight: 600;
+}
+.benchmark-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-left: 3rem;
+}
+.benchmark-base {
+  font-variant-numeric: tabular-nums;
+}
+.benchmark-gap {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.benchmark-big-row {
+  background: #262626;
+  border-top: 1px solid #000000;
+}
+
+.benchmark-middle-row {
+  background: #404040;
+  border-bottom: 1px solid #000000;
+}
+
+.benchmark-small-row {
+  border-bottom: 1px solid #404040;
+}
+
+.benchmark-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+}
+
+.benchmark-arrow {
+  display: inline-block;
+  width: 14px;
+  color: #ffffff;
+  transition: transform 0.2s;
+  flex-shrink: 0;
+}
+
+.benchmark-arrow.is-open {
+  transform: rotate(90deg);
+}
+
+.benchmark-code {
+  color: #ffffff;
+  font-size: 10px;
+  min-width: 22px;
+}
+
+.benchmark-diff-track {
+  position: relative;
+  height: 10px;
+  width: 100%;
+  background: #ffffff;
+  border-radius: 10px;
+  overflow: visible;
+}
+
+/* 自社スコアの棒 */
+.benchmark-diff-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  border-radius: 10px;
+  z-index: 1;
+}
+
+/* ベンチマーク以上 */
+.benchmark-diff-positive {
+  background: #fbbf24;
+}
+
+/* ベンチマーク未満 */
+.benchmark-diff-negative {
+  background: #0ea5e9;
+}
+
+/* ベンチマークの縦線 */
+.benchmark-diff-center {
+  position: absolute;
+  top: -4px;
+  width: 2px;
+  height: 18px;
+  background: #ffffff;
+  transform: translateX(-50%);
+  z-index: 3;
+  border-radius: 2px;
+}
+
+.benchmark-score {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.benchmark-gap-positive {
+  color: #fbbf24;
+}
+
+.benchmark-gap-negative {
+  color: #00a6f4;
+}
+
+.benchmark-gap-zero {
+  color: #71717a;
+}

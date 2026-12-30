@@ -1,0 +1,22 @@
+/* 020 ログインだけのスタイル。カード・入力欄・ボタンは components.css の AuthCard（c-auth-*） */
+
+/* Component: LoginOptionsRow（ログイン状態の保持／パスワードを忘れた場合） */
+.login-options-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+  font-size: 12px;
+}
+.login-remember {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #404040;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.login-options-row .c-auth-link {
+  white-space: nowrap;
+}

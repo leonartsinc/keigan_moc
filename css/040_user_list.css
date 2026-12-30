@@ -1,0 +1,32 @@
+/* 040 ユーザ一覧だけのスタイル。共通部品（c-panel・c-form-table・c-list-table・c-tag・モーダル等）は components.css */
+
+/* 招待状況のタグ（未送信／送信済／有効化／期限切れ） */
+.c-tag.is-unsent  { background: transparent; color: #A3A3A3; }
+.c-tag.is-sent    { background: #E5E5E5; color: #F97316; }
+.c-tag.is-active  { background: #F97316; color: #ffffff; }
+.c-tag.is-expired { background: #E5E5E5; color: #ef4444; }
+.ul-status-icon {
+  margin-right: 0.25rem;
+}
+
+/* 検索条件・一括操作 */
+.ul-search-panel {
+  padding-bottom: 0.5rem;
+}
+.ul-bulk-action {
+  width: 15rem;
+}
+
+/* 一覧の列幅 */
+.ul-col-w-check  { width: 3%; }
+.ul-col-w-email  { width: 44%; }
+.ul-col-w-role   { width: 10%; }
+.ul-col-w-name,
+.ul-col-w-kana   { width: 12%; }
+.ul-col-w-birth  { width: 10%; }
+.ul-col-w-status { width: 9%; }
+
+/* 新規ユーザ招待 */
+.ul-invite-emails {
+  width: 100%;
+}

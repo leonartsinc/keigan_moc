@@ -1,0 +1,47 @@
+/* 070 MBO一覧だけのスタイル。共通部品（c-panel・c-form-table・c-list-table・c-status-tabs・c-tag 等）は components.css */
+
+/* 承認・結果（アイコン列）の見出し：2 文字が収まるよう左右の余白をなくす（中央寄せは components.css の c-col-center） */
+.c-list-table-lined th.mbl-col-action {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+/* 検索条件の入力欄の幅 */
+.mbl-f-group,
+.mbl-f-title,
+.mbl-f-job,
+.mbl-f-field {
+  width: 100%;
+}
+.mbl-f-approver,
+.mbl-f-name {
+  width: 14rem;
+}
+.mbl-f-year {
+  width: 12rem;
+}
+
+/* 明細の列幅 */
+.mbl-col-w-approve {
+  width: 56px;
+}
+.mbl-col-w-name {
+  width: 100px;
+}
+.mbl-col-w-year {
+  width: 130px;
+}
+.mbl-col-w-title {
+  width: 13%;
+}
+.mbl-col-w-job,
+.mbl-col-w-note {
+  width: 17%;
+}
+.mbl-col-w-field {
+  width: 12%;
+}
+.mbl-col-w-approval,
+.mbl-col-w-result {
+  width: 35px;
+}

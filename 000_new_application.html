@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>慧眼（egen）｜新規申込</title>
+  <link rel="icon" href="img/siteicon.png" sizes="192x192" />
+  <link rel="stylesheet" href="css/topstyle.css">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/theme-dark.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/000_new_application.css">
+</head>
+<body>
+  <!-- ログイン前画面のため、ヘッダ・フッタ・サイドバーは表示しない -->
+  <div>
+
+    <main>
+
+      <!-- Component: ApplyCard -->
+      <div class="c-auth-wrap">
+        <div class="c-auth-card">
+
+          <!-- Component: ApplyBrand -->
+          <div class="c-auth-brand">
+            <img src="img/LOGO02.png" alt="慧眼（egen）" class="c-auth-logo">
+          </div>
+          <!-- /Component: ApplyBrand -->
+
+          <p class="c-auth-title">新規申込</p>
+          <p class="c-auth-sub">ログインIDとして登録するメールアドレスを入力して下さい</p>
+
+          <form id="apply-form" onsubmit="return false;">
+
+            <div class="c-auth-field">
+              <label class="c-auth-label" for="apply-email">メールアドレス<span class="req-mark">*</span></label>
+              <input type="email" id="apply-email" class="c-auth-inp" placeholder="例）taro@example.com">
+              <p class="c-field-err" id="err-apply-email" hidden>メールアドレスを正しく入力して下さい</p>
+            </div>
+
+            <button type="button" class="c-btn c-btn-primary c-auth-submit" onclick="submitApplication()">
+              <i class="fa-solid fa-paper-plane"></i>申込する
+            </button>
+
+          </form>
+
+          <div class="c-auth-footer">
+            すでにアカウントをお持ちの方は<a href="020_login.html">こちら</a>
+          </div>
+
+        </div>
+      </div>
+      <!-- /Component: ApplyCard -->
+
+    </main>
+
+  </div>
+
+  <script>
+    // ========== 申込送信（モック） ==========
+    function submitApplication() {
+      const email = document.getElementById('apply-email');
+      const errEmail = document.getElementById('err-apply-email');
+
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      const emailOk = emailPattern.test(email.value.trim());
+
+      errEmail.hidden = emailOk;
+      if (!emailOk) return;
+
+      const trimmedEmail = email.value.trim();
+      window.location.href = `005_mail_mock.html?email=${encodeURIComponent(trimmedEmail)}`;
+    }
+  </script>
+
+</body>
+</html>

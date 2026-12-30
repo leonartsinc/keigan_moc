@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>慧眼（egen）｜360°一覧</title>
+  <link rel="icon" href="img/siteicon.png" sizes="192x192" />
+  <link rel="stylesheet" href="css/topstyle.css">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/theme-dark.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/110_360_list.css">
+</head>
+<body>
+  <div id="app-header"></div>
+
+  <div id="mainContent" class="app-main">
+
+    <main class="app-main__inner">
+
+      <!-- Layout: ThreeSixtyListPageHead（ぱんくず＋タイトル：ヘッダー直下に固定） -->
+      <div class="c-page-head">
+
+      <!-- Component: ThreeSixtyListBreadcrumb -->
+      <div class="site-breadcrumb">
+        <span class="is-current">360°一覧</span>
+      </div>
+      <!-- /Component: ThreeSixtyListBreadcrumb -->
+
+      <!-- Component: ThreeSixtyListTopBar -->
+      <div class="c-topbar">
+        <span class="c-page-title">360°一覧</span>
+      </div>
+      <!-- /Component: ThreeSixtyListTopBar -->
+
+      </div>
+      <!-- /Layout: ThreeSixtyListPageHead -->
+
+      <!-- Component: CareerDocIndividualTargetPanel（対象者） -->
+      <section class="c-target-panel">
+        <table class="c-form-table-plain">
+          <tbody>
+            <tr>
+              <td class="c-target-label">評価者</td>
+              <td class="c-value">
+                <span class="c-target-name" id="cdi-target-name">八木　亮介</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+      <!-- /Component: CareerDocIndividualTargetPanel -->
+
+      <!-- Component: ThreeSixtyListFilterForm（検索条件。項目と並びは 100 アセスメント一覧と同じ） -->
+      <section class="c-search-panel">
+        <table class="c-form-table-plain">
+          <tbody>
+            <tr>
+              <td class="c-label-plain">グループ</td>
+              <td class="c-value">
+                <select id="tsl-f-group" class="c-sel tsl-f-group">
+                  <option>全て</option>
+                </select>
+              </td>
+            </tr>
+            <tr>
+              <td class="c-label-plain">氏名</td>
+              <td class="c-value">
+                <select id="tsl-f-name" class="c-sel tsl-f-name">
+                  <option>全て</option>
+                </select>
+              </td>
+            </tr>
+            <tr>
+              <td class="c-label-plain">年度</td>
+              <td class="c-value">
+                <select id="tsl-f-year" class="c-sel tsl-f-year">
+                  <option>全て</option>
+                </select>
+              </td>
+            </tr>
+            <tr>
+              <td class="c-label-plain">役職</td>
+              <td class="c-value">
+                <select id="tsl-f-title" class="c-sel tsl-f-title">
+                  <option>全て</option>
+                </select>
+              </td>
+            </tr>
+            <tr>
+              <td class="c-label-plain">職種</td>
+              <td class="c-value">
+                <select id="tsl-f-job" class="c-sel tsl-f-job">
+                  <option>全て</option>
+                </select>
+              </td>
+            </tr>
+            <tr>
+              <td class="c-label-plain">専門分野</td>
+              <td class="c-value">
+                <select id="tsl-f-field" class="c-sel tsl-f-field">
+                  <option>全て</option>
+                </select>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <!-- Component: ThreeSixtyListSearchActions -->
+        <div class="c-search-actions-compact">
+          <button type="button" class="c-btn c-btn-primary" onclick="searchThreeSixty()">
+            <i class="fa-solid fa-magnifying-glass"></i>検索
+          </button>
+        </div>
+        <!-- /Component: ThreeSixtyListSearchActions -->
+
+      </section>
+      <!-- /Component: ThreeSixtyListFilterForm -->
+
+
+      <!-- Component: ThreeSixtyListTable -->
+      <section class="c-panel">
+        <div class="c-result-title">
+          <span>評価対象者</span>
+          <span class="c-panel-summary" id="tsl-count"></span>
+        </div>
+      <div class="c-list-wrap c-list-wrap-last">
+        <table class="c-list-table-lined">
+          <colgroup>
+            <col class="tsl-col-w-check">
+            <col class="tsl-col-w-name">
+            <col class="tsl-col-w-year">
+            <col class="tsl-col-w-title">
+            <col class="tsl-col-w-job">
+            <col>
+            <col class="tsl-col-w-time">
+          </colgroup>
+          <thead>
+            <tr>
+              <th class="c-col-check">
+                <input type="checkbox" id="tsl-check-all" onchange="toggleAllThreeSixtyChecks(this)">
+              </th>
+              <th class="c-sortable" onclick="sortThreeSixtyBy('name', this)">氏名<i class="fa-solid fa-sort c-sort-icon"></i></th>
+              <th class="c-sortable" onclick="sortThreeSixtyBy('year', this)">年度<i class="fa-solid fa-sort c-sort-icon"></i></th>
+              <th class="c-sortable" onclick="sortThreeSixtyBy('title', this)">役職<i class="fa-solid fa-sort c-sort-icon"></i></th>
+              <th class="c-sortable" onclick="sortThreeSixtyBy('job', this)">職種<i class="fa-solid fa-sort c-sort-icon"></i></th>
+              <th class="c-sortable" onclick="sortThreeSixtyBy('group', this)">グループ<i class="fa-solid fa-sort c-sort-icon"></i></th>
+              <th class="c-sortable" onclick="sortThreeSixtyBy('evaluatedAt', this)">評価日時<i class="fa-solid fa-sort c-sort-icon"></i></th>
+            </tr>
+          </thead>
+          <tbody id="tsl-body"></tbody>
+        </table>
+      </div>
+      </section>
+      <!-- /Component: ThreeSixtyListTable -->
+
+      <!-- Component: ThreeSixtyListActionBar -->
+      <div class="c-list-actions">
+        <button type="button" id="tsl-start-btn" class="c-btn c-btn-primary" disabled onclick="startThreeSixtyEvaluation()">評価を開始する</button>
+      </div>
+      <!-- /Component: ThreeSixtyListActionBar -->
+
+
+    </main>
+
+    <div id="app-footer"></div>
+  </div>
+
+  <script src="js/menu-data.js"></script>
+  <script src="js/common.js"></script>
+  <script>
+    mountHeader('360°一覧画面');
+    mountFooter();
+
+    // ========== モックデータ：360°評価対象の従業員一覧 ==========
+    const THREESIXTY_TARGETS = [
+      { code: "e01", name: "北村", group: "インダストリーズ本部＞デジタルソリューション事業部＞製造・流通グループ", year: "2026(25/4-26/3)", title: "一般", job: "アプリケーションスペシャリスト", field: "業務パッケージ", evaluatedAt: null, checked: false },
+      { code: "e02", name: "瀬田", group: "インダストリーズ本部＞デジタルソリューション事業部＞製造・流通グループ", year: "2026(25/4-26/3)", title: "", job: "アプリケーションスペシャリスト", field: "業務パッケージ", evaluatedAt: null, checked: false },
+      { code: "e03", name: "小林", group: "インダストリーズ本部＞デジタルソリューション事業部＞業務システムグループ", year: "2026(25/4-26/3)", title: "取締役", job: "アプリケーションスペシャリスト", field: "業務システム", evaluatedAt: null, checked: true  },
+      { code: "e04", name: "本田", group: "インダストリーズ本部＞デジタルソリューション事業部＞業務システムグループ", year: "2026(25/4-26/3)", title: "", job: "アプリケーションスペシャリスト", field: "業務システム", evaluatedAt: null, checked: false },
+      { code: "e05", name: "鎌内", group: "インダストリーズ本部＞デジタルソリューション事業部＞製造・流通グループ", year: "2026(25/4-26/3)", title: "一般", job: "アプリケーションスペシャリスト", field: "業務パッケージ", evaluatedAt: null, checked: false },
+      { code: "e06", name: "清水", group: "インダストリーズ本部＞デジタルソリューション事業部＞業務システムグループ", year: "2026(25/4-26/3)", title: "", job: "アプリケーションスペシャリスト", field: "業務システム", evaluatedAt: "2026/3/11  17:10:22", checked: false },
+      { code: "e07", name: "吉田", group: "インダストリーズ本部＞ITサービス事業部＞サービスデスクグループ", year: "2026(25/4-26/3)", title: "", job: "ITサービスマネジメント", field: "サービスデスク", evaluatedAt: null, checked: false },
+    ];
+
+    // ========== 検索フォーム：選択肢の動的生成（100 アセスメント一覧と同じ） ==========
+    // 選択肢の作成は common.js の renderSelectOptions
+    function initFilterOptions() {
+      renderSelectOptions("tsl-f-group", uniqueValues(THREESIXTY_TARGETS, "group"), "インダストリーズ本部＞デジタルソリューション事業部＞製造・流通グループ");
+      renderSelectOptions("tsl-f-name", uniqueValues(THREESIXTY_TARGETS, "name"));
+      renderSelectOptions("tsl-f-year", ["2026(25/4-26/3)", "2025(24/4-25/3)"], "2026(25/4-26/3)");
+      renderSelectOptions("tsl-f-title", uniqueValues(THREESIXTY_TARGETS, "title"));
+      renderSelectOptions("tsl-f-job", uniqueValues(THREESIXTY_TARGETS, "job"));
+      renderSelectOptions("tsl-f-field", uniqueValues(THREESIXTY_TARGETS, "field"));
+    }
+
+    // ========== 検索 ==========
+    // 検索条件：検索ボタン押下時にフォームの値で確定する。
+    // 「グループ」「年度」は評価者の担当範囲を示す文脈情報として表示するのみで、
+    // 一覧の絞り込みには氏名・役職・職種・専門分野を用いる（100 アセスメント一覧と同じ方針）
+    let threeSixtySearchCondition = null;
+
+    function readThreeSixtySearchForm() {
+      return {
+        group: fieldValue("tsl-f-group"),
+        name: fieldValue("tsl-f-name"),
+        year: fieldValue("tsl-f-year"),
+        title: fieldValue("tsl-f-title"),
+        job: fieldValue("tsl-f-job"),
+        field: fieldValue("tsl-f-field"),
+      };
+    }
+
+    function searchThreeSixty() {
+      threeSixtySearchCondition = readThreeSixtySearchForm();
+      renderThreeSixtyList();
+    }
+
+    // 一覧に表示する行（確定済みの検索条件で絞り込んだもの）
+    function visibleThreeSixtyTargets() {
+      const { name, title, job, field } = threeSixtySearchCondition || readThreeSixtySearchForm();
+      return THREESIXTY_TARGETS.filter(t =>
+        (name === "全て" || t.name === name) &&
+        (title === "全て" || t.title === title) &&
+        (job === "全て" || t.job === job) &&
+        (field === "全て" || t.field === field)
+      );
+    }
+
+    // ========== 並べ替え（見出しクリック。common.js の createListSorter） ==========
+    const sortThreeSixtyBy = createListSorter(() => THREESIXTY_TARGETS, renderThreeSixtyList, {
+      numericKeys: ["evaluatedAt"],
+      getters: { evaluatedAt: t => toSortableDateTime(t.evaluatedAt) },
+    });
+
+    // ========== 一覧描画 ==========
+    function renderThreeSixtyList() {
+      const tbody = document.getElementById("tsl-body");
+      const rows = visibleThreeSixtyTargets();
+      // 検索で一覧から外れた行は選択を外す（見えない行が評価対象に入らないように）
+      THREESIXTY_TARGETS.filter(t => !rows.includes(t)).forEach(t => t.checked = false);
+      document.getElementById("tsl-count").textContent = `${rows.length}名`;
+      if (rows.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" class="c-empty-row">該当する評価対象者が見つかりません</td></tr>`;
+      } else tbody.innerHTML = rows.map(t => `
+        <tr class="${t.checked ? "is-checked" : ""}">
+          <td class="c-col-check">
+            <input type="checkbox" class="tsl-row-check" data-code="${t.code}"
+                   ${t.checked ? "checked" : ""} onchange="onThreeSixtyRowCheckChange(this)">
+          </td>
+          <td title="${t.name}">${t.name}</td>
+          <td title="${t.year}">${t.year}</td>
+          <td title="${t.title}">${t.title}</td>
+          <td title="${t.job}">${t.job}</td>
+          <td title="${t.group}">${t.group}</td>
+          <td class="tsl-col-time">${t.evaluatedAt ? t.evaluatedAt : `<span class="tsl-slot-empty">-</span>`}</td>
+        </tr>`).join("");
+      syncThreeSixtyCheckAll();
+      syncThreeSixtyStartButton();
+    }
+
+    // ========== 選択チェックボックス ==========
+    function onThreeSixtyRowCheckChange(cb) {
+      const code = cb.dataset.code;
+      const target = THREESIXTY_TARGETS.find(t => t.code === code);
+      if (target) target.checked = cb.checked;
+      cb.closest("tr").classList.toggle("is-checked", cb.checked);
+      syncThreeSixtyCheckAll();
+      syncThreeSixtyStartButton();
+    }
+
+    function toggleAllThreeSixtyChecks(masterCb) {
+      visibleThreeSixtyTargets().forEach(t => t.checked = masterCb.checked);
+      renderThreeSixtyList();
+    }
+
+    function syncThreeSixtyCheckAll() {
+      const rows = visibleThreeSixtyTargets();
+      const total = rows.length;
+      const checked = rows.filter(t => t.checked).length;
+      const masterCb = document.getElementById("tsl-check-all");
+      masterCb.indeterminate = checked > 0 && checked < total;
+      masterCb.checked = total > 0 && checked === total;
+    }
+
+    // ========== 評価開始ボタン ==========
+    function syncThreeSixtyStartButton() {
+      const checkedCount = THREESIXTY_TARGETS.filter(t => t.checked).length;
+      document.getElementById("tsl-start-btn").disabled = checkedCount === 0;
+    }
+
+    function startThreeSixtyEvaluation() {
+      const checkedCount = THREESIXTY_TARGETS.filter(t => t.checked).length;
+      if (checkedCount === 0) return;
+      window.open(
+        checkedCount === 1 ? "112_360_others_individual.html" : "114_360_others_multi.html",
+        "_blank",
+        "noopener"
+      );
+    }
+
+    // ========== 初期化 ==========
+    initFilterOptions();
+    searchThreeSixty();
+  </script>
+
+</body>
+</html>

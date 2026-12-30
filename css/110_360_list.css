@@ -1,0 +1,44 @@
+/* 110 360°一覧だけのスタイル。共通部品（c-panel・c-form-table・c-list-table・c-list-actions 等）は components.css */
+
+/* 明細の列幅：グループは残りの幅（長い名前は … で省略し、マウスを乗せると全体を表示）。評価日時は日時が隠れない幅を取る */
+.tsl-col-w-check {
+  width: 40px;
+}
+.tsl-col-w-name {
+  width: 110px;
+}
+.tsl-col-w-year {
+  width: 130px;
+}
+.tsl-col-w-title {
+  width: 100px;
+}
+.tsl-col-w-job {
+  width: 200px;
+}
+.tsl-col-w-time {
+  width: 150px;
+}
+
+/* 評価日時の列 */
+.c-list-table td.tsl-col-time {
+  font-size: 11px;
+  color: #737373;
+}
+.tsl-slot-empty {
+  color: #A3A3A3;
+}
+
+/* 検索条件の入力欄の幅 */
+.tsl-f-group,
+.tsl-f-title,
+.tsl-f-job,
+.tsl-f-field {
+  width: 100%;
+}
+.tsl-f-name {
+  width: 14rem;
+}
+.tsl-f-year {
+  width: 12rem;
+}

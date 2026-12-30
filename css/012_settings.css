@@ -1,0 +1,423 @@
+/* 012 辞書の設定だけのスタイル。パネル・ボタン・入力欄・明細の表・モーダルは components.css の共通部品 */
+
+/* Component: DictBody（パネルの中身） */
+.dic-body {
+  padding: 14px;
+  background: #F5F5F5;
+}
+.dic-body-actions {
+  margin-bottom: 10px;
+}
+
+/* Component: DictList（辞書の一覧：c-list-table-lined の行を押すと明細へ） */
+.dic-list-row {
+  cursor: pointer;
+}
+.dic-list-row .dic-list-arrow {
+  color: #A3A3A3;
+}
+.dic-col-code {
+  width: 70px;
+}
+.dic-col-arrow {
+  width: 30px;
+}
+
+/* Component: DictHead（辞書名・バッジ・説明） */
+.dic-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.dic-head h2 {
+  font-size: 15px;
+  font-weight: 700;
+  color: #404040;
+  margin: 0;
+}
+.dic-badge {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  background: #FEF3C7;
+  color: #92400E;
+}
+
+/* Component: DictBaseBar（基準日・改編日・期間外の表示） */
+.dic-base {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  margin-bottom: 10px;
+  background: #ffffff;
+  border: 1px solid #E5E5E5;
+  border-left: 4px solid #F59E0B;
+  font-size: 12px;
+  color: #262626;
+}
+.dic-base-hint {
+  color: #737373;
+}
+.dic-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.dic-spacer {
+  flex: 1;
+}
+.dic-chip {
+  padding: 2px 8px;
+  font-size: 11px;
+  border: 1px solid #D4D4D4;
+  background: #ffffff;
+  color: #525252;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.dic-chip:hover,
+.dic-chip.is-on {
+  background: #F59E0B;
+  border-color: #F59E0B;
+  color: #ffffff;
+}
+
+/* Component: DictLegend（操作アイコンの説明） */
+.dic-legend {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  font-size: 11.5px;
+  color: #737373;
+}
+.dic-acc {
+  color: #D97706;
+}
+
+/* Component: SettingsToolbar */
+.stg-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+/* Component: SettingsRow（≡・コード・名称・期間・操作アイコン） */
+.stg-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 10px;
+  background: #ffffff;
+  border: 1px solid #E5E5E5;
+  position: relative;
+  font-size: 12px;
+}
+.stg-row.is-out {
+  opacity: 0.55;
+}
+.stg-row.is-out .stg-inp-name,
+.stg-row.is-out .stg-inp-code {
+  background: #F5F5F5;
+}
+.stg-drag-handle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  color: #A3A3A3;
+  cursor: grab;
+}
+.stg-inp-code {
+  width: 120px;
+}
+.stg-inp-name {
+  flex: 1;
+  min-width: 200px;
+}
+/* コード・名称は表示だけ（操作はアイコンから） */
+.dic-ro {
+  cursor: default;
+}
+.dic-ro:focus {
+  outline: none;
+  box-shadow: none;
+}
+.stg-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border: none;
+  background: none;
+  color: #737373;
+  cursor: pointer;
+  transition: color 0.15s;
+}
+.stg-icon-btn:hover {
+  color: #F59E0B;
+}
+.stg-empty {
+  padding: 20px;
+  text-align: center;
+  font-size: 12px;
+  color: #737373;
+  background: #ffffff;
+  border: 1px solid #E5E5E5;
+}
+.dic-sys-code {
+  width: 120px;
+  font-size: 12px;
+  color: #737373;
+}
+.dic-sys-name {
+  flex: 1;
+}
+.dic-lock {
+  color: #A3A3A3;
+  font-size: 11px;
+}
+/* 行の印（直近の未来・廃止済み・非表示・上位が無効） */
+.dic-warn {
+  font-size: 11px;
+  white-space: nowrap;
+  color: #DC2626;
+}
+.dic-warn.is-future {
+  color: #1E40AF;
+}
+.dic-warn.is-muted {
+  color: #737373;
+}
+
+/* Component: DictPeriod（適用期間。押すと履歴を開く） */
+.dic-period {
+  font-size: 11px;
+  color: #525252;
+  background: #F5F5F5;
+  border: 1px solid #E5E5E5;
+  padding: 2px 6px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.dic-period.is-future {
+  background: #DBEAFE;
+  border-color: #93C5FD;
+  color: #1E40AF;
+}
+.dic-period.is-past {
+  background: #E5E5E5;
+  color: #737373;
+}
+
+/* Component: DictRowActions（履歴・変更・改定・配下に追加・廃止のアイコン。ツールチップは data-tip） */
+.dic-acts {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+.dic-icon-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: #737373;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.12s, color 0.12s;
+}
+.dic-icon-btn:hover {
+  background: #E5E5E5;
+  color: #262626;
+}
+.dic-icon-btn.is-accent {
+  color: #D97706;
+}
+.dic-icon-btn.is-accent:hover {
+  background: #FEF3C7;
+  color: #B45309;
+}
+.dic-icon-btn.is-off,
+.dic-icon-btn.is-off:hover {
+  background: transparent;
+  color: #D4D4D4;
+  cursor: not-allowed;
+}
+.dic-icon-btn.is-placeholder {
+  visibility: hidden;
+}
+.dic-icon-btn .dic-count {
+  position: absolute;
+  top: -1px;
+  right: -1px;
+  padding: 0 4px;
+  border-radius: 8px;
+  background: #F59E0B;
+  color: #ffffff;
+  font-size: 9px;
+  line-height: 14px;
+}
+.dic-icon-btn[data-tip]:hover::after {
+  content: attr(data-tip);
+  position: absolute;
+  bottom: 110%;
+  right: 0;
+  z-index: 30;
+  padding: 3px 8px;
+  border-radius: 4px;
+  background: #262626;
+  color: #ffffff;
+  font-size: 11px;
+  white-space: pre;
+  text-align: left;
+  pointer-events: none;
+}
+
+/* Component: SettingsGroupTree（階層ごとに左へ罫線付きでインデント） */
+.stg-tree-note {
+  margin: -6px 0 10px;
+}
+.stg-tree {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.stg-tree .stg-tree {
+  margin-left: 13px;
+  padding-left: 32px;
+  border-left: 1px solid #D4D4D4;
+}
+.stg-tree-item {
+  padding-top: 6px;
+}
+.stg-tree-line {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.stg-tree-line + .stg-tree-line {
+  margin-top: 3px; /* 同じコードの版を縦に続けて出す */
+}
+.stg-tree-toggle,
+.stg-tree-toggle-spacer {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+}
+.stg-tree-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #D4D4D4;
+  border-radius: 3px;
+  background: #ffffff;
+  color: #737373;
+  font-size: 10px;
+  cursor: pointer;
+}
+.stg-tree-toggle i {
+  transform: rotate(-90deg);
+  transition: transform 0.15s;
+}
+.stg-tree-toggle.is-expanded i {
+  transform: rotate(0deg);
+}
+.stg-tree-row {
+  flex: 1;
+  border-radius: 3px;
+}
+.stg-tree-row .stg-inp-name {
+  min-width: 160px;
+}
+
+/* Component: DictModal（変更・改定・追加・廃止・履歴。枠と項目表は components.css の c-modal-form／c-form-table-modal） */
+.dic-modal-scroll {
+  max-height: 68vh;
+  overflow-y: auto;
+}
+.dic-modal-title-icon {
+  margin-right: 8px;
+}
+.dic-modal-title-icon.is-edit {
+  color: #404040;
+}
+.dic-modal-title-icon.is-rev {
+  color: #D97706;
+}
+.dic-modal-title-icon.is-new {
+  color: #059669;
+}
+.dic-modal-title-sub {
+  font-weight: 400;
+  font-size: 13px;
+  color: #737373;
+}
+/* どの操作か（変更／改定／追加）の説明 */
+.dic-mode {
+  margin: 4px 0 6px;
+  padding: 8px 12px;
+  border-left: 4px solid #737373;
+  background: #F5F5F5;
+  font-size: 12.5px;
+  color: #262626;
+}
+.dic-mode.is-rev {
+  border-color: #F59E0B;
+  background: #FFFBEB;
+}
+.dic-mode.is-new {
+  border-color: #10B981;
+  background: #ECFDF5;
+}
+.dic-inp-date {
+  max-width: 200px;
+}
+/* 履歴の表：日付の入力欄が切れないよう列幅は中身に合わせる。基準日に有効な版の行を黄色にする */
+table.c-list-table-lined.dic-hist-table {
+  table-layout: auto;
+}
+table.c-list-table-lined.dic-hist-table td {
+  overflow: visible;
+}
+.dic-hist-table tr.is-cur td {
+  background: #FEF3C7;
+}
+.dic-hist-table td.dic-hist-name {
+  font-weight: 600;
+}
+.dic-hist-flags {
+  font-size: 11px;
+  color: #525252;
+}
+
+/* Component: DictToast（保存などのお知らせ。画面下に数秒出す） */
+.dic-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  z-index: 100;
+  transform: translateX(-50%);
+  padding: 10px 22px;
+  border-radius: 4px;
+  background: #323232;
+  color: #ffffff;
+  font-size: 13px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+}
+
+/* 入力欄の幅 */
+.dic-f-input {
+  width: 100%;
+}

@@ -1,0 +1,51 @@
+/* 082 経歴書・職務経歴書一覧だけのスタイル。共通部品（c-panel・c-form-table・c-list-table・c-panel-cols 等）は components.css */
+
+/* Component: CareerDocListActionBar（検索結果の見出しの右端に、注記とダウンロードボタンを置く。ボタンの右端は表の右端にそろえる） */
+.cdl-result-title {
+  padding-right: 0;
+}
+.cdl-result-actions {
+  margin-right: -1px; /* 見出しの右の罫線（1px）の分だけ寄せて、表の右端とそろえる */
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.cdl-result-actions .c-note {
+  margin-top: 0;
+}
+
+/* 検索条件の入力欄の幅 */
+.cdl-f-name,
+.cdl-f-title {
+  width: 14rem;
+}
+.cdl-f-job {
+  width: 18rem;
+}
+.cdl-f-employment {
+  width: 10rem;
+}
+
+/* 明細の列幅 */
+.cdl-col-w-check {
+  width: 3%;
+}
+.cdl-col-w-code {
+  width: 7%;
+}
+.cdl-col-w-name {
+  width: 9%;
+}
+.cdl-col-w-employment,
+.cdl-col-w-join {
+  width: 8%;
+}
+.cdl-col-w-title {
+  width: 13%;
+}
+.cdl-col-w-job {
+  width: 18%;
+}
+.cdl-col-w-group {
+  width: 34%;
+}

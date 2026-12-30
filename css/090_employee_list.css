@@ -1,0 +1,26 @@
+/* 090 従業員一覧だけのスタイル。共通部品（c-panel・c-form-table・c-list-table・c-status-tabs 等）は components.css */
+
+/* 検索結果の見出し行：右端に従業員データダウンロードのボタンを置く（082 経歴書一覧と同じ） */
+.eml-result-title {
+  padding-right: 0;
+}
+.eml-result-download {
+  margin-left: auto;
+  margin-right: -1px; /* 見出しの右の罫線（1px）の分だけ寄せて、表の右端とそろえる */
+}
+
+/* 検索条件 */
+.eml-f-name,
+.eml-f-title      { width: 14rem; }
+.eml-f-job        { width: 18rem; }
+.eml-f-date,
+.eml-f-employment { width: 10rem; }
+
+/* 一覧の列幅（右端のアイコン列は共通の c-col-action） */
+.eml-col-w-code,
+.eml-col-w-employment { width: 8%; }
+.eml-col-w-name,
+.eml-col-w-join       { width: 10%; }
+.eml-col-w-title      { width: 13%; }
+.eml-col-w-job        { width: 18%; }
+.eml-col-w-group      { width: 30%; }

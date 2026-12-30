@@ -1,0 +1,245 @@
+/* 060 職務経歴だけのスタイル。ページ見出し・目次・パネル・入力表・明細・ボタンは components.css の共通部品 */
+
+/* Component: WorkHistoryTopBar（見出しの横に氏名／所属企業） */
+.wkh-person-name {
+  margin-left: 14px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #262626;
+}
+.wkh-person-company {
+  margin-left: 12px;
+  font-size: 12px;
+  color: #737373;
+}
+
+/* Component: WorkHistoryPanel（パネル内の部品の間隔） */
+.wkh-cols {
+  display: flex;
+  gap: 16px;
+}
+.wkh-cols > table {
+  min-width: 0;
+}
+/* 概要：上の 2 列の表と下の「概要」の行は別の表のため、罫線が 2 本重なって太く見える。下の表の上線を消して 1 本にする */
+.wkh-cols + table.wkh-table-single tr:first-child > td {
+  border-top-width: 0;
+}
+table.wkh-table-single + .wkh-checklist,
+table.wkh-table-single + .wkh-edit-wrap {
+  margin-top: 10px;
+}
+.wkh-add-btn {
+  margin: 10px 0 8px;
+}
+.wkh-edit-wrap + .wkh-add-btn {
+  margin-top: 14px;
+}
+
+/* Component: WorkHistoryEditTable（動作環境／開発環境：行追加・削除できる明細。入力欄を並べる） */
+.wkh-edit-table td {
+  padding: 4px 6px;
+  overflow: visible;
+}
+.wkh-edit-table .c-inp,
+.wkh-edit-table .c-sel {
+  width: 130px;
+}
+.wkh-edit-table .c-inp.wkh-qty {
+  width: 60px;
+  text-align: center;
+}
+.wkh-row-delete-icon {
+  color: #ef4444;
+  cursor: pointer;
+  transition: color 0.15s;
+}
+.wkh-row-delete-icon:hover {
+  color: #b91c1c;
+}
+
+/* Component: WorkHistoryChecklist（複雑性） */
+.wkh-checklist {
+  background: #ffffff;
+  border: 1px solid #E5E5E5;
+}
+.wkh-checklist-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 7px 12px;
+  font-size: 12px;
+  color: #404040;
+  border-top: 1px solid #E5E5E5;
+}
+.wkh-checklist-item:first-child {
+  border-top: none;
+}
+.wkh-checklist-item input[type="checkbox"] {
+  margin-top: 2px;
+}
+.wkh-checklist-item .wkh-checklist-label {
+  flex: 1;
+}
+.wkh-checklist-item .wkh-checklist-note {
+  flex-shrink: 0;
+  width: 260px;
+  color: #737373;
+  font-size: 11px;
+}
+.wkh-checklist-note-text {
+  padding: 10px 2px 6px;
+  font-size: 11px;
+  color: #737373;
+}
+
+/* Component: WorkHistoryResponsibilityTable（責任性：見出しは入力表のラベルと同じ色） */
+table.wkh-resp-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+.wkh-resp-table td {
+  border: 1px solid #E5E5E5;
+  padding: 5px 10px;
+  vertical-align: top;
+  background: #F5F5F5;
+  color: #404040;
+}
+.wkh-resp-table td.wkh-resp-group-label {
+  background: #A3A3A3;
+  width: 120px;
+  text-align: right;
+  font-weight: 500;
+  color: #ffffff;
+  vertical-align: middle;
+}
+.wkh-resp-table .c-radio-label {
+  display: flex;
+  align-items: flex-start;
+  padding: 2px 0;
+}
+.wkh-resp-table .c-radio-label input[type="radio"] {
+  margin-top: 2px;
+}
+
+/* Component: WorkHistoryScopeTable（担当範囲：工程／大工程の階層。見た目は明細と同じ） */
+.wkh-scope-table td {
+  padding: 4px 8px;
+  vertical-align: middle;
+  overflow: visible;
+}
+.wkh-scope-table td.wkh-scope-process {
+  background: #F5F5F5;
+  vertical-align: top;
+}
+.wkh-scope-table .c-check-label {
+  display: flex;
+}
+.wkh-role-radio-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.wkh-role-radio-group label {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  color: #404040;
+  cursor: pointer;
+}
+
+/* Component: WorkHistoryReview（総評：左に観点、右に入力欄） */
+.wkh-review-row {
+  display: flex;
+  background: #F5F5F5;
+  border: 1px solid #E5E5E5;
+}
+.wkh-review-labels {
+  flex-shrink: 0;
+  width: 120px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  padding: 6px 10px;
+  background: #A3A3A3;
+  font-size: 12px;
+  color: #ffffff;
+  font-weight: 500;
+  text-align: right;
+}
+.wkh-review-textarea {
+  flex: 1;
+  margin: 5px 10px;
+}
+
+/* Component: WorkHistoryReviewDivider（総評／コメントの区切り） */
+.wkh-review-divider {
+  border: none;
+  border-top: 2px solid #D4D4D4;
+  margin: 0 0 20px;
+}
+
+/* Component: WorkHistorySectionGap（大項目（概要・顧客情報・動作環境…）の間を狭くする。共通の c-panel は 20px） */
+.wkh-content > section.c-panel {
+  margin-bottom: 8px;
+}
+
+/* Component: WorkHistoryCommentDock（承認時のみ固定。枠の見た目は components.css の c-comment-dock） */
+.wkh-comment-dock.is-docked .c-comment-list {
+  margin-bottom: 10px;
+}
+.wkh-comment-dock.is-docked .c-comment-dock-scroll > .c-panel {
+  margin-bottom: 0;
+}
+
+/* Component: WorkHistoryApprovalPanel（コメント入力＋承認アクション） */
+.wkh-approval-body {
+  padding: 10px 14px 14px;
+  background: #F5F5F5;
+}
+.wkh-approval-body.is-collapsed {
+  display: none;
+}
+.wkh-approval-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 5px; /* 入力欄とボタンの間は狭めにする */
+}
+
+/* 概要：左右に並べる表 */
+.wkh-ov-table {
+  flex: 1 1 0%;
+}
+
+/* 入力欄の幅 */
+.wkh-f-month {
+  width: 8rem;
+}
+.wkh-f-ov-title,
+.wkh-f-ov-summary,
+.wkh-f-approval-comment {
+  width: 100%;
+}
+.wkh-f-ov-job,
+.wkh-f-ov-field,
+.wkh-f-cu-industry-large,
+.wkh-f-cu-industry-mid,
+.wkh-f-cu-industry-small,
+.wkh-f-cu-industry-detail,
+.wkh-f-cu-business,
+.wkh-f-cx-size {
+  width: 14rem;
+}
+.wkh-f-ov-contract,
+.wkh-f-ov-work-type,
+.wkh-f-ov-project-type,
+.wkh-f-ov-outcome,
+.wkh-f-scope-position {
+  width: 10rem;
+}
+.wkh-f-cu-vendor,
+.wkh-f-cu-enduser {
+  width: 24rem;
+}
